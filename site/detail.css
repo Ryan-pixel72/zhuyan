@@ -24,6 +24,12 @@ a{text-decoration:none}
 button{display:inline-flex;justify-content:center;align-items:center;border:0;background:none;font:inherit;padding:0}
 svg{display:block;flex:none;width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.7}
 .symbols{position:absolute;height:0;width:0}
+/* The first viewport has its own exact MiSans glyph set in the HTML. Only
+   request the longer project and résumé subsets when those sections approach. */
+#home,.floating{font-family:MiSansIntro,'PingFang SC',sans-serif}
+.intro-only :is(#work,#career,#contact){font-family:'PingFang SC',sans-serif}
+.contact-away #contact .contact-info:before{background-image:none}
+.live-light:not(.reference) #home .film{background-image:none}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 ::selection{background:#c9baff;color:#14101c}
@@ -247,7 +253,7 @@ header.detail-bar.scrolled > a {
 .lane.focused { -webkit-mask-image: none; mask-image: none }
 .lane.dragging .frame { cursor: grabbing }
 .lane:not(.loop) [data-wrap] { display: none }
-.frame img { width: 100%; height: auto; display: block }
+.frame picture, .frame img { width: 100%; height: auto; display: block }
 .frame img[data-srcset]:not([srcset]) { visibility: hidden }
 .gallery video { width: 100%; height: auto; display: block }
 .outro { height: clamp(125px, 14vw, 450px) }

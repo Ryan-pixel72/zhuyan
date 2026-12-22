@@ -113,9 +113,10 @@
           headLink({rel: "modulepreload", href: entry, fetchPriority: priority});
           headLink({rel: "modulepreload", href: new URL("three-runtime.js?v=vehicle-speed-6", assetDirectory).href, fetchPriority: priority});
         }
-        if (!warming || (!controlsFirst && matchMedia("(hover: hover) and (pointer: fine)").matches)) {
+        const webgl = typeof WebGL2RenderingContext !== "undefined";
+        if (webgl && (!warming || (!controlsFirst && matchMedia("(hover: hover) and (pointer: fine)").matches))) {
           warmRenderer();
-        } else {
+        } else if (webgl) {
           // Discover both imports together even on a quick tap.
           function onWarm({ source, origin, data }) {
             if (source !== window.parent || origin !== location.origin ||
@@ -125,7 +126,7 @@
           }
           window.addEventListener("message", onWarm);
         }
-        if (!controlsFirst && typeof WebGL2RenderingContext !== "undefined") {
+        if (!controlsFirst && webgl) {
           headLink({rel: "modulepreload", href: new URL("vehicle-download-runtime-v18.js", assetDirectory).href, fetchPriority: "auto"});
           headLink({rel: "modulepreload", href: new URL("vehicle-transfer-runtime-v18.js", assetDirectory).href, fetchPriority: "auto"});
         }
@@ -133,7 +134,8 @@
         headLink({rel: "preload", as: "image", type: "image/avif", href: `/zhuyan/hmi-assets/bitmaps/${reference}.avif`, fetchPriority: "high"});
       }
     </script>
-<meta name="hmi-screens" content="/zhuyan/hmi/secondary-screens-D5FUA134.js">
+<meta name="hmi-screens" content="/zhuyan/hmi/secondary-screens-C0EyV4xC.js">
+<meta name="hmi-auxiliary" content="/zhuyan/hmi/auxiliary-screens-CJeS-dgY.js">
 <script>
   (() => {
     const avif = window.hmiAvifSupport = (function probeAvif(sample) {
@@ -154,9 +156,10 @@
     const setting = query.get('settings');
     const app = query.get('app') || (!setting && ['map', 'music'].includes(query.get('mode')) ? query.get('mode') : null);
     if (!app && !setting) return;
-    if (setting === 'driving' && !app) {
+    const panel = app === 'weather' || app === 'surround' ? 'auxiliary' : !app && setting ? 'screens' : null;
+    if (panel) {
       document.head.append(Object.assign(document.createElement('link'), {
-        rel: 'modulepreload', href: document.querySelector('meta[name="hmi-screens"]').content,
+        rel: 'modulepreload', href: document.querySelector('meta[name="hmi-' + panel + '"]').content,
         fetchPriority: 'high'
       }));
     }
@@ -187,8 +190,8 @@
     });
   })();
 </script>
-    <link rel="stylesheet" href="/zhuyan/hmi/app.css?v=driving-047-33" />
-    <script type="module" src="/zhuyan/hmi/app.js?v=cockpit-33"></script>
+    <link rel="stylesheet" href="/zhuyan/hmi/app.css?v=driving-047-34" />
+    <script type="module" src="/zhuyan/hmi/app.js?v=cockpit-34"></script>
   </head>
   <body data-barba-prevent="all">
     <div id="hmi-root"></div>

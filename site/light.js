@@ -160,7 +160,7 @@ void main(){
 `
 export function light(canvas){
   const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'})
-  if (!gl) return
+  if (!gl) throw Error('WebGL unavailable')
   const program=gl.createProgram()
   function compile(kind,src){
     const s=gl.createShader(kind)
@@ -181,7 +181,8 @@ export function light(canvas){
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
   let seed=34932
-  const noise=Uint8Array.from({length:65536},()=>((seed=Math.imul(seed,1664525)+1013904223)>>>24))
+  const noise=new Uint8Array(65536)
+  for(let i=0;i<noise.length;i++) noise[i]=(seed=Math.imul(seed,1664525)+1013904223)>>>24
   gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,256,256,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,noise)
   const time=gl.getUniformLocation(program,'time'),size=gl.getUniformLocation(program,'size')
   const [maxWidth,maxHeight]=gl.getParameter(gl.MAX_VIEWPORT_DIMS)
@@ -217,6 +218,10 @@ export function light(canvas){
   document.addEventListener('visibilitychange',refresh)
   reduced.addEventListener?.('change',refresh)
   new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['class']})
-  canvas.addEventListener("webglcontextlost",()=>{lost=true; canvas.style.visibility='hidden'})
+  canvas.addEventListener("webglcontextlost",()=>{
+    lost=true
+    canvas.style.visibility='hidden'
+    document.documentElement.classList.remove('live-light')
+  })
   refresh()
 }

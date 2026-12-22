@@ -113,44 +113,60 @@ export function initWork(motion){
     }
   }else measure()
 
-  const load=img=>{
-    const src=img.dataset.src
-    if(!src)return
-    delete img.dataset.src
-    img.onerror=()=>{img.onerror=null;img.src=src+'?retry=1'}
+  const cockpit=document.querySelector('#cockpit')
+  const compact=matchMedia('(pointer:coarse) and (max-width: 950px)')
+  const load=(card,priority='auto')=>{
+    if(cockpit.open)return
+    const img=card.querySelector('.art img')
+    const emblem=card.querySelector('.emblem')
+    if(emblem.dataset.src){
+      emblem.src=emblem.dataset.src
+      delete emblem.dataset.src
+    }
+    const original=img.dataset.src
+    if(!original)return
+    const mobile=compact.matches && img.dataset.mobile && img.clientWidth<=360
+    const src=mobile?img.dataset.mobile:original
+    if(img.getAttribute('src')===src)return
+    img.fetchPriority=priority
+    img.onerror=()=>{img.onerror=null;img.src=original+'?retry=1'}
     img.src=src
+    if(!mobile) delete img.dataset.src
   }
-  const covers=cards.map(el=>el.querySelector('.art img'))
-  if(!('IntersectionObserver' in window)){covers.forEach(load);return}
+  if(!('IntersectionObserver' in window)){cards.forEach(c=>load(c));return}
   const images=new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries)if(isIntersecting){
+    for(const {target,isIntersecting} of entries)if(isIntersecting&&!cockpit.open){
       load(target)
       images.unobserve(target)
     }
   },{rootMargin:'240px 0px'})
   let primed=false
   function prime(){
-    if(primed)return
+    if(primed||cockpit.open)return
     primed=true
-    covers.forEach(img=>images.observe(img))
+    cards.forEach(el=>images.observe(el))
     preloadNext()
   }
   function preloadNext(){
-    if(expanded)return
+    if(expanded||cockpit.open)return
     const width=step(),from=Math.max(0,Math.floor(rail.scrollLeft/width))
-    const count=Math.ceil(rail.clientWidth/width)+1
+    const count=Math.ceil(rail.clientWidth/width)
     row.slice(from,from+count).forEach((el,i)=>{
-      const img=el.querySelector('.art img')
-      if(!img.dataset.src)return
-      img.fetchPriority=i===0?'high':i===count-1?'low':'auto'
-      load(img)
+      load(el,i===0?'high':'auto')
     })
   }
   // No competition with the hero until intent or the first vertical scroll.
   const near=new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting){prime();near.disconnect()}
+    if(entry.isIntersecting&&!cockpit.open){prime();near.disconnect()}
   },{rootMargin:'0px 0px -8px 0px'})
   near.observe(work)
+  cockpit.addEventListener('close',()=>{
+    if(!primed){near.unobserve(work);near.observe(work)}
+    else cards.forEach(c=>{images.unobserve(c);images.observe(c)})
+  })
+  compact.addEventListener?.('change',()=>{
+    if(primed)cards.forEach(c=>images.observe(c))
+  })
   document.querySelectorAll('a[href="#work"]').forEach(a=>a.addEventListener('click',prime))
   rail.addEventListener('scroll',()=>{if(primed)preloadNext()},{passive:true})
 }

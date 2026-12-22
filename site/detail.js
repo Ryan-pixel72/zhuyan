@@ -20,17 +20,58 @@ let paused = false
 const originals = [...gallery.querySelectorAll('.frame:not([data-wrap])')]
 const rows = [...gallery.querySelectorAll('.lane')]
 const controllers = new Map()
+// In an active document WebKit can request the full img srcset during
+// cloneNode, before it sees the surrounding picture's mobile source.
+const copyDocument = document.createElement('template').content.ownerDocument
 const speed = 50 // CSS px/s, independent of screen size and refresh rate
 const focusSelector = CSS.supports('selector(:focus-visible)') ? ':focus-visible' : ':focus'
 
 // Give the first screen priority until ready or the first scroll.
 const pending = new Set()
+const phone = matchMedia('(max-width:749.98px)')
+const previewSelector = 'picture source + img, img[data-preview]'
+const readyPreviews = new WeakMap()
 let loading = document.readyState !== 'complete'
+let refineTimer, inView
+// On a 3x phone a 283px tile can otherwise jump from 736px to the
+// 1920px original. Paint the whole visible wall before fetching those.
+function scheduleRefine() {
+  clearTimeout(refineTimer)
+  if (!loading && !document.hidden && !viewer.open) refineTimer = setTimeout(refine, 450)
+}
+function refine() {
+  if (document.hidden || viewer.open) return
+  const upgrades = []
+  for (const img of gallery.querySelectorAll(previewSelector)) {
+    if (phone.matches) {
+      const r = img.getBoundingClientRect()
+      if (!r.width || r.top >= innerHeight || r.bottom <= 0 || r.left > innerWidth - r.width / 4 || r.right < r.width / 4) continue
+      if (!img.complete) return // its load event reschedules this pass
+    }
+    upgrades.push(img)
+  }
+  for (const img of upgrades) {
+    inView?.unobserve(img)
+    if (img.complete && img.currentSrc) readyPreviews.set(img, img.currentSrc)
+    img.fetchPriority = 'low'
+    if (img.hasAttribute('data-preview')) {
+      img.srcset = img.dataset.srcset
+      delete img.dataset.preview
+    } else img.parentElement.querySelector('source').remove()
+  }
+}
+gallery.addEventListener('load', e => {
+  if (e.target.matches(previewSelector)) scheduleRefine()
+}, true)
+addEventListener('scroll', scheduleRefine, {passive:true})
+document.addEventListener('visibilitychange', scheduleRefine)
+viewer.addEventListener('close', scheduleRefine)
 function flush() {
   if (!loading) return
   loading = false
   pending.forEach(img => loadFrame(img, 'low'))
   pending.clear()
+  scheduleRefine()
 }
 if (loading) {
   addEventListener('load', flush, { once: true })
@@ -39,10 +80,9 @@ if (loading) {
 }
 // Size each request for its rendered frame, including tall boards. Clones
 // resolve to the same URL. Distant rows have no active image sources.
-function loadFrame(img, priority) {
+function loadFrame(img, priority, rect = img.getBoundingClientRect()) {
   if (!img.dataset.srcset) return
-  const rect = img.getBoundingClientRect()
-  if (loading && priority === 'low' && (rect.top >= innerHeight || rect.bottom <= 0)) {
+  if (loading && priority === 'low' && (rect.top >= innerHeight || rect.bottom <= 0 || rect.right <= 0 || rect.left >= innerWidth)) {
     pending.add(img)
     return
   }
@@ -50,7 +90,11 @@ function loadFrame(img, priority) {
   if (img.sizes !== size) img.sizes = size
   if (img.srcset) return
   img.fetchPriority = priority
-  img.srcset = img.dataset.srcset
+  if (phone.matches && img.dataset.srcset.includes(',')) {
+    img.dataset.preview = ''
+    img.srcset = img.dataset.srcset.split(',')[0]
+    inView?.observe(img)
+  } else img.srcset = img.dataset.srcset
 }
 function prepareRow(row) {
   const box = row.getBoundingClientRect()
@@ -58,13 +102,16 @@ function prepareRow(row) {
   for (const img of row.querySelectorAll('img[data-srcset]')) {
     const r = img.getBoundingClientRect()
     if (r.right < box.left-100 || r.left > box.right+100) continue
-    loadFrame(img, active && r.left < box.right && r.right > box.left ? 'high' : 'low')
+    loadFrame(img, active && r.left < box.right && r.right > box.left ? 'high' : 'low', r)
   }
 }
 main.addEventListener('error', event => {
   const img = event.target
   const link = img.closest('.frame, .study-art')
   if (!link || img.tagName !== 'IMG' || img.src === link.href) return
+  inView?.unobserve(img)
+  img.closest('picture')?.querySelector('source')?.remove()
+  delete img.dataset.preview
   img.removeAttribute('data-srcset')
   img.removeAttribute('srcset')
   img.src = link.href
@@ -76,13 +123,22 @@ function mountRow(row, index) {
   const belt = row.firstElementChild
   const set = belt.firstElementChild
   const sign = row.dataset.direction === 'left' ? 1 : -1
-  let animation, period, drag, visible = false, hovered = false, suppressClick = false
+  let animation, period, drag, ahead, visible = false, hovered = false, suppressClick = false
+  // A viewport observer can't look past overflow:clip on Safari. While a
+  // lane is on screen, fetch its next tile about two seconds before entry.
+  function watchEdges() {
+    if (!visible || !('IntersectionObserver' in window)) return
+    ahead ??= new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) loadFrame(e.target, loading ? 'low' : 'auto')
+    }, {root:row, rootMargin:'0px 100px'})
+    for (const img of row.querySelectorAll('img[data-srcset]:not([srcset])')) ahead.observe(img)
+  }
   const sync = () => {
     if (!animation) return
     if (paused || hovered || !visible || document.hidden || viewer.open || drag || row.classList.contains('focused')) animation.pause()
     else animation.play()
   }
-  function layout() {
+  function prepare() {
     if (!belt.animate || motion.matches) {
       animation?.cancel()
       animation = null
@@ -91,13 +147,17 @@ function mountRow(row, index) {
       return
     }
     if (!row.classList.contains('loop')) {
-      const copy = set.cloneNode(true)
+      const copy = copyDocument.importNode(set, true)
       copy.setAttribute('aria-hidden','true')
       for (const link of copy.children) link.tabIndex = -1
       belt.append(copy)
       row.classList.add('loop')
-      row.scrollLeft = 0
+      watchEdges()
     }
+  }
+  function layout() {
+    if (!row.classList.contains('loop')) return
+    if (!animation) row.scrollLeft = 0
     const width = set.getBoundingClientRect().width
     if (!width || (animation && Math.abs(period - width) < .01)) return
     // Align the first pair in landscape and a single frame on narrow screens.
@@ -175,7 +235,14 @@ function mountRow(row, index) {
   row.addEventListener('click', event => {
     if (suppressClick && event.detail) event.preventDefault()
   })
-  return {layout, sync, show(on) { visible = on; sync(); if (on) prepareRow(row) }}
+  return {prepare, layout, sync, show(on) {
+    visible = on
+    sync()
+    if (on) {
+      prepareRow(row)
+      watchEdges()
+    } else ahead?.disconnect()
+  }}
 }
 
 rows.forEach((row,index) => controllers.set(row,mountRow(row,index)))
@@ -189,15 +256,23 @@ toggle.addEventListener('click', () => {
 })
 const layout = () => {
   toggle.hidden = motion.matches || !Element.prototype.animate
+  // Insert all loop copies before measuring the first row.
+  controllers.forEach(c => c.prepare())
   controllers.forEach(c => c.layout())
   for (const row of rows) {
     const b = row.getBoundingClientRect()
     if (b.top < innerHeight + 80 && b.bottom > -80) prepareRow(row)
   }
+  scheduleRefine()
 }
 layout()
 const video = gallery.querySelector('video[data-poster]')
 if ('IntersectionObserver' in window) {
+  // A preview can have finished loading offscreen. Promote it when the
+  // moving lane brings it into view even if no other image has loaded.
+  inView = new IntersectionObserver(entries => {
+    if (entries.some(e => e.intersectionRatio >= .25)) scheduleRefine()
+  }, {threshold:.25})
   const observer = new IntersectionObserver(entries => {
     for (const e of entries) controllers.get(e.target).show(e.isIntersecting)
   }, {rootMargin:'80px 0px'})
@@ -214,6 +289,8 @@ if ('IntersectionObserver' in window) {
   }
   function watchFrames() {
     near?.disconnect()
+    inView.disconnect()
+    gallery.querySelectorAll(previewSelector).forEach(img => inView.observe(img))
     // Include the edges of clipped tracks on browsers supporting scrollMargin.
     near = new IntersectionObserver(preload, {rootMargin:distance+'px 0px',scrollMargin:'0px 120px'})
     gallery.querySelectorAll('img[data-srcset]').forEach(img => near.observe(img))
@@ -265,12 +342,12 @@ function display(index) {
   space.setAttribute('aria-busy','true')
   space.replaceChildren(image)
   const preview = [...main.querySelectorAll('.study-view:not([hidden]):not(.is-detail) img, .frame img')].find(el =>
-    el.complete && el.naturalWidth && el.closest('a').href === link.href)
+    ((el.complete && el.naturalWidth) || readyPreviews.has(el)) && el.closest('a').href === link.href)
   if (preview) {
     const placeholder = new Image()
     placeholder.alt = ''
     placeholder.className = 'placeholder'
-    placeholder.src = preview.currentSrc
+    placeholder.src = preview.complete && preview.naturalWidth ? preview.currentSrc : readyPreviews.get(preview)
     space.append(placeholder)
   }
   image.fetchPriority = 'high'

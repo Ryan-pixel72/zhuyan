@@ -29,6 +29,30 @@ for(const type of ['scroll','resize','pageshow'])addEventListener(type,schedule,
 initWork(motion)
 update()
 
+const root=document.documentElement
+function deferUntilNear(section, className, margin) {
+  const activate=()=>root.classList.remove(className)
+  if(!('IntersectionObserver' in window)){activate();return}
+  const visible=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting && !dialog.open){activate();visible.disconnect()}
+  },{rootMargin:margin})
+  visible.observe($(section))
+  dialog.addEventListener('close',()=>{
+    if(root.classList.contains(className)){visible.unobserve($(section));visible.observe($(section))}
+  })
+}
+deferUntilNear('#contact','contact-away','360px 0px')
+function readPortfolio(){
+  if(dialog.open)return
+  root.classList.remove('intro-only')
+  removeEventListener('scroll',readPortfolio)
+}
+if(location.hash && location.hash!=='#home' || scrollY>0) readPortfolio()
+else addEventListener('scroll',readPortfolio,{passive:true})
+for(const link of document.querySelectorAll('a[href^="#"]:not([href="#home"])')){
+  link.addEventListener('click',readPortfolio,{once:true})
+}
+
 $('[data-demo]').addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
   e.preventDefault()
@@ -84,12 +108,17 @@ if(light instanceof HTMLVideoElement){
   addEventListener('pageshow',show)
   new MutationObserver(show).observe(dialog,{attributes:true,attributeFilter:['open']})
   light.addEventListener('error',()=>{light.hidden=true})
-}else if(!motion.matches){
-  const startLight=()=>import('./light.js').then(m=>m.light(light)).catch(()=>{light.style.visibility='hidden'})
-  if ('IntersectionObserver' in window && location.hash && location.hash!=='#home') {
+}else{
+  const startLight=()=>import('./light.js').then(m=>m.light(light)).catch(()=>{
+    light.style.visibility='hidden'
+    root.classList.remove('live-light')
+  })
+  motion.addEventListener?.('change',()=>root.classList.remove('live-light'),{once:true})
+  if (motion.matches) root.classList.remove('live-light')
+  else if ('IntersectionObserver' in window && location.hash && location.hash!=='#home') {
     const near=new IntersectionObserver(([entry])=>{
       if(entry.isIntersecting){near.disconnect(); startLight()}
     })
     near.observe(light)
-  } else startLight()
+  } else if(!motion.matches) startLight()
 }
