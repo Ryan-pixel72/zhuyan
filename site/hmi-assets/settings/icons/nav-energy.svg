@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>2647AB9A-B7D5-561C-A452-7875ABE10B36</title>
+    <defs>
+        <path d="M48,48 L0,48 L0,0 L48,0 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="52" height="52"></rect>
+        <rect id="path-4" x="0" y="0" width="26.1052632" height="26.1052632"></rect>
+    </defs>
+    <g id="vector-icons/nav-energy" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/图标库/负一屏/充电口" xlink:href="#path-1">
+            <g id="Clipped" transform="translate(-2, -2)">
+                <mask id="mask-3" fill="white">
+                    <use xlink:href="#path-2"></use>
+                </mask>
+                <g id="矩形"></g>
+                <g id="编组" mask="url(#mask-3)">
+                    <g transform="translate(10, 10)">
+                        <path d="M32,16 C32,24.836556 24.836556,32 16,32 C7.163444,32 0,24.836556 0,16 C0,7.163444 7.163444,0 16,0 C24.836556,0 32,7.163444 32,16 Z M3.36842105,16 C3.36842105,22.9762284 9.02377158,28.6315789 16,28.6315789 C22.9762284,28.6315789 28.6315789,22.9762284 28.6315789,16 C28.6315789,9.02377158 22.9762284,3.36842105 16,3.36842105 C9.02377158,3.36842105 3.36842105,9.02377158 3.36842105,16 Z" id="椭圆形" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="nonzero"></path>
+                        <g id="Clipped" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(2.9474, 2.9474)">
+                            <mask id="mask-5" fill="white">
+                                <use xlink:href="#path-4"></use>
+                            </mask>
+                            <g id="矩形"></g>
+                            <path d="M15.0263174,7.15789474 L15.0263174,11.1491225 L17.2631579,11.1491225 C18.3691135,11.1491225 19.0004163,12.4117275 18.3368421,13.2964913 L13.4947366,19.7526316 C12.7208683,20.7844561 11.0789469,20.2371481 11.0789469,18.9473684 L11.0789469,14.9561415 L8.84210568,14.9561415 C7.73614985,14.9561415 7.10484781,13.6935371 7.76842171,12.8087729 L12.6105278,6.35263138 C13.3843959,5.32080786 15.0263174,5.86811502 15.0263174,7.15789474 Z" id="形状结合" fill="color(display-p3 1.000 1.000 1.000)" mask="url(#mask-5)"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

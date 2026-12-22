@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>5A54B800-E47E-5EEC-98C2-AE034030DD18</title>
+    <defs>
+        <path d="M31.6653446,20.0584676 C31.569041,25.7805028 26.2297746,28.8232395 23.2363974,28.7486611 C20.2430203,28.6740826 19.5088483,24.5457561 19.531025,20.2560999 C19.504976,15.2371563 19.8977383,11.4466123 23.2363974,11.2577596 C26.5750566,11.0689068 31.7616481,14.3364324 31.6653446,20.0584676 Z" id="path-1"></path>
+    </defs>
+    <g id="control-center-low-beam" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/图标库/负一屏/位置灯" xlink:href="#path-1" stroke="color(display-p3 1.000 1.000 1.000)">
+            <g id="编组" transform="translate(8.3333, 11.25)">
+                <path d="M11.1976916,8.49390007 C11.1716426,13.5128437 11.5644049,17.3033877 14.9030641,17.4922404 C18.2417232,17.6810932 23.4283148,14.4135676 23.3320112,8.69153236 C23.2357077,2.96949715 17.8964412,-0.0732395468 14.9030641,0.00133890843 C11.9096869,0.0759173637 11.1755149,4.2042439 11.1976916,8.49390007 Z" id="路径" stroke-width="2.5" fill-rule="nonzero" transform="translate(17.2649, 8.75) scale(-1, 1) rotate(-180) translate(-17.2649, -8.75)"></path>
+                <line x1="-1.43161775e-12" y1="3.07681006" x2="6.29632146" y2="1.83712514" id="直线-6" stroke-width="2.5" stroke-linecap="round"></line>
+                <line x1="-1.43161775e-12" y1="7.8163934" x2="6.29632146" y2="6.57670847" id="直线-6备份" stroke-width="2.5" stroke-linecap="round"></line>
+                <line x1="-1.43161775e-12" y1="12.540937" x2="6.29632146" y2="11.3162918" id="直线-6备份-2" stroke-width="2.5" stroke-linecap="round"></line>
+                <line x1="-1.43161775e-12" y1="17.2805204" x2="6.29632146" y2="16.0408355" id="直线-6备份-3" stroke-width="2.5" stroke-linecap="round"></line>
+            </g>
+        </g>
+    </g>
+</svg>

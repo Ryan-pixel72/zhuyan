@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48px" height="48px" viewBox="0 0 48 48" version="1.1">
+    <title>C377BED0-3CE7-5B4D-8504-0000807B8182</title>
+    <defs>
+        <path d="M12,3 L36,3 L36,45 L12,45 Z" id="path-1" />
+    </defs>
+    <g id="seat-auto" stroke="none" fill="none" font-family="MiSans-Semibold, MiSans" font-size="32" font-weight="400">
+        <g id="icon/首页/车模桌面/后尾门控制" xlink:href="#path-1" fill="color(display-p3 1.000 1.000 1.000)">
+            <g id="A"><path d="M35.2 36.32H30.528L28.128 29.664H19.392L16.992 36.32H12.32L21.503999999999998 11.84H26.048000000000002ZM23.68 17.759999999999998 20.896 25.503999999999998H26.656L23.872 17.759999999999998Z" fill-rule="nonzero" /></g>
+        </g>
+    </g>
+</svg>

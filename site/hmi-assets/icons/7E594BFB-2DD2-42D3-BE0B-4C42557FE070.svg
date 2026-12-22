@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>1AE72C8E-5BAA-58AF-AF21-E55D1366D77A</title>
+    <defs>
+        <path d="M24,24 L0,24 L0,0 L24,0 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="24" height="24"></rect>
+    </defs>
+    <g id="functional-svg-7E594BFB-2DD2-42D3-BE0B-4C42557FE070" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/首页/卡片/下拉" xlink:href="#path-1">
+            <g id="Clipped">
+                <mask id="mask-3" fill="white">
+                    <use xlink:href="#path-2"></use>
+                </mask>
+                <g id="矩形"></g>
+                <path d="M19.467815,10.1751502 C20.609686,8.998186 19.792529,7 18.169334,7 L5.8306508,7 C4.20750298,7 3.39033026,8.998186 4.53212327,10.1751502 L10.5572057,16.3858175 C11.3516273,17.204717 12.6483736,17.204717 13.4427948,16.3858175 L19.467815,10.1751502 Z" id="路径" fill="color(display-p3 1.000 1.000 1.000)" mask="url(#mask-3)"></path>
+            </g>
+        </g>
+    </g>
+</svg>

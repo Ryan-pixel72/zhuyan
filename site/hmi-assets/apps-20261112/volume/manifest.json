@@ -1,0 +1,27 @@
+{
+  "media": {
+    "id": "99758A8A-F004-5A40-B4E9-A281E58A5C74",
+    "url": "/zhuyan/hmi-assets/apps-20261112/volume/media.svg",
+    "sourceInstance": "B135BF5D-4044-42F3-806D-449DE7EF0D49"
+  },
+  "navigation": {
+    "id": "F06EF180-90F2-5022-88D4-0871348A5F42",
+    "url": "/zhuyan/hmi-assets/apps-20261112/volume/navigation.svg",
+    "sourceInstance": "CEDB8137-F687-46AB-AED6-B20F5CD86E2D"
+  },
+  "voice": {
+    "id": "5217C6AC-23B7-51F6-970A-41E729D41A58",
+    "url": "/zhuyan/hmi-assets/apps-20261112/volume/voice.svg",
+    "sourceInstance": "1CB423DC-87D2-49B2-A6BF-38150B4BEAA5"
+  },
+  "call": {
+    "id": "D2D6DFB3-38C9-5E01-A235-18D48BDC31CE",
+    "url": "/zhuyan/hmi-assets/apps-20261112/volume/call.svg",
+    "sourceInstance": "678CBAD1-5A90-4FEA-8852-EA48553A61AC"
+  },
+  "message": {
+    "id": "E3912F5E-71A1-55D8-B90E-27BD51E08B46",
+    "url": "/zhuyan/hmi-assets/apps-20261112/volume/message.svg",
+    "sourceInstance": "2DB6675E-1088-4642-A4AE-7F1998067D83"
+  }
+}

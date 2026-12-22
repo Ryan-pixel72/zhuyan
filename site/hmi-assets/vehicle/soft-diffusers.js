@@ -1,0 +1,7 @@
+import * as THREE from 'three';
+// Finite world-space luminous diffusion surfaces, also present in the visible scene.
+// The PMREM probe captures their soft radiance edges; no screen-space highlight masks.
+export function makeDiffusers(){const g=new THREE.Group();g.name='WorldPhotographyDiffusers';const specs=[{name:'HoodSoftbox',position:[-29,11,-23],size:[24,5],color:'#dcd8f2',radiance:1.8},{name:'WindshieldEdge',position:[-29,16,-24],size:[24,2.8],color:'#dcdcf3',radiance:1.15},{name:'ShoulderSoftbox',position:[18,27,-31],size:[22,5],color:'#eae7ff',radiance:1.3},{name:'LowerDoorSoftbox',position:[28,10,-28],size:[25,3],color:'#e4e1f5',radiance:1.0},{name:'SoftRearRim',position:[-30,32,30],size:[18,3],color:'#dce1f2',radiance:.6}];for(const s of specs){const m=new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false,uniforms:{emitterColor:{value:new THREE.Color(s.color)},radiance:{value:s.radiance}},vertexShader:'varying vec2 vDiffuserUV;void main(){vDiffuserUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 vDiffuserUV;uniform vec3 emitterColor;uniform float radiance;void main(){vec2 p=abs(vDiffuserUV*2.-1.);float edge=dot(p,p);float alpha=exp(-2.6*edge)*(1.-smoothstep(.65,1.,edge));gl_FragColor=vec4(emitterColor*radiance,alpha);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});const o=new THREE.Mesh(new THREE.PlaneGeometry(...s.size),m);o.name=s.name;o.position.fromArray(s.position);o.lookAt(0,.8,0);g.add(o)}return g}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="135px" height="135px" viewBox="0 0 135 135" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>1D73EDA4-E3D0-4EB1-B871-2D3E2D0F83E7</title>
+    <defs>
+        <path d="M0,0 L1920,0 L1920,1080 L0,1080 Z" id="path-1"></path>
+        <path d="M630,0 L765,0 L765,135 L630,135 Z M420,0 L555,0 L555,135 L420,135 Z M210,0 L345,0 L345,135 L210,135 Z M103.5,103.5 L31.5,103.5 L31.5,31.5 L103.5,31.5 Z" id="path-2"></path>
+        <path d="M135,135 L0,135 L0,0 L135,0 Z" id="path-3"></path>
+    </defs>
+    <g id="首页" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="播放器完全沉浸态" transform="translate(-1695, -855)" xlink:href="#path-1">
+            <use fill="color(display-p3 0.000 0.000 0.000)" xlink:href="#path-1"></use>
+            <g id="层叠-4" transform="translate(1065, 855)" xlink:href="#path-2" fill="color(display-p3 1.000 1.000 1.000)">
+                <g id="next" transform="translate(630, 0)" xlink:href="#path-3">
+                    <rect id="热区" fill-opacity="0" x="0" y="0" width="135" height="135"></rect>
+                    <g id="icon/media/next_-song_nol_64" transform="translate(28.9286, 27.5456)" stroke-width="1">
+                        <g id="icon/media_next_song_nol_64" transform="translate(0, 0.1722)">
+                            <rect id="容器" fill-opacity="0" x="0" y="0" width="77.1428571" height="77.1428571"></rect>
+                            <g id="icon" transform="translate(17.1429, 13.9286)">
+                                <path d="M20.5407975,8.61798371 L41.2113618,40.0731902 C42.1477478,41.4981256 41.1256331,43.3928571 39.4205643,43.3928571 L-1.92056429,43.3928571 C-3.62563311,43.3928571 -4.64774784,41.4981256 -3.71136175,40.0731902 L16.9592025,8.61798371 C17.8056441,7.32992053 19.6943559,7.32992053 20.5407975,8.61798371 Z" id="三角形备份-9" transform="translate(18.75, 24.6429) rotate(90) translate(-18.75, -24.6429)"></path>
+                                <rect id="矩形备份-75" x="38.5714286" y="2.14285714" width="5.35714286" height="45" rx="2.14285714"></rect>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

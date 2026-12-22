@@ -1,0 +1,237 @@
+{
+  "frames": {
+    "quick": "C04012A1-1D00-4C72-B9D8-F8CBFBDEC427",
+    "doors": "DED20482-D6D4-49B0-AF1C-798816AFDA96"
+  },
+  "icons": {
+    "nav-quick": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-quick.png",
+      "symbolID": "CFFA79A3-A78C-44BB-85ED-4EE5F0A514D6",
+      "name": "icon/图标库/车辆设置/车辆",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-doors": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-doors.png",
+      "symbolID": "042D72CD-162B-420B-8CA6-BA81FA2C49E2",
+      "name": "icon/图标库/负一屏/门窗锁",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-lights": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-lights.png",
+      "symbolID": "C06D612E-FDB1-4995-BBAD-B80E604B9639",
+      "name": "icon/图标库/负一屏/亮度调节",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-energy": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-energy.png",
+      "symbolID": "5E5E759C-CE9C-4A72-AC7F-4B3EDEFEEDA9",
+      "name": "icon/图标库/负一屏/充电口",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-driving": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-driving.png",
+      "symbolID": "4AEF4271-F8E7-4664-8A84-0576BEF01A3C",
+      "name": "icon/图标库/车辆设置/驾驶偏好",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-assist": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-assist.png",
+      "symbolID": "AA954131-F9B9-4E80-A546-D66AE90BBA04",
+      "name": "icon/图标库/车辆设置/辅助驾驶",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-display": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-display.png",
+      "symbolID": "05525362-43E5-4C51-853E-E8AF603081C7",
+      "name": "icon/图标库/车辆设置/显示",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-sound": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-sound.png",
+      "symbolID": "8DD37C45-415F-49CC-B769-30586E3ECF17",
+      "name": "icon/图标库/车辆设置/声音",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-devices": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-devices.png",
+      "symbolID": "32D1183D-0ACF-4429-82A6-3F8D30BEDB86",
+      "name": "icon/图标库/车辆设置/智能设备",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "nav-system": {
+      "url": "/zhuyan/hmi-assets/settings/icons/nav-system.png",
+      "symbolID": "543A8DF8-535F-4D9B-B4BD-24D9D4D1829B",
+      "name": "icon/图标库/通用/设置",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "info": {
+      "url": "/zhuyan/hmi-assets/settings/icons/info.png",
+      "symbolID": "88D8B732-AA79-4215-96CA-8EC36F162520",
+      "name": "icon/图标库/车辆设置/info",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "dropdown-corner": {
+      "url": "/zhuyan/hmi-assets/settings/icons/dropdown-corner.png",
+      "symbolID": "2C6EC65F-BBAB-4BD7-8096-B18494589635",
+      "name": "icon/图标库/负一屏/角标",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 51
+    },
+    "windows-open": {
+      "url": "/zhuyan/hmi-assets/settings/icons/windows-open.png",
+      "symbolID": "042D72CD-162B-420B-8CA6-BA81FA2C49E2",
+      "name": "icon/图标库/负一屏/门窗锁",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "windows-close": {
+      "url": "/zhuyan/hmi-assets/settings/icons/windows-close.png",
+      "symbolID": "D438C01F-9000-4C00-8092-054C2315E7AB",
+      "name": "icon/图标库/负一屏/门窗锁_全关",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "vent": {
+      "url": "/zhuyan/hmi-assets/settings/icons/vent.png",
+      "symbolID": "978F7E72-4DE6-4990-A99B-E39155729DEC",
+      "name": "icon/图标库/负一屏/门窗锁_通风",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "trunk-open": {
+      "url": "/zhuyan/hmi-assets/settings/icons/trunk-open.png",
+      "symbolID": "FA7BB3B0-A69A-4682-810F-68C9180218FD",
+      "name": "icon/图标库/车控/后背门打开",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "trunk-close": {
+      "url": "/zhuyan/hmi-assets/settings/icons/trunk-close.png",
+      "symbolID": "90D944FD-6F19-4065-9387-798F1B0AD3A3",
+      "name": "icon/图标库/车控/后背门关闭",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "lock": {
+      "url": "/zhuyan/hmi-assets/settings/icons/lock.png",
+      "symbolID": "AE4351BB-7D2C-468F-8586-58626D7348D2",
+      "name": "icon/图标库/车控/车锁",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "wiper-row": {
+      "url": "/zhuyan/hmi-assets/settings/icons/wiper-row.png",
+      "symbolID": "2903C8D3-63C0-44F0-8D89-E800B813DC5E",
+      "name": "icon/图标库/负一屏/智能远光辅助",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "wash-row": {
+      "url": "/zhuyan/hmi-assets/settings/icons/wash-row.png",
+      "symbolID": "2903C8D3-63C0-44F0-8D89-E800B813DC5E",
+      "name": "icon/图标库/负一屏/智能远光辅助",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    }
+  },
+  "fonts": {
+    "MiSans-Demibold": {
+      "url": "/zhuyan/hmi-assets/fonts/MiSans-Demibold.woff2",
+      "glyphCharacters": 437,
+      "metadataWeight": 450
+    },
+    "MiSans-Regular": {
+      "url": "/zhuyan/hmi-assets/fonts/MiSans-Regular.woff2",
+      "glyphCharacters": 437,
+      "metadataWeight": 330
+    },
+    "MiSans-Medium": {
+      "url": "/zhuyan/hmi-assets/fonts/MiSans-Medium.woff2",
+      "glyphCharacters": 437,
+      "metadataWeight": 380
+    },
+    "MiSans-Light": {
+      "url": "/zhuyan/hmi-assets/fonts/MiSans-Light.woff2",
+      "glyphCharacters": 437,
+      "metadataWeight": 250
+    }
+  },
+  "bitmaps": [],
+  "notes": [
+    "These two settings content pages require no new bitmap illustrations.",
+    "Icon pixels are native Sketch symbol exports. DOM supplies every control, text and panel.",
+    "Sidebar and info icons use full-opacity native defaults; inactive/info opacity is supplied by CSS. dropdown-corner already has native alpha 0.2.",
+    "Wiper and car-wash rows share the original lamp-shaped symbol, despite its unrelated library name."
+  ]
+}

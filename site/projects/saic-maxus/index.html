@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>上汽大通 · 中控系统的日间与夜间界面 | 朱炎 Zhu Yan</title>
+  <link rel="canonical" href="https://ryan-pixel72.github.io/zhuyan/projects/saic-maxus/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="朱炎 · 设计作品集">
+  <meta property="og:title" content="上汽大通 · 中控系统的日间与夜间界面 | 朱炎 Zhu Yan">
+  <meta property="og:description" content="上汽大通 · 设计负责人。 带领团队完成上汽大通三款车型的中控设计。搭建设计系统，确定核心模块的设计方案，统筹日间与夜间两套界面的适配。">
+  <meta property="og:url" content="https://ryan-pixel72.github.io/zhuyan/projects/saic-maxus/">
+  <meta property="og:image" content="https://ryan-pixel72.github.io/zhuyan/zhuyan-portfolio-2026.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="朱炎 · 资深 HMI 视觉设计师，2026 设计作品集与智能座舱交互原型">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="上汽大通 · 中控系统的日间与夜间界面 | 朱炎 Zhu Yan">
+  <meta name="twitter:description" content="上汽大通 · 设计负责人。 带领团队完成上汽大通三款车型的中控设计。搭建设计系统，确定核心模块的设计方案，统筹日间与夜间两套界面的适配。">
+  <meta name="twitter:image" content="https://ryan-pixel72.github.io/zhuyan/zhuyan-portfolio-2026.jpg">
+  <meta name="twitter:image:alt" content="朱炎 · 资深 HMI 视觉设计师，2026 设计作品集与智能座舱交互原型">
+  <meta name="description" content="上汽大通 · 设计负责人。 带领团队完成上汽大通三款车型的中控设计。搭建设计系统，确定核心模块的设计方案，统筹日间与夜间两套界面的适配。">
+  <link rel="icon" href="/zhuyan/mark.svg?v=zy2">
+  <link rel="preload" href="/zhuyan/fonts/Detail-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Regular.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Medium.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Semibold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Semibold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Bold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  color-scheme:dark;--still:url('/zhuyan/light.webp');
+  --paper:#09090d;--ink:#f8f8fb;--muted:#aaaab6;--accent:#c6beff;
+  --panel:#19191f;--line:rgb(218 219 249 / .16);
+  --pad:clamp(24px,4.45vw,160px);--gap:clamp(14px,1.35vw,40px);--side:23.5vw;
+  --smooth:cubic-bezier(.2,.73,.21,1);
+  font:400 clamp(14px,1.04vw,23px)/1.5 MiSans,'PingFang SC',sans-serif;
+  color:var(--ink);background:var(--paper);scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+@media(max-width:720px) and (max-aspect-ratio:3/4){
+  :root:not(.reference){--still:url('/zhuyan/light-phone.webp')}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{overflow-anchor:none}
+a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none}
+button{display:inline-flex;justify-content:center;align-items:center;border:0;background:none;font:inherit;padding:0}
+svg{display:block;flex:none;width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.7}
+.symbols{position:absolute;height:0;width:0}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:#c9baff;color:#14101c}
+.circle{flex:none;width:clamp(44px,3.8vw,78px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff59;transition:color .28s,background .28s,transform .28s}
+.circle svg{width:43%;height:43%;stroke-width:1.5}
+.prev svg{transform:rotate(180deg)}
+.circle:disabled{opacity:.32;cursor:default}
+.circle:active:not(:disabled),.switch:active{transform:scale(.94)}
+
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Regular.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Bold.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Semibold.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root { font-family: CaseMiSans, MiSans, sans-serif; --pad: 6vw; --space: 36px; background: #000; color: #fff }
+body { isolation: isolate }
+#constellation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 105px);
+  mask-image: linear-gradient(transparent, #000 105px);
+}
+.detail-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: clamp(12px, 2.3148vw, 56px);
+  color: #e5e5eb;
+  font: 600 clamp(14px, .94vw, 20px)/1.35 CaseMiSans, MiSans, "PingFang SC", sans-serif;
+}
+header.detail-bar {
+  position: fixed;
+  inset: max(env(safe-area-inset-top), clamp(16px, 2.8vh, 32px)) 0 auto;
+  z-index: 2;
+  pointer-events: none;
+}
+footer { background: #000 }
+footer .detail-bar {
+  border-top: 1px solid #ffffff1f;
+  padding-block: 24px max(32px, env(safe-area-inset-bottom));
+}
+.detail-bar nav {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: .24em;
+  padding: .32em .46em;
+  pointer-events: auto;
+}
+header.detail-bar nav,
+header.detail-bar.scrolled > a {
+  border-radius: 999px;
+  background: #111116de;
+  border: 1px solid #ffffff30;
+  box-shadow: inset 0 1px 1px #fff1, 0 6px 24px #0503121c;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.detail-bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .76em 1.12em;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color .28s, color .28s;
+}
+.detail-bar nav a:first-child { position: relative; padding-right: 1.38em }
+.detail-bar nav a:first-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 30%;
+  height: 40%;
+  width: 1px;
+  background: #ffffff30;
+}
+.detail-bar img { width: 2.45em; height: auto; filter: invert(1) }
+.detail-bar nav a[aria-current], .detail-bar nav a:not(:first-child):hover { color: #fff; background: #ffffff18 }
+.detail-bar > a {
+  justify-self: end;
+  pointer-events: auto;
+  gap: .55em;
+  min-height: 44px;
+  color: #d9d9e1;
+  border: 1px solid transparent;
+}
+.detail-bar > .back { justify-self: start }
+.detail-bar > a:hover { color: var(--accent) }
+.detail-top svg { transform: rotate(-90deg) }
+.back svg { transform: rotate(180deg) }
+
+/* Centred 88% content area. Keep both columns aligned to the same baseline. */
+.brief {
+  margin-inline: var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  column-gap: 5%;
+  padding: calc(108px + 5.28vw) 0 calc(44px + 2.1vw);
+  font-family: CaseMiSans, MiSans, "PingFang SC", sans-serif;
+}
+.brief dl, .brief dd { margin: 0 }
+.brief dl { display: grid; gap: 1.4vw }
+.brief dt { font-size: clamp(13px, .65vw, 18px); line-height: 1.6; color: #a4a4ab }
+.brief dd, .brief h1 {
+  font-size: clamp(16px, 1.15vw, 36px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.brief dd { margin-top: .18em; text-wrap: balance }
+.brief .role { word-break: keep-all; overflow-wrap: anywhere }
+.statement h2 {
+  font-size: clamp(14px, .78vw, 24px);
+  line-height: 1.55;
+  font-weight: 400;
+}
+.statement p {
+  margin-top: 2vw;
+  font-weight: 700;
+  font-size: clamp(23px, 2.35vw, 72px);
+  line-height: 1.38;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+/* The moving set includes its trailing space, so the seam has the same gap. */
+.gallery, #gallery-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+}
+.gallery {
+  padding: 0 var(--pad);
+  background: #05050b;
+}
+.gallery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(14px, 1.5vw, 36px);
+  font-weight: 600;
+  font-size: clamp(14px, .96vw, 22px);
+}
+.gallery-bar h2 {
+  display: flex;
+  align-items: center;
+  min-height: max(44px, 2.8em);
+  gap: .65em;
+  font-size: clamp(18px, 1.3vw, 32px);
+  font-weight: 600;
+}
+.gallery-bar h2 span { color: var(--muted); font-size: .78em; font-variant-numeric: tabular-nums }
+.gallery-toggle {
+  gap: .5em;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid #ffffff30;
+  padding: .58em 1.08em;
+  color: #e5e5eb;
+  background: #15151d;
+}
+.gallery-toggle svg { width: 1.15em; height: 1.15em; stroke-width: 2.5; stroke-linecap: round }
+.gallery-toggle[data-paused] { color: #111116; background: #f2f2fa }
+.gallery-toggle[data-paused] svg { fill: currentColor; stroke: none }
+@media (hover: hover) {
+  .gallery-toggle:hover { border-color: var(--accent); color: var(--accent) }
+  .gallery-toggle[data-paused]:hover { color: #111116; background: var(--accent) }
+}
+.lane {
+  --height: 17.6vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.lane.panorama { --height: 14.5vw }
+.lane.portrait { --height: 32vw }
+/* The first five Voyah boards span 73.73vw. Keep the loop at least as
+   wide as its 88vw viewport, including the five gaps, on large screens. */
+@media (min-width: 750px) {
+  [data-project="voyah"] .lane:first-child { --space: max(36px, 3vw) }
+}
+.lane.loop {
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
+}
+.belt, .set { display: flex; width: max-content; align-items: center }
+.set { flex: none; gap: var(--space); padding-right: var(--space) }
+.frame {
+  display: block;
+  flex: none;
+  width: min(47vw, calc(var(--height) * var(--ratio)));
+  cursor: zoom-in;
+}
+.frame:focus-visible { outline-offset: -3px }
+.lane.focused { -webkit-mask-image: none; mask-image: none }
+.lane.dragging .frame { cursor: grabbing }
+.lane:not(.loop) [data-wrap] { display: none }
+.frame img { width: 100%; height: auto; display: block }
+.frame img[data-srcset]:not([srcset]) { visibility: hidden }
+.gallery video { width: 100%; height: auto; display: block }
+.outro { height: clamp(125px, 14vw, 450px) }
+
+html.viewing { overflow: hidden }
+.viewer {
+  background: #030305fa;
+  color: white;
+  border: 0;
+  padding: env(safe-area-inset-top) 3vw env(safe-area-inset-bottom);
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  font: 400 clamp(14px, 1vw, 22px)/1.5 CaseMiSans, MiSans, sans-serif;
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto }
+.viewer::backdrop { background: #000 }
+.viewer-bar, .viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  min-height: clamp(62px, 8vh, 108px);
+}
+.viewer button, .viewer a { min-height: 44px; min-width: 44px }
+.viewer a { display: inline-flex; gap: .4em; align-items: center; margin-left: auto }
+.viewer button:hover, .viewer a:hover { color: var(--accent) }
+.viewer button svg { width: 1.6em; height: 1.6em }
+.close svg { transform: rotate(45deg) }
+.counter { font-variant-numeric: tabular-nums; color: #c0c0c5 }
+.image-space { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; min-height: 0; min-width: 0; touch-action: pan-y pinch-zoom }
+.image-space img { width: 100%; height: 100%; object-fit: contain; min-height: 0; grid-area: 1/1 }
+.image-space[aria-busy]::after {
+  content: "";
+  grid-area: 1/1;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #ffffff40;
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: loading .8s .2s linear infinite;
+}
+@keyframes loading { from { opacity: 1 } to { opacity: 1; transform: rotate(360deg) } }
+.image-space .placeholder { z-index: 1; pointer-events: none }
+.image-space .zoomable { cursor: zoom-in }
+.image-space.zoomed img { flex: none; margin: auto; width: auto; height: auto; max-width: none; cursor: zoom-out }
+.image-space.zoomed { display: flex; overflow: auto; touch-action: auto; align-items: start }
+.viewer-actions { justify-content: space-between }
+.image-name { color: #d9d9e1; text-align: center }
+
+@media (max-width: 749.98px) {
+  :root { --space: 10px }
+  .brief {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(max(15px, env(safe-area-inset-top)) + 73px) 0 24px;
+    row-gap: 18px;
+  }
+  .brief dl { gap: 5px }
+  .brief dl > div {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 12px;
+    font-size: 13px;
+  }
+  .brief dd, .brief h1 { margin: 0; font-size: clamp(15px, 4.1vw, 18px) }
+  .statement p { margin-top: 6px; font-size: clamp(18px, 4.85vw, 24px); line-height: 1.45 }
+  .gallery-bar { padding-bottom: 4px }
+  .lane { --height: 130px }
+  .lane.panorama { --height: min(27vw, 125px) }
+  .lane.portrait { --height: min(62vw, 310px) }
+  .frame { width: min(76vw, calc(var(--height) * var(--ratio))) }
+  header.detail-bar { top: max(15px, env(safe-area-inset-top)) }
+  .detail-bar { font-size: clamp(12px, 3.33vw, 14px); padding-inline: 6px }
+  .detail-bar nav { gap: 0; padding: .35em }
+  .detail-bar a { padding: .88em .71em }
+  .detail-bar nav a:first-child { padding-right: 1.05em }
+  .detail-bar img { width: 2.15em }
+  .detail-bar > a { padding: 0; width: 44px }
+  .detail-bar > a span { display: none }
+  .detail-bar > a svg { width: 19px; height: 19px }
+}
+@media (max-width: 410px) {
+  .detail-bar a { padding-inline: .56em }
+  .detail-bar nav a:first-child { padding-right: .74em }
+}
+@media (max-width: 365px) {
+  .brief { padding-block: calc(max(15px, env(safe-area-inset-top)) + 62px) 16px; row-gap: 12px }
+  .statement p { font-size: 17px }
+  .detail-bar { padding-inline: 0 }
+  .detail-bar a { padding-inline: .34em }
+  .detail-bar nav a:first-child { padding-right: .4em }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  header.detail-bar { top: 7px; font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  .detail-bar a { transition: none }
+  .image-space[aria-busy]::after { animation: none; opacity: 1 }
+}
+
+#signoff {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  padding: max(10px, 1.2vw) var(--pad, 4.45vw) max(32px, 4.4vw, env(safe-area-inset-bottom));
+}
+#signoff img { display: block; width: 100%; height: auto; opacity: .4; }
+#signoff.dots-pending img, #signoff.dots-ready img { opacity: 0; }
+#signoff canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+</style>
+  <link rel="modulepreload" href="/zhuyan/field.js">
+  <script type="module" src="/zhuyan/detail.js"></script>
+  <noscript><style>.frame img[data-srcset]{display:none}</style></noscript>
+</head>
+<body id="page-top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4.5 19.5 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></symbol>
+    <symbol id="turn" viewBox="0 0 32 32"><path d="M2 10h19v18m-9-9 9 9 9-9"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  </defs>
+</svg>
+<canvas id="constellation" aria-hidden="true"></canvas>
+<header class="detail-bar">
+  <a class="back" href="/zhuyan/#work" aria-label="返回作品"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回作品</span></a>
+  
+  <nav aria-label="作品集导航">
+    <a href="/zhuyan/"><img src="/zhuyan/mark.svg?v=zy2" alt="朱炎 · 首页" width="36" height="18"></a>
+    <a href="/zhuyan/#work" aria-current="location">精选作品</a>
+    <a href="/zhuyan/#career">个人履历</a>
+    <a href="/zhuyan/#contact">联系我</a>
+  </nav>
+  <a hidden class="detail-top" href="#page-top" aria-label="返回顶部"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回顶部</span></a>
+</header>
+<main>
+  <section class="brief" aria-labelledby="project-title">
+    <dl>
+      <div><dt>项目名称</dt><dd><h1 id="project-title">上汽大通</h1></dd></div>
+      <div><dt>我的角色</dt><dd class="role">设计负责人</dd></div>
+      <div><dt>设计范围</dt><dd>三款车型的中控系统</dd></div>
+    </dl>
+    <div class="statement">
+      <h2>中控系统的日间与夜间界面</h2>
+      <p>带领团队完成上汽大通三款车型的中控设计。搭建设计系统，确定核心模块的设计方案，统筹日间与夜间两套界面的适配。</p>
+    </div>
+  </section>
+  <section class="gallery" data-project="saic-maxus" aria-label="上汽大通设计作品">
+    <div class="gallery-bar">
+      <h2>全部原稿 <span>40</span></h2>
+      <button class="gallery-toggle" type="button" aria-controls="gallery-rows" hidden>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg>
+        <span>暂停滚动</span>
+      </button>
+    </div>
+    <div id="gallery-rows"><div class="lane wide" data-direction="left" role="group" aria-label="第 1 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/maxus-sk85/desktop/dashboard-dark.webp" aria-label="卡片式桌面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" sizes="(max-width:749.98px) min(76vw,calc(130px * 1.7777777777777777)),min(47vw,31.28888888888889vw)" srcset="/zhuyan/rail-images/70b7bb3b0a65e6edc141.webp 448w,/zhuyan/rail-images/8f4d774506a5f97768b8.webp 736w,/zhuyan/rail-images/60565d227fc809232d3d.webp 960w,/zhuyan/runtime/media/maxus-sk85/desktop/dashboard-dark.webp 1600w" fetchpriority="high"></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/desktop/dashboard-light.webp" aria-label="卡片式桌面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" sizes="(max-width:749.98px) min(76vw,calc(130px * 1.7777777777777777)),min(47vw,31.28888888888889vw)" srcset="/zhuyan/rail-images/5fc2a39429c5c4edd6d9.webp 448w,/zhuyan/rail-images/3b50a3c81122a37c73f9.webp 736w,/zhuyan/rail-images/de63ede772abeb2eb7cb.webp 960w,/zhuyan/runtime/media/maxus-sk85/desktop/dashboard-light.webp 1600w" fetchpriority="high"></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/desktop/immersive-dark.webp" aria-label="沉浸式歌词桌面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c6b2f7184c7b0ef96306.webp 448w,/zhuyan/rail-images/9764e45b016aba54512f.webp 736w,/zhuyan/rail-images/adb3e0e5dee61cecf489.webp 960w,/zhuyan/runtime/media/maxus-sk85/desktop/immersive-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/desktop/immersive-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/desktop/immersive-light.webp" aria-label="沉浸式歌词桌面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/811cf9f6dc89565855f7.webp 448w,/zhuyan/rail-images/3999c9371cc380e10ff5.webp 736w,/zhuyan/rail-images/7133b29b451a9d1a190d.webp 960w,/zhuyan/runtime/media/maxus-sk85/desktop/immersive-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/desktop/immersive-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/settings/driving-dark.webp" aria-label="驾驶操控 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3e1cbeff048bb25f62c3.webp 448w,/zhuyan/rail-images/30ec28077e413e8294ab.webp 736w,/zhuyan/rail-images/5daa167c4ed59de12318.webp 960w,/zhuyan/runtime/media/maxus-sk85/settings/driving-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/settings/driving-dark.webp" width="1600" height="900" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 2 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/maxus-sk85/settings/driving-light.webp" aria-label="驾驶操控 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/59cda2abad851c0aef5e.webp 448w,/zhuyan/rail-images/7ae23226a074d2505da6.webp 736w,/zhuyan/rail-images/862fb568cd3190d47519.webp 960w,/zhuyan/runtime/media/maxus-sk85/settings/driving-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/settings/driving-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/settings/wallpaper-dark.webp" aria-label="壁纸设置 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/a8139b11b6fb7f3d338c.webp 448w,/zhuyan/rail-images/d19eec5fbd694cfce46c.webp 736w,/zhuyan/rail-images/955f434725bcea90ae18.webp 960w,/zhuyan/runtime/media/maxus-sk85/settings/wallpaper-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/settings/wallpaper-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/settings/wallpaper-light.webp" aria-label="壁纸设置 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/30f0734560d5e1a7de5d.webp 448w,/zhuyan/rail-images/0e2d5cc5191177e2c9c6.webp 736w,/zhuyan/rail-images/9197b6c8a0575febb3dc.webp 960w,/zhuyan/runtime/media/maxus-sk85/settings/wallpaper-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/settings/wallpaper-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/climate/seat-heating-dark.webp" aria-label="空调与座椅加热 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/532f0a2b27abef3b6e86.webp 448w,/zhuyan/rail-images/f6b4b1a370ac33a06199.webp 736w,/zhuyan/rail-images/26598f32c850d248d8f5.webp 960w,/zhuyan/runtime/media/maxus-sk85/climate/seat-heating-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/climate/seat-heating-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/climate/seat-heating-light.webp" aria-label="空调与座椅加热 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/1d95944eb118c247357b.webp 448w,/zhuyan/rail-images/cb86e6aefebd4571f20a.webp 736w,/zhuyan/rail-images/ea9095c05541f2b66118.webp 960w,/zhuyan/runtime/media/maxus-sk85/climate/seat-heating-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/climate/seat-heating-light.webp" width="1600" height="900" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 3 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/maxus-sk85/climate/quick-etc-dark.webp" aria-label="空调快捷调温 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/b2720b50a5642354855a.webp 448w,/zhuyan/rail-images/b69757a9dbbee22d66c6.webp 736w,/zhuyan/rail-images/2a2fd88b7cf51ec3ef85.webp 960w,/zhuyan/runtime/media/maxus-sk85/climate/quick-etc-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/climate/quick-etc-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/climate/quick-etc-light.webp" aria-label="空调快捷调温 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/bd362f2eb5b2ed0aefb7.webp 448w,/zhuyan/rail-images/3fd4da09247fae88adc4.webp 736w,/zhuyan/rail-images/3ed0b2c83989229bad08.webp 960w,/zhuyan/runtime/media/maxus-sk85/climate/quick-etc-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/climate/quick-etc-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/music/bluetooth-dark.webp" aria-label="蓝牙音乐播放 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/20b7476d4eef85c2daaa.webp 448w,/zhuyan/rail-images/61826eaf921731ea785f.webp 736w,/zhuyan/rail-images/84a20866e5512d0659fb.webp 960w,/zhuyan/runtime/media/maxus-sk85/music/bluetooth-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/music/bluetooth-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/music/bluetooth-light.webp" aria-label="蓝牙音乐播放 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/6dd81e72a5067372ae57.webp 448w,/zhuyan/rail-images/adf4469082588e6c7a5b.webp 736w,/zhuyan/rail-images/4c67bf6e57863af5a4b8.webp 960w,/zhuyan/runtime/media/maxus-sk85/music/bluetooth-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/music/bluetooth-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/music/fm-dark.webp" aria-label="FM 收音机 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/2759b53edc33a247bd88.webp 448w,/zhuyan/rail-images/72d259a66b5f72e493c3.webp 736w,/zhuyan/rail-images/eda76320e36a4a66c819.webp 960w,/zhuyan/runtime/media/maxus-sk85/music/fm-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/music/fm-dark.webp" width="1600" height="900" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 4 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/maxus-sk85/music/fm-light.webp" aria-label="FM 收音机 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/00e24a2d1aa3a91bca06.webp 448w,/zhuyan/rail-images/a1a3e2db4ccd8629151b.webp 736w,/zhuyan/rail-images/baa15caca6d495bd8478.webp 960w,/zhuyan/runtime/media/maxus-sk85/music/fm-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/music/fm-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/phone/contacts-dark.webp" aria-label="联系人 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d181436f5e0bb0a264f2.webp 448w,/zhuyan/rail-images/d29c8adaf68a11e1a5f0.webp 736w,/zhuyan/rail-images/81082597515e86a23a26.webp 960w,/zhuyan/runtime/media/maxus-sk85/phone/contacts-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/phone/contacts-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/phone/contacts-light.webp" aria-label="联系人 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/19144ff435381433079c.webp 448w,/zhuyan/rail-images/71e9abc72bbb26cc55c4.webp 736w,/zhuyan/rail-images/3cd0dfa0f3d0a5b11e08.webp 960w,/zhuyan/runtime/media/maxus-sk85/phone/contacts-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/phone/contacts-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/phone/incoming-dark.webp" aria-label="来电界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/17248de119a77381491b.webp 448w,/zhuyan/rail-images/44013d117269b53ef712.webp 736w,/zhuyan/rail-images/e56a9ae871374543334c.webp 960w,/zhuyan/runtime/media/maxus-sk85/phone/incoming-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/phone/incoming-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/phone/incoming-light.webp" aria-label="来电界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/fe3eec387a47488962b0.webp 448w,/zhuyan/rail-images/4d5b1a72754806fd478a.webp 736w,/zhuyan/rail-images/e9791958ff119e3111ba.webp 960w,/zhuyan/runtime/media/maxus-sk85/phone/incoming-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/phone/incoming-light.webp" width="1600" height="900" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 5 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/maxus-sk85/connect/device-management-dark.webp" aria-label="手机设备管理 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e761c64b0eab9f4db604.webp 448w,/zhuyan/rail-images/c496bcc50a0b18f0449b.webp 736w,/zhuyan/rail-images/aeeddde25c51679a40f6.webp 960w,/zhuyan/runtime/media/maxus-sk85/connect/device-management-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/connect/device-management-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/connect/device-management-light.webp" aria-label="手机设备管理 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/89cf1f34a063352f451c.webp 448w,/zhuyan/rail-images/f50e3d8041f9d2c5c3de.webp 736w,/zhuyan/rail-images/159b7c062db0af97598f.webp 960w,/zhuyan/runtime/media/maxus-sk85/connect/device-management-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/connect/device-management-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/connect/hicar-dark.webp" aria-label="HiCar 手机桌面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0cc86e7bb4aab48059fd.webp 448w,/zhuyan/rail-images/4c2076f78475feb441ea.webp 736w,/zhuyan/rail-images/71e709386792fefccb03.webp 960w,/zhuyan/runtime/media/maxus-sk85/connect/hicar-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/connect/hicar-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/connect/hicar-light.webp" aria-label="HiCar 手机桌面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8968af3f005ab6cf3a9e.webp 448w,/zhuyan/rail-images/3109d33b15748c6e6932.webp 736w,/zhuyan/rail-images/2b80b97447d36812a264.webp 960w,/zhuyan/runtime/media/maxus-sk85/connect/hicar-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/connect/hicar-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/controls/main-dark.webp" aria-label="集控中心 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/7bee7d9cb407049add78.webp 448w,/zhuyan/rail-images/c8135089602cfc75980a.webp 736w,/zhuyan/rail-images/1d398df0217a21cd70e8.webp 960w,/zhuyan/runtime/media/maxus-sk85/controls/main-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/controls/main-dark.webp" width="1600" height="900" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 6 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/maxus-sk85/controls/main-light.webp" aria-label="集控中心 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c6028bd7eedcbf965c9c.webp 448w,/zhuyan/rail-images/2f6d508d3db276d9dbaa.webp 736w,/zhuyan/rail-images/32fb0c513c887b77d019.webp 960w,/zhuyan/runtime/media/maxus-sk85/controls/main-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/controls/main-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/controls/volume-dark.webp" aria-label="音量调节 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/dcd1b1af9c99e5505b81.webp 448w,/zhuyan/rail-images/7ca3707b59d6fbb17b6a.webp 736w,/zhuyan/rail-images/e3b321aee38a2e78b354.webp 960w,/zhuyan/runtime/media/maxus-sk85/controls/volume-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/controls/volume-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/controls/volume-light.webp" aria-label="音量调节 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/2e29c0000482d7d51da0.webp 448w,/zhuyan/rail-images/d99301592fb5e4f2865e.webp 736w,/zhuyan/rail-images/35a8fa311ae4f0b2d836.webp 960w,/zhuyan/runtime/media/maxus-sk85/controls/volume-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/controls/volume-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/parking/rearview-dark.webp" aria-label="泊车影像主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/efee89ae0424c3964653.webp 448w,/zhuyan/rail-images/171a8ee87e13a1432507.webp 736w,/zhuyan/rail-images/5fca6a87fce232069e35.webp 960w,/zhuyan/runtime/media/maxus-sk85/parking/rearview-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/parking/rearview-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/parking/rearview-light.webp" aria-label="泊车影像主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8277935636a5de368421.webp 448w,/zhuyan/rail-images/45586e2f908e8e2f456b.webp 736w,/zhuyan/rail-images/4a026a22fdaa57946297.webp 960w,/zhuyan/runtime/media/maxus-sk85/parking/rearview-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/parking/rearview-light.webp" width="1600" height="900" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 7 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/maxus-sk85/parking/rearview-settings-dark.webp" aria-label="泊车影像设置 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/39f2ebfbe294f075bc20.webp 448w,/zhuyan/rail-images/73d4e097b705126251ee.webp 736w,/zhuyan/rail-images/c75bb70f9e749f93a9b6.webp 960w,/zhuyan/runtime/media/maxus-sk85/parking/rearview-settings-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/parking/rearview-settings-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/parking/rearview-settings-light.webp" aria-label="泊车影像设置 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d6f10698b79444ebee79.webp 448w,/zhuyan/rail-images/c5e7451fceb7ed57d35d.webp 736w,/zhuyan/rail-images/4e86ee8957d60456276f.webp 960w,/zhuyan/runtime/media/maxus-sk85/parking/rearview-settings-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/parking/rearview-settings-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/surround/front-dark.webp" aria-label="全景前视 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3df678d699285f413e03.webp 448w,/zhuyan/rail-images/17fa92b5f5b11d02fd0e.webp 736w,/zhuyan/rail-images/61aa6dcb8a60a03e0d49.webp 960w,/zhuyan/runtime/media/maxus-sk85/surround/front-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/surround/front-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/surround/front-light.webp" aria-label="全景前视 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d43089cbb04bd2871131.webp 448w,/zhuyan/rail-images/f1b738ec29894508343a.webp 736w,/zhuyan/rail-images/d86aba527ce0f6e52e79.webp 960w,/zhuyan/runtime/media/maxus-sk85/surround/front-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/surround/front-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/surround/turn-view-dark.webp" aria-label="转向触发全景小卡 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/103830399590b08f7513.webp 448w,/zhuyan/rail-images/21b660a47aae9d950ffe.webp 736w,/zhuyan/rail-images/302f2cc8bc833664cdc2.webp 960w,/zhuyan/runtime/media/maxus-sk85/surround/turn-view-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/surround/turn-view-dark.webp" width="1600" height="900" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 8 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/maxus-sk85/surround/turn-view-light.webp" aria-label="转向触发全景小卡 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/048071e85072217d7b01.webp 448w,/zhuyan/rail-images/ff40a155e305a94c7cf7.webp 736w,/zhuyan/rail-images/239ae96323dfffc824b3.webp 960w,/zhuyan/runtime/media/maxus-sk85/surround/turn-view-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/surround/turn-view-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/video/playback-dark.webp" aria-label="视频播放 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/dba17e831ee5407d8c49.webp 448w,/zhuyan/rail-images/19df66e57fd349d6764e.webp 736w,/zhuyan/rail-images/3fba7a405f267d49fd05.webp 960w,/zhuyan/runtime/media/maxus-sk85/video/playback-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/video/playback-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/video/playback-light.webp" aria-label="视频播放 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/ecd726172fa513a216a9.webp 448w,/zhuyan/rail-images/655df4cbca5e3a88d671.webp 736w,/zhuyan/rail-images/58e6a9539675c6f17e47.webp 960w,/zhuyan/runtime/media/maxus-sk85/video/playback-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/video/playback-light.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/video/library-dark.webp" aria-label="视频列表全屏 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/65fd983eebd6f681e36a.webp 448w,/zhuyan/rail-images/f60b613617fcf37872f6.webp 736w,/zhuyan/rail-images/7185a4fe96ca46cb3e72.webp 960w,/zhuyan/runtime/media/maxus-sk85/video/library-dark.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/video/library-dark.webp" width="1600" height="900" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/maxus-sk85/video/library-light.webp" aria-label="视频列表全屏 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1600" height="900" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/163cdc96cf133e06ab78.webp 448w,/zhuyan/rail-images/31b47b0a70c3e0c9d30c.webp 736w,/zhuyan/rail-images/edf39a2fd16d02ee1b49.webp 960w,/zhuyan/runtime/media/maxus-sk85/video/library-light.webp 1600w"><noscript><img alt="" src="/zhuyan/runtime/media/maxus-sk85/video/library-light.webp" width="1600" height="900" loading="lazy"></noscript></a></div></div>
+    </div></div>
+    
+  </section>
+  <div class="outro" aria-hidden="true"></div>
+</main>
+<footer>
+  <div class="detail-bar">
+  <nav aria-label="作品集导航">
+    <a href="/zhuyan/"><img src="/zhuyan/mark.svg?v=zy2" alt="朱炎 · 首页" width="36" height="18"></a>
+    <a href="/zhuyan/#work" aria-current="location">精选作品</a>
+    <a href="/zhuyan/#career">个人履历</a>
+    <a href="/zhuyan/#contact">联系我</a>
+  </nav><a class="detail-top" href="#page-top" aria-label="返回顶部"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回顶部</span></a></div>
+  <div id="signoff" lang="en">
+  <img src="/zhuyan/signoff.svg" width="1648" height="156" loading="lazy" decoding="async" fetchpriority="low" alt="Designed by Zhu Yan">
+</div>
+<script type="module">
+  const signoff = document.getElementById('signoff')
+  if ('IntersectionObserver' in window) {
+    // Prevent the solid fallback from flashing before the particles gather.
+    signoff.classList.add('dots-pending')
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      near.disconnect()
+      const fallback = () => signoff.classList.remove('dots-pending')
+      const timeout = setTimeout(fallback, 2200)
+      import('/zhuyan/signoff.js').then(m => m.mount(signoff)).catch(() => {
+        fallback()
+      }).finally(() => clearTimeout(timeout))
+    }, {rootMargin:'320px 0px'})
+    near.observe(signoff)
+  }
+</script>
+
+</footer>
+<dialog class="viewer" aria-label="原图浏览">
+  <div class="viewer-bar">
+    <span class="counter"></span>
+    <a class="original" target="_blank" rel="noopener">查看原图<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <button class="close" aria-label="关闭预览" autofocus><svg aria-hidden="true"><use href="#add"/></svg></button>
+  </div>
+  <div class="image-space"></div>
+  <div class="viewer-actions">
+    <button class="prev" aria-label="上一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <span class="image-name" aria-live="polite"></span>
+    <button class="next" aria-label="下一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>

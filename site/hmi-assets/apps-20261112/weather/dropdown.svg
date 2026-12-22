@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>480F7A5B-877F-5A63-9B50-69206A61B0C7</title>
+    <defs>
+        <path d="M48,48 L0,48 L0,0 L48,0 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="48" height="48"></rect>
+    </defs>
+    <g id="weather-asset-dropdown" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/图标库/听服务/下拉" xlink:href="#path-1">
+            <g id="Clipped">
+                <mask id="mask-3" fill="white">
+                    <use xlink:href="#path-2"></use>
+                </mask>
+                <g id="矩形"></g>
+                <path d="M38.93563,20.3503004 C41.219372,17.996372 39.585058,14 36.338668,14 L11.6613016,14 C8.41500596,14 6.78066052,17.996372 9.06424654,20.3503004 L21.1144114,32.771635 C22.7032546,34.409434 25.2967472,34.409434 26.8855896,32.771635 L38.93563,20.3503004 Z" id="路径" fill="color(display-p3 1.000 1.000 1.000)" mask="url(#mask-3)"></path>
+            </g>
+        </g>
+    </g>
+</svg>

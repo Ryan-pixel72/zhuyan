@@ -1,0 +1,371 @@
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Regular.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Medium.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Semibold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Semibold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Bold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  color-scheme:dark;--still:url('/zhuyan/light.webp');
+  --paper:#09090d;--ink:#f8f8fb;--muted:#aaaab6;--accent:#c6beff;
+  --panel:#19191f;--line:rgb(218 219 249 / .16);
+  --pad:clamp(24px,4.45vw,160px);--gap:clamp(14px,1.35vw,40px);--side:23.5vw;
+  --smooth:cubic-bezier(.2,.73,.21,1);
+  font:400 clamp(14px,1.04vw,23px)/1.5 MiSans,'PingFang SC',sans-serif;
+  color:var(--ink);background:var(--paper);scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+@media(max-width:720px) and (max-aspect-ratio:3/4){
+  :root:not(.reference){--still:url('/zhuyan/light-phone.webp')}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{overflow-anchor:none}
+a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none}
+button{display:inline-flex;justify-content:center;align-items:center;border:0;background:none;font:inherit;padding:0}
+svg{display:block;flex:none;width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.7}
+.symbols{position:absolute;height:0;width:0}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:#c9baff;color:#14101c}
+.circle{flex:none;width:clamp(44px,3.8vw,78px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff59;transition:color .28s,background .28s,transform .28s}
+.circle svg{width:43%;height:43%;stroke-width:1.5}
+.prev svg{transform:rotate(180deg)}
+.circle:disabled{opacity:.32;cursor:default}
+.circle:active:not(:disabled),.switch:active{transform:scale(.94)}
+
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Regular.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Bold.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Semibold.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root { font-family: CaseMiSans, MiSans, sans-serif; --pad: 6vw; --space: 36px; background: #000; color: #fff }
+body { isolation: isolate }
+#constellation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 105px);
+  mask-image: linear-gradient(transparent, #000 105px);
+}
+.detail-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: clamp(12px, 2.3148vw, 56px);
+  color: #e5e5eb;
+  font: 600 clamp(14px, .94vw, 20px)/1.35 CaseMiSans, MiSans, "PingFang SC", sans-serif;
+}
+header.detail-bar {
+  position: fixed;
+  inset: max(env(safe-area-inset-top), clamp(16px, 2.8vh, 32px)) 0 auto;
+  z-index: 2;
+  pointer-events: none;
+}
+footer { background: #000 }
+footer .detail-bar {
+  border-top: 1px solid #ffffff1f;
+  padding-block: 24px max(32px, env(safe-area-inset-bottom));
+}
+.detail-bar nav {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: .24em;
+  padding: .32em .46em;
+  pointer-events: auto;
+}
+header.detail-bar nav,
+header.detail-bar.scrolled > a {
+  border-radius: 999px;
+  background: #111116de;
+  border: 1px solid #ffffff30;
+  box-shadow: inset 0 1px 1px #fff1, 0 6px 24px #0503121c;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.detail-bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .76em 1.12em;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color .28s, color .28s;
+}
+.detail-bar nav a:first-child { position: relative; padding-right: 1.38em }
+.detail-bar nav a:first-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 30%;
+  height: 40%;
+  width: 1px;
+  background: #ffffff30;
+}
+.detail-bar img { width: 2.45em; height: auto; filter: invert(1) }
+.detail-bar nav a[aria-current], .detail-bar nav a:not(:first-child):hover { color: #fff; background: #ffffff18 }
+.detail-bar > a {
+  justify-self: end;
+  pointer-events: auto;
+  gap: .55em;
+  min-height: 44px;
+  color: #d9d9e1;
+  border: 1px solid transparent;
+}
+.detail-bar > .back { justify-self: start }
+.detail-bar > a:hover { color: var(--accent) }
+.detail-top svg { transform: rotate(-90deg) }
+.back svg { transform: rotate(180deg) }
+
+/* Centred 88% content area. Keep both columns aligned to the same baseline. */
+.brief {
+  margin-inline: var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  column-gap: 5%;
+  padding: calc(108px + 5.28vw) 0 calc(44px + 2.1vw);
+  font-family: CaseMiSans, MiSans, "PingFang SC", sans-serif;
+}
+.brief dl, .brief dd { margin: 0 }
+.brief dl { display: grid; gap: 1.4vw }
+.brief dt { font-size: clamp(13px, .65vw, 18px); line-height: 1.6; color: #a4a4ab }
+.brief dd, .brief h1 {
+  font-size: clamp(16px, 1.15vw, 36px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.brief dd { margin-top: .18em; text-wrap: balance }
+.brief .role { word-break: keep-all; overflow-wrap: anywhere }
+.statement h2 {
+  font-size: clamp(14px, .78vw, 24px);
+  line-height: 1.55;
+  font-weight: 400;
+}
+.statement p {
+  margin-top: 2vw;
+  font-weight: 700;
+  font-size: clamp(23px, 2.35vw, 72px);
+  line-height: 1.38;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+/* The moving set includes its trailing space, so the seam has the same gap. */
+.gallery, #gallery-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+}
+.gallery {
+  padding: 0 var(--pad);
+  background: #05050b;
+}
+.gallery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(14px, 1.5vw, 36px);
+  font-weight: 600;
+  font-size: clamp(14px, .96vw, 22px);
+}
+.gallery-bar h2 {
+  display: flex;
+  align-items: center;
+  min-height: max(44px, 2.8em);
+  gap: .65em;
+  font-size: clamp(18px, 1.3vw, 32px);
+  font-weight: 600;
+}
+.gallery-bar h2 span { color: var(--muted); font-size: .78em; font-variant-numeric: tabular-nums }
+.gallery-toggle {
+  gap: .5em;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid #ffffff30;
+  padding: .58em 1.08em;
+  color: #e5e5eb;
+  background: #15151d;
+}
+.gallery-toggle svg { width: 1.15em; height: 1.15em; stroke-width: 2.5; stroke-linecap: round }
+.gallery-toggle[data-paused] { color: #111116; background: #f2f2fa }
+.gallery-toggle[data-paused] svg { fill: currentColor; stroke: none }
+@media (hover: hover) {
+  .gallery-toggle:hover { border-color: var(--accent); color: var(--accent) }
+  .gallery-toggle[data-paused]:hover { color: #111116; background: var(--accent) }
+}
+.lane {
+  --height: 17.6vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.lane.panorama { --height: 14.5vw }
+.lane.portrait { --height: 32vw }
+/* The first five Voyah boards span 73.73vw. Keep the loop at least as
+   wide as its 88vw viewport, including the five gaps, on large screens. */
+@media (min-width: 750px) {
+  [data-project="voyah"] .lane:first-child { --space: max(36px, 3vw) }
+}
+.lane.loop {
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
+}
+.belt, .set { display: flex; width: max-content; align-items: center }
+.set { flex: none; gap: var(--space); padding-right: var(--space) }
+.frame {
+  display: block;
+  flex: none;
+  width: min(47vw, calc(var(--height) * var(--ratio)));
+  cursor: zoom-in;
+}
+.frame:focus-visible { outline-offset: -3px }
+.lane.focused { -webkit-mask-image: none; mask-image: none }
+.lane.dragging .frame { cursor: grabbing }
+.lane:not(.loop) [data-wrap] { display: none }
+.frame img { width: 100%; height: auto; display: block }
+.frame img[data-srcset]:not([srcset]) { visibility: hidden }
+.gallery video { width: 100%; height: auto; display: block }
+.outro { height: clamp(125px, 14vw, 450px) }
+
+html.viewing { overflow: hidden }
+.viewer {
+  background: #030305fa;
+  color: white;
+  border: 0;
+  padding: env(safe-area-inset-top) 3vw env(safe-area-inset-bottom);
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  font: 400 clamp(14px, 1vw, 22px)/1.5 CaseMiSans, MiSans, sans-serif;
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto }
+.viewer::backdrop { background: #000 }
+.viewer-bar, .viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  min-height: clamp(62px, 8vh, 108px);
+}
+.viewer button, .viewer a { min-height: 44px; min-width: 44px }
+.viewer a { display: inline-flex; gap: .4em; align-items: center; margin-left: auto }
+.viewer button:hover, .viewer a:hover { color: var(--accent) }
+.viewer button svg { width: 1.6em; height: 1.6em }
+.close svg { transform: rotate(45deg) }
+.counter { font-variant-numeric: tabular-nums; color: #c0c0c5 }
+.image-space { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; min-height: 0; min-width: 0; touch-action: pan-y pinch-zoom }
+.image-space img { width: 100%; height: 100%; object-fit: contain; min-height: 0; grid-area: 1/1 }
+.image-space[aria-busy]::after {
+  content: "";
+  grid-area: 1/1;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #ffffff40;
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: loading .8s .2s linear infinite;
+}
+@keyframes loading { from { opacity: 1 } to { opacity: 1; transform: rotate(360deg) } }
+.image-space .placeholder { z-index: 1; pointer-events: none }
+.image-space .zoomable { cursor: zoom-in }
+.image-space.zoomed img { flex: none; margin: auto; width: auto; height: auto; max-width: none; cursor: zoom-out }
+.image-space.zoomed { display: flex; overflow: auto; touch-action: auto; align-items: start }
+.viewer-actions { justify-content: space-between }
+.image-name { color: #d9d9e1; text-align: center }
+
+@media (max-width: 749.98px) {
+  :root { --space: 10px }
+  .brief {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(max(15px, env(safe-area-inset-top)) + 73px) 0 24px;
+    row-gap: 18px;
+  }
+  .brief dl { gap: 5px }
+  .brief dl > div {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 12px;
+    font-size: 13px;
+  }
+  .brief dd, .brief h1 { margin: 0; font-size: clamp(15px, 4.1vw, 18px) }
+  .statement p { margin-top: 6px; font-size: clamp(18px, 4.85vw, 24px); line-height: 1.45 }
+  .gallery-bar { padding-bottom: 4px }
+  .lane { --height: 130px }
+  .lane.panorama { --height: min(27vw, 125px) }
+  .lane.portrait { --height: min(62vw, 310px) }
+  .frame { width: min(76vw, calc(var(--height) * var(--ratio))) }
+  header.detail-bar { top: max(15px, env(safe-area-inset-top)) }
+  .detail-bar { font-size: clamp(12px, 3.33vw, 14px); padding-inline: 6px }
+  .detail-bar nav { gap: 0; padding: .35em }
+  .detail-bar a { padding: .88em .71em }
+  .detail-bar nav a:first-child { padding-right: 1.05em }
+  .detail-bar img { width: 2.15em }
+  .detail-bar > a { padding: 0; width: 44px }
+  .detail-bar > a span { display: none }
+  .detail-bar > a svg { width: 19px; height: 19px }
+}
+@media (max-width: 410px) {
+  .detail-bar a { padding-inline: .56em }
+  .detail-bar nav a:first-child { padding-right: .74em }
+}
+@media (max-width: 365px) {
+  .brief { padding-block: calc(max(15px, env(safe-area-inset-top)) + 62px) 16px; row-gap: 12px }
+  .statement p { font-size: 17px }
+  .detail-bar { padding-inline: 0 }
+  .detail-bar a { padding-inline: .34em }
+  .detail-bar nav a:first-child { padding-right: .4em }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  header.detail-bar { top: 7px; font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  .detail-bar a { transition: none }
+  .image-space[aria-busy]::after { animation: none; opacity: 1 }
+}
+
+#signoff {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  padding: max(10px, 1.2vw) var(--pad, 4.45vw) max(32px, 4.4vw, env(safe-area-inset-bottom));
+}
+#signoff img { display: block; width: 100%; height: auto; opacity: .4; }
+#signoff.dots-pending img, #signoff.dots-ready img { opacity: 0; }
+#signoff canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}

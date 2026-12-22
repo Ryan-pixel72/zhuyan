@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="10px" height="80px" viewBox="0 0 10 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>DEF6FBDE-29A2-5303-9E53-C175A846E19B</title>
+    <defs>
+        <path d="M4,0 L6,0 C8.209139,0 10,1.790861 10,4 L10,76 C10,78.209139 8.209139,80 6,80 L4,80 C1.790861,80 0,78.209139 0,76 L0,4 C0,1.790861 1.790861,0 4,0 Z" id="path-1"></path>
+    </defs>
+    <g id="functional-svg-AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A" stroke="none" fill="none" fill-opacity="0.3" fill-rule="evenodd" stroke-opacity="0.3" stroke-width="0.5">
+        <g id="首页/分屏/分屏控制器" xlink:href="#path-1" fill="color(display-p3 1.000 1.000 1.000)" stroke="color(display-p3 1.000 1.000 1.000)">
+            <rect x="0.25" y="0.25" width="9.5" height="79.5" rx="4"></rect>
+        </g>
+    </g>
+</svg>

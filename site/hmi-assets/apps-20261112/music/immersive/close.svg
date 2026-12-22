@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="113px" height="113px" viewBox="0 0 113 113" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>CD0C2A51-D34A-412F-B0BA-7E3B295CD0AF</title>
+    <defs>
+        <path d="M56.25,0 C87.3160172,0 112.5,25.1839828 112.5,56.25 C112.5,87.3160172 87.3160172,112.5 56.25,112.5 C25.1839828,112.5 0,87.3160172 0,56.25 C0,25.1839828 25.1839828,0 56.25,0 Z" id="path-1"></path>
+    </defs>
+    <g id="首页" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="播放器完全沉浸态" transform="translate(-90, -90)" stroke="color(display-p3 1.000 1.000 1.000)">
+            <g id="层叠" transform="translate(146.25, 146.25) rotate(-90) translate(-146.25, -146.25)translate(90, 90)" xlink:href="#path-1">
+                <path stroke-opacity="0.1" stroke-width="0.5" d="M112.25,56.25 C112.25,87.177946 87.177946,112.25 56.25,112.25 C25.322054,112.25 0.25,87.177946 0.25,56.25 C0.25,25.322054 25.322054,0.25 56.25,0.25 C87.177946,0.25 112.25,25.322054 112.25,56.25 Z" stroke-linejoin="square"></path>
+                <g id="编组" stroke-width="1" fill-rule="evenodd" transform="translate(60.753, 56.25) rotate(90) translate(-60.753, -56.25)translate(42.4391, 37.936)" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline id="路径" stroke-width="5.23255814" transform="translate(18.314, 18.314) rotate(315) translate(-18.314, -18.314)" points="5.36403279 5.36403279 5.36403279 31.2638742 31.2638742 31.2638742"></polyline>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

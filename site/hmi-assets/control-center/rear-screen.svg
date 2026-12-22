@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="58px" height="58px" viewBox="0 0 58 58" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>63D9A6B8-1D7B-5DCB-B9C7-C2088CB0B5FA</title>
+    <defs>
+        <path d="M50.75,50.75 L7.25,50.75 L7.25,7.25 L50.75,7.25 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="47.125" height="47.125"></rect>
+    </defs>
+    <g id="control-center-rear-screen" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/图标库/负一屏/车锁" xlink:href="#path-1">
+            <g id="后排娱乐屏" transform="translate(7.25, 7.25)">
+                <g id="Clipped" transform="translate(-1.8125, -1.8125)">
+                    <mask id="mask-3" fill="white">
+                        <use xlink:href="#path-2"></use>
+                    </mask>
+                    <g id="矩形"></g>
+                    <g id="编组" mask="url(#mask-3)">
+                        <g transform="translate(7.25, 9.0625)">
+                            <rect id="矩形" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3.625" fill="none" x="0" y="0" width="32.625" height="9.0625" rx="3.625"></rect>
+                            <path d="M0,7.25 L0,25.375 C0,26.8765239 0.530868982,28.1581548 1.59260695,29.2198925 C2.65434565,30.2816308 3.93597667,30.8125 5.4375,30.8125 L27.1874927,30.8125 C28.6890179,30.8125 29.9706505,30.2816311 31.0323907,29.2198934 C32.0941302,28.1581563 32.625,26.8765251 32.625,25.375 L32.625,7.25 L0,7.25 Z M5.4375,27.1875 C4.22916667,27.1875 3.625,26.5833333 3.625,25.375 L3.625,10.875 L29,10.875 L29,25.375 C29,26.5833333 28.3958309,27.1875 27.1874928,27.1875 L5.4375,27.1875 Z" id="形状" stroke="none" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="evenodd"></path>
+                            <path d="M10.875,23.5625 C10.875,24.563516 11.6864838,25.375 12.6875,25.375 L19.9375,25.375 C20.9385157,25.375 21.75,24.563516 21.75,23.5625 C21.75,22.5614838 20.9385157,21.75 19.9375,21.75 L12.6875,21.75 C11.6864838,21.75 10.875,22.5614838 10.875,23.5625 Z" id="路径" stroke="none" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="evenodd"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

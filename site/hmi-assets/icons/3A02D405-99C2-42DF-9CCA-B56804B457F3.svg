@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>A90E6D15-9A2F-5554-BC9B-0C77B9B60405</title>
+    <defs>
+        <path d="M32,32 L0,32 L0,0 L32,0 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="32" height="32"></rect>
+    </defs>
+    <g id="functional-svg-3A02D405-99C2-42DF-9CCA-B56804B457F3" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/首页/卡片/下一首备份" xlink:href="#path-1">
+            <g id="Clipped">
+                <mask id="mask-3" fill="white">
+                    <use xlink:href="#path-2"></use>
+                </mask>
+                <g id="矩形"></g>
+                <path d="M5.39799142,21.6437721 C4.11826446,23.7766497 5.6546267,26.4901585 8.14196918,26.4901585 L25.6383499,26.4901585 C28.1256915,26.4901585 29.6620555,23.7766497 28.3823283,21.6437721 L19.6341371,7.0634557 C18.3912459,4.9919709 15.3890731,4.9919709 14.1461819,7.0634557 L5.39799142,21.6437721 Z" id="路径" fill="color(display-p3 1.000 1.000 1.000)" mask="url(#mask-3)" transform="translate(16.8902, 16) rotate(90) translate(-16.8902, -16)"></path>
+            </g>
+        </g>
+    </g>
+</svg>

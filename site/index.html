@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>朱炎 Zhu Yan · 资深 HMI 视觉设计师</title>
+  <link rel="canonical" href="https://ryan-pixel72.github.io/zhuyan/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="朱炎 · 设计作品集">
+  <meta property="og:title" content="朱炎 Zhu Yan · 资深 HMI 视觉设计师">
+  <meta property="og:description" content="朱炎的个人作品集。体验智能座舱，查看数字仪表、车机设计系统与智能终端作品。">
+  <meta property="og:url" content="https://ryan-pixel72.github.io/zhuyan/">
+  <meta property="og:image" content="https://ryan-pixel72.github.io/zhuyan/zhuyan-portfolio-2026.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="朱炎 · 资深 HMI 视觉设计师，2026 设计作品集与智能座舱交互原型">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="朱炎 Zhu Yan · 资深 HMI 视觉设计师">
+  <meta name="twitter:description" content="朱炎的个人作品集。体验智能座舱，查看数字仪表、车机设计系统与智能终端作品。">
+  <meta name="twitter:image" content="https://ryan-pixel72.github.io/zhuyan/zhuyan-portfolio-2026.jpg">
+  <meta name="twitter:image:alt" content="朱炎 · 资深 HMI 视觉设计师，2026 设计作品集与智能座舱交互原型">
+  <meta name="description" content="朱炎的个人作品集。体验智能座舱，查看数字仪表、车机设计系统与智能终端作品。">
+  <meta name="theme-color" content="#09090d">
+  <link rel="icon" href="/zhuyan/mark.svg?v=zy2">
+  <link rel="preload" as="image" href="/zhuyan/light-phone.webp" media="(max-width: 720px) and (max-aspect-ratio: 3/4)" fetchpriority="low">
+  <link rel="modulepreload" href="/zhuyan/light.js" media="(prefers-reduced-motion: no-preference)">
+  <style>@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Regular.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Medium.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Semibold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Semibold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Bold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  color-scheme:dark;--still:url('/zhuyan/light.webp');
+  --paper:#09090d;--ink:#f8f8fb;--muted:#aaaab6;--accent:#c6beff;
+  --panel:#19191f;--line:rgb(218 219 249 / .16);
+  --pad:clamp(24px,4.45vw,160px);--gap:clamp(14px,1.35vw,40px);--side:23.5vw;
+  --smooth:cubic-bezier(.2,.73,.21,1);
+  font:400 clamp(14px,1.04vw,23px)/1.5 MiSans,'PingFang SC',sans-serif;
+  color:var(--ink);background:var(--paper);scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+@media(max-width:720px) and (max-aspect-ratio:3/4){
+  :root:not(.reference){--still:url('/zhuyan/light-phone.webp')}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{overflow-anchor:none}
+a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none}
+button{display:inline-flex;justify-content:center;align-items:center;border:0;background:none;font:inherit;padding:0}
+svg{display:block;flex:none;width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.7}
+.symbols{position:absolute;height:0;width:0}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:#c9baff;color:#14101c}
+.circle{flex:none;width:clamp(44px,3.8vw,78px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff59;transition:color .28s,background .28s,transform .28s}
+.circle svg{width:43%;height:43%;stroke-width:1.5}
+.prev svg{transform:rotate(180deg)}
+.circle:disabled{opacity:.32;cursor:default}
+.circle:active:not(:disabled),.switch:active{transform:scale(.94)}
+
+.floating{width:max-content;position:fixed;top:max(env(safe-area-inset-top),clamp(16px,2.8vh,32px));left:50%;transform:translateX(-50%);z-index:15;white-space:nowrap}
+.floating nav{display:flex;align-items:center;background:#0f10198c;border-radius:999px;border:1px solid #ffffff30;box-shadow:inset 0 1px 1px #fff1,0 6px 24px #0503121c;padding:.32em .46em;gap:.24em;font-size:clamp(14px,.94vw,20px);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);transition:background .35s}
+.floating.compact nav{background:#111116de}
+.floating a{position:relative;padding:.76em 1.12em;line-height:1.35;font-weight:600;color:#e5e5eb;border-radius:999px;transition:background .32s,color .32s}
+.floating a img{max-width:none;filter:invert(1);width:2.45em;height:auto}
+.floating a[aria-current],.floating a:hover{color:white;background:#ffffff18}
+.floating a:first-child{background:transparent;padding-right:1.38em}
+.floating a:first-child:after{content:'';position:absolute;right:0;top:30%;height:40%;width:1px;background:#ffffff30}
+
+#home{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;align-items:center;
+  padding:110px 5% 94px 21.5%;background:#0b0818;overflow:hidden}
+.film,#light,.film:before,.film:after,#home:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.film{isolation:isolate;z-index:-2;overflow:hidden}
+.film:before{content:'';background:linear-gradient(90deg,#000e81,#fedf18);opacity:.1}
+#light{display:block;object-fit:cover;object-position:center;mix-blend-mode:luminosity}
+.film{background:var(--still) center / cover no-repeat}
+
+canvas#light{visibility:hidden;mix-blend-mode:normal}
+
+#home:after{content:'';z-index:-1;background:linear-gradient(to top,var(--paper),transparent 13%),radial-gradient(ellipse 42% 62% at 29% 55%,#04031191,transparent)}
+.signature{font-size:clamp(16px,1.08vw,25px);color:#fff;position:relative;animation:entrance .85s var(--smooth)}
+@keyframes entrance{from{transform:translateY(15px);opacity:.68}}
+.edition{font-size:.76em;font-weight:600;letter-spacing:.19em;line-height:1.4}
+.edition span{margin:0 .78em;opacity:.6}
+.signature h1{font-size:clamp(53px,4.06vw,110px);letter-spacing:-.035em;line-height:1.19;margin:.4em 0 .39em -.035em;font-weight:700}
+.signature h1 span{font-family:Arial,sans-serif;font-size:1.048em;letter-spacing:-.054em}
+.summary{line-height:1.85;font-size:1em;font-weight:500;color:#efeff7;letter-spacing:.01em;text-shadow:0 1px 9px #08021f6e}
+.actions{display:flex;align-items:center;gap:2em;margin:2.15em 0 1.4em}
+.actions a{display:inline-flex;align-items:center;gap:.66em;line-height:1.3;font-size:.96em;font-weight:600;transition:color .28s,background .28s,transform .28s var(--smooth)}
+.actions .explore{gap:1.65em;padding:1.12em 1.64em;border-radius:4em;border:1px solid #ffffffb0;background:#ffffff1a;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.experience{min-height:44px}
+.actions svg{width:1.13em;transition:transform .4s var(--smooth)}
+.explore svg{transform:rotate(90deg)}
+.directory{display:flex;flex-wrap:wrap;gap:.4em 1.8em;font-size:.85em;font-weight:500}
+.directory a{display:inline-flex;gap:.42em;align-items:center;padding:.7em 0;position:relative}
+.directory span{opacity:.72;font-size:.84em;font-variant-numeric:tabular-nums}
+.directory a:after{position:absolute;content:'';inset:auto 0 .42em;height:1px;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .4s var(--smooth)}
+.beneath{position:absolute;bottom:max(2.5vh,14px);left:50%;transform:translateX(-50%);display:grid;place-items:center;width:44px;height:44px;color:#fffe}
+.beneath svg{transform:rotate(90deg);width:24px;height:24px;stroke-width:1.15;animation:drift 2.8s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(5px) rotate(90deg)}}
+@media(hover:hover){
+  .explore:hover{background:#fff;color:#151022}
+  .explore:hover svg{transform:translate(2px,2px) rotate(90deg)}
+  .experience:hover svg{transform:translate(3px,-3px)}
+  .directory a:hover:after{transform:scaleX(1)}
+}
+.film,.beneath{transition:opacity .4s var(--smooth)}
+.compact + main #home{background:var(--paper)}
+.compact + main .film,.compact + main .beneath{opacity:0}
+
+h2{display:flex;align-items:center;gap:.36em;font-size:clamp(35px,4.2vw,104px);letter-spacing:-.038em;line-height:1.18;font-weight:600}
+h2 svg{width:.73em;height:.73em;stroke-width:2.1}
+#work,#career{display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding:clamp(95px,8vw,190px) 0 clamp(74px,8.4vw,200px) var(--pad)}
+#work{overflow:hidden;scroll-margin-top:clamp(28px,6.9vh,72px)}
+#career{scroll-margin-top:32px}
+#contact{scroll-margin-top:clamp(24px,4vw,62px)}
+.contact-info{position:relative;isolation:isolate}
+.contact-info:before{content:'';position:absolute;inset:0;background:var(--still) 50% 59% / cover;opacity:.29;z-index:-1;pointer-events:none}
+.contact-info:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--paper),#09090da8 20%,#09090d25 70%,#000)}
+#contact .methods span{color:#c7c6d7}
+#contact .end{color:#cdccd9}
+.history details{scroll-margin-top:100px}
+
+.work-side{display:flex;flex-direction:column;align-items:start;padding:1.05vw 0 1.65em}
+.switch{font-size:.94em;gap:.74em;border:1px solid var(--line);border-radius:4em;padding:.74em 1.15em;margin-top:2.3em;font-weight:600;transition:background .28s,color .28s,transform .28s}
+.switch small{font-size:.9em;font-variant-numeric:tabular-nums;opacity:.64}
+.grid-icon{width:1em;height:1em;background:linear-gradient(currentColor,currentColor) 0% 0%/.425em .425em; background-repeat:space}
+.expanded .grid-icon{background-size:24% 100%;background-repeat:space no-repeat}
+.rail-actions{display:flex;align-items:center;gap:.68em;margin-top:auto}
+.reset{font-size:.88em;margin-top:1.2em;color:var(--accent);gap:.35em}
+.reset svg{transform:rotate(45deg)}
+#rail .card[hidden]{display:none}
+#rail{position:relative}
+#rail:focus-visible{outline-offset:-2px}
+.shelf{min-width:0}
+#rail{display:flex;gap:var(--gap);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-right:var(--pad);overscroll-behavior-inline:contain;user-select:none;scroll-padding-right:var(--pad)}
+#rail::-webkit-scrollbar{display:none}
+#rail.dragging{scroll-snap-type:none;cursor:grabbing}
+#rail.dragging .card{pointer-events:none}
+/* 海报的圆角、内嵌箭头和照片开窗沿用岚图定稿。 */
+.card{
+  --corner-size:min(clamp(46px,4vw,92px),16cqw);
+  container-type:inline-size;flex:0 0 clamp(290px,27vw,680px);position:relative;scroll-snap-align:start;
+  aspect-ratio:1/1.14;border-radius:clamp(16px,1.6vw,36px);overflow:hidden;
+  color:#f3f2f0;background:var(--panel);transition:background .32s;
+}
+.card:focus-visible{outline-offset:-3px}
+.corner{
+  position:absolute;top:3.4%;left:4%;z-index:2;width:var(--corner-size);height:var(--corner-size);
+  padding:0 6px 6px 0;
+}
+.corner svg{
+  width:78%;height:78%;padding:19%;border-radius:50%;stroke-width:2;background:#23232b;
+  transition:background .4s,color .4s,transform .5s var(--smooth);
+}
+.art{
+  position:absolute;inset:3.4% 4%;overflow:hidden;border-radius:5.4cqw;
+  clip-path:polygon(0 25%,30% 0,100% 0,100% 69%,65% 100%,57% 100%,76.5% 82%,76.5% 3.8%,32% 3.8%,4.4% 27%,4.4% 100%,0 100%);
+  clip-path:shape(from 0 93%, vline to 26%, curve to 1.9% 22% with 0 24.2%,
+    line to 26.5% 1.6%, curve to 31% 0 with 28.3% 0,
+    hline to 94%, curve to 100% 5% with 100% 0,
+    vline to 68%, curve to 98% 72% with 100% 70.3%,
+    line to 65% 100%, hline to 54%, line to 74.5% 84%,
+    curve to 76.5% 80% with 76.5% 82.3%, vline to 9.2%,
+    curve to 70.4% 3.8% with 76.5% 3.8%, hline to 33%,
+    curve to 28.7% 5.4% with 30.5% 3.8%, line to 6.3% 24.3%,
+    curve to 4.4% 28.1% with 4.4% 26%, vline to 93%, close);
+  mask-image:linear-gradient(#000 32%,#000c 54%,#0005 72%,#0002 83%,transparent 95%);
+}
+.art img{
+  width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.96);
+  transition:transform .8s var(--smooth);
+}
+.voyah .art img{filter:saturate(.69) brightness(.96)}
+.in-house .art img{filter:saturate(.82) brightness(1.24)}
+.voyah .art::after{
+  content:"";position:absolute;inset:0;mix-blend-mode:multiply;
+  background:linear-gradient(#fbd2bc,#ffcfbd 22%,#fff 39%,#9bc2d6 62%);
+}
+.card h3{position:absolute;left:12%;bottom:21%;font-weight:700;font-size:10cqw;line-height:1.15;letter-spacing:-.024em;white-space:nowrap}
+.card p{position:absolute;top:14%;right:32%;font-size:calc(5.4cqw - 4px);opacity:.6;line-height:1.28;text-align:right;letter-spacing:.012em;white-space:nowrap}
+/* 保留原图比例，按徽标轮廓调整视觉大小。 */
+.emblem{
+  position:absolute;right:5.2%;bottom:4.3%;width:calc(15.45% * var(--mark-scale,1));height:calc(10.15cqw * var(--mark-scale,1));
+  object-fit:contain;object-position:right center;
+}
+.beijing-offroad,.saic-volkswagen{--mark-scale:.88}
+.xiaomi{--mark-scale:.76}
+.saic-maxus,.gac-toyota{--mark-scale:.7}
+.in-house,.lingdong-robotics{--mark-scale:.84}
+.plane-draft{--mark-scale:.95}
+h3{font-size:clamp(21px,1.75vw,42px);line-height:1.32;font-weight:600;letter-spacing:-.04em}
+.track{height:2px;margin-top:1.6em;background:#ffffff22;margin-right:var(--pad);overflow:hidden}
+.track span{display:block;background:#ebebf4;height:100%}
+#work.expanded{display:block;padding-right:var(--pad)}
+.expanded .work-side{flex-direction:row;align-items:center;justify-content:space-between}
+.expanded .switch{margin:0}.expanded .reset{margin:0 0 0 1.5em}.expanded h2{margin-right:auto}
+.expanded .rail-actions,.expanded .track{display:none}
+.expanded #rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0}
+.expanded .card{width:100%;min-width:0}
+#career{border-top:1px solid var(--line);padding-right:var(--pad)}
+.career-heading{display:flex;flex-direction:column;align-items:flex-start;gap:2rem}
+.resume-link{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:44px;padding:.78em 1.2em;border:1px solid var(--line);border-radius:4em;font-size:.94rem;font-weight:600;transition:background .28s,color .28s}
+.resume-link:is(:hover,:focus-visible){color:var(--paper);background:var(--ink)}
+.resume-link svg{transform:rotate(90deg)}
+.history{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{font-weight:500;display:grid;grid-template-columns:20% minmax(0,1fr) 25% 1.6em;align-items:center;gap:.8em;padding:2.2em 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(18px,1.5vw,32px);transition:transform .36s var(--smooth)}
+summary time,summary span,.history ul{color:var(--muted)}
+summary .period{font-variant-numeric:tabular-nums;font-size:.93em;white-space:nowrap}
+summary svg{justify-self:end;transition:transform .4s var(--smooth)}
+details[open] svg{transform:rotate(45deg)}
+.history ul{margin:-.65em 0 2.1em calc(20% + .8em);padding:0 2.4em 0 1.15em;line-height:1.7;text-wrap:pretty;animation:show .35s var(--smooth)}
+.history li::marker{color:var(--accent);font-size:.85em}
+.history li+li{margin-top:.55em}
+@keyframes show{from{opacity:0;transform:translateY(5px)}}
+.appear{animation:up .72s var(--smooth) backwards;animation-delay:var(--delay,0s)}
+@keyframes up{from{opacity:.6;transform:translateY(1.1rem)}}
+.contact-info{padding:clamp(56px,6vw,135px) var(--pad) 2.3em;background:var(--paper);border-top:1px solid var(--line)}
+.foot-label,.end,.methods{display:flex;justify-content:space-between;align-items:center}
+.to-top svg{transform:rotate(-90deg)}
+.methods{margin:5.5em 0 6.6em;justify-content:start;gap:10vw}
+.methods>div{position:relative}
+.methods span{color:var(--muted);display:block;margin-bottom:.7em}
+.methods a{font-size:clamp(26px,3.4vw,82px);font-weight:600;line-height:1.25;letter-spacing:-.025em;display:inline-flex;align-items:center;gap:.34em}
+.methods svg{width:.73em;height:.73em}
+.end img{filter:invert(1)}
+.methods small{position:absolute;left:0;top:100%}
+.copy{font-size:clamp(24px,2.8vw,57px);margin-left:.3em;padding:.18em}
+.end{border-top:1px solid var(--line);padding-top:2em;font-size:.93em}
+@media(hover:hover){
+  .card:hover{background:#22222b}
+  .card:hover .corner svg,.card:focus-visible .corner svg,.circle:hover:not(:disabled),.switch:hover{background:var(--ink);color:var(--paper)}
+  .card:hover .corner svg{transform:rotate(45deg)}
+  .card:hover .art img{transform:scale(1.06)}
+  summary:hover h3{transform:translateX(.24em)}
+  .copy:hover{color:var(--accent)}
+  .to-top:hover svg{transform:translateY(-3px) rotate(-90deg)}
+}
+.showing{overflow:hidden}
+#cockpit{position:fixed;inset:0;margin:auto;width:92vw;width:min(94vw,calc((100dvh - 100px)*16/9),2048px);padding:0;max-width:94vw;border:none;background:transparent;overflow:visible;color:white}
+#cockpit::backdrop{background:rgb(11 18 25 / .91);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tools{display:flex;gap:1.6em;align-items:center;margin-bottom:.92em}
+.tools strong{font-size:1.22em;flex:1}
+.tools a,.to-top{display:inline-flex;align-items:center;gap:.4em;font-size:.94em}
+.tools .circle{border-color:#fff7;width:42px}
+.close svg{transform:rotate(45deg)}
+.demo{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;border-radius:1.15vw;box-shadow:0 0 0 6px #101013,0 0 0 7px #ffffff4d,0 20px 50px #06080966;overflow:hidden;background:#16171c;animation:expand .56s var(--smooth)}
+@keyframes expand{from{transform:perspective(1200px) translate(17%,-4%) scale(.42) rotateY(-16deg) rotateZ(-5deg)}}
+.demo iframe{position:absolute;inset:0;width:100%;height:100%;border:none;visibility:hidden;opacity:0;transition:opacity .24s}
+.demo iframe.ready{visibility:visible;opacity:1}
+.cockpit-progress{display:grid;justify-items:center;gap:1em;font-size:clamp(13px,1em,18px)}
+.cockpit-progress button,.vehicle-load{min-height:42px;border:1px solid #ffffff59;border-radius:32px;padding:0 1em;font-weight:600}
+.vehicle-load{gap:.28em;font-size:.94em;white-space:nowrap}
+.vehicle-load small{font-weight:400;color:#d0cfe1;margin-left:.4em}
+.cockpit-progress button:hover,.vehicle-load:hover{background:#ffffff14}
+/* Align the pointer to the centre of the 100px temperature control on the 1920px dock. */
+.cockpit-tip{position:absolute;z-index:1;pointer-events:none;bottom:calc(10% + 8px);left:76.77%;transform:translateX(-50%);white-space:nowrap;padding:.58em 1em;font-size:clamp(12px,1.05vw,18px);font-weight:500;background:#211e30;box-shadow:0 0 0 1px #ffffff40,0 3px 18px #0003;border-radius:2em}
+.cockpit-tip:after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#211e30}
+.rotate-tip{display:none}
+
+@media(max-aspect-ratio:4/3){#home{padding-left:14%}}
+@media(max-aspect-ratio:1/1){
+  #home{padding-left:9%}
+  #home:after{background:linear-gradient(110deg,#0403136e,#07042434 90%),linear-gradient(0deg,var(--paper),transparent 20%)}
+  .signature h1{font-size:5.8vw}
+}
+@media(max-width:1000px){
+  :root{--side:24vw;--pad:4vw}
+  #work,#career{padding-block:110px 82px}
+  .work-side{padding-bottom:1.65em}
+  .expanded #rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{flex-basis:clamp(250px,31vw,325px)}
+  #career{display:block}
+  .career-heading{flex-direction:row;align-items:center;justify-content:space-between;gap:.6em;margin-bottom:2rem}
+  .resume-link{font-size:13px}
+  summary{grid-template-columns:18% 1fr 22% 1.5em;gap:.5em}
+  .history ul{margin-left:calc(18% + .5em)}
+}
+@media(max-width:720px){
+  :root{--pad:5.1vw;--gap:3.6vw}
+  #home{padding:100px 3% 82px 6%}
+  .floating{top:max(15px,env(safe-area-inset-top))}
+  .floating nav{font-size:clamp(12px,3.33vw,14px);gap:0;padding:.35em}
+  .floating a{padding:.88em .88em}
+  .floating a:first-child{padding-right:1.05em}
+  .floating a img{width:2.15em}
+  .signature{font-size:clamp(13px,3.54vw,17px)}
+  .signature h1{font-size:min(8.65vw,54px);line-height:1.27;margin:.53em 0}
+  .directory{font-size:clamp(11px,2.87vw,14px);gap:.3em 1.14em}
+  .actions{margin:2.3em 0 1.48em;gap:1.65em}
+  .actions .explore{padding:1.12em 1.64em;gap:1.3em}
+  .summary{line-height:1.86}
+  #work{scroll-margin-top:14px;display:block;position:relative;padding:94px 0 110px}
+  .work-side{flex-direction:row;align-items:center;justify-content:space-between;padding:0 var(--pad) 28px;flex-wrap:wrap}
+  .switch{margin:0;font-size:13px;min-height:44px}
+  .reset,.expanded .reset{margin:.65em 0 0;width:100%;min-height:32px;justify-content:flex-start}
+  .rail-actions{position:absolute;bottom:42px;left:var(--pad)}
+  #rail{padding-left:var(--pad);scroll-padding-left:var(--pad)}
+  .card{flex-basis:min(76vw,370px)}
+  .card p{font-size:max(13px,calc(5.4cqw - 4px));opacity:.76}
+  .track{position:absolute;bottom:64px;left:max(40vw,135px);right:0}
+  #work.expanded{padding:94px var(--pad) 55px}
+  .expanded .work-side{padding-inline:0}
+  .expanded #rail{grid-template-columns:1fr;gap:24px}
+  #career{padding:83px var(--pad) 66px}
+  summary{grid-template-columns:1fr auto 26px;gap:9px 10px;padding:22px 0}
+  summary h3{grid-row:1;grid-column:1/3;font-size:clamp(16px,4.7vw,22px)}
+  summary svg{grid-column:3;grid-row:1/3;align-self:center}
+  summary span,summary time{font-size:13px;grid-row:2}
+  .history ul{margin:0 0 20px;padding-right:0;line-height:1.75}
+  .methods{flex-direction:column;align-items:flex-start;gap:36px;margin:50px 0}
+  .methods a{font-size:clamp(19px,6.25vw,30px)}
+  .methods span{font-size:13px;margin-bottom:4px}
+  .methods small{font-size:12px}
+  .tools{font-size:13px;gap:clamp(6px,2.4vw,16px)}
+  .vehicle-load{min-height:44px;padding:0 .8em}
+  .tools .circle{width:44px}
+  .tools a{min-height:44px}
+}
+@media(max-width:900px) and (orientation:portrait){
+  .rotate-tip{display:block;line-height:1.55;margin-top:26px;font-size:14px;color:#dbdbe4;text-align:center}
+}
+@media(max-width:440px){
+  .cockpit-tip{transform:translateX(-62%)}
+  .cockpit-tip:after{left:62%}
+}
+@media(max-width:370px){
+  .tools strong{font-size:14px}
+  .vehicle-load{flex-wrap:wrap;width:70px;line-height:1.15;align-content:center;gap:2px;padding:0}
+  .vehicle-load small{margin:0;width:100%}
+  .summary{font-size:min(1em,3.92vw);letter-spacing:0}
+  .directory{gap:.75em;font-size:3.31vw}
+  .directory a{gap:.3em}
+  .actions{gap:1.2em}
+  .actions .explore{gap:1em}
+}
+@media(max-height:590px) and (orientation:landscape){
+  :root{--pad:max(3vw,env(safe-area-inset-left))}
+  #home{padding:65px 4% 18px 14%}
+  .floating{top:7px}
+  .floating nav{font-size:11px}
+  .signature{font-size:12px}
+  .signature h1{font-size:clamp(24px,7.65vh,38px);margin:.25em 0}
+  .actions{margin:1em 0 .45em}
+  .actions .explore{padding:.9em 1.42em}
+  .beneath{display:none}
+  /* Keep the controls outside the screen, leaving the full height to the HMI. */
+  #cockpit{
+    --safe-x:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));
+    --safe-y:max(10px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+    inset:0 60px 0 0;
+    width:min(calc(100vw - 2 * var(--safe-x) - 60px),calc((100dvh - 2 * var(--safe-y)) * 16 / 9));
+    max-height:none;
+  }
+  .tools{position:absolute;left:calc(100% + 14px);top:0;flex-direction:column-reverse;gap:12px;margin:0}
+  .tools strong{display:none}
+  .tools .circle,.tools a{width:44px;height:44px}
+  .tools a{border:1px solid #ffffff59;border-radius:50%;font-size:0;justify-content:center}
+  .tools a svg{width:20px;height:20px}
+  .vehicle-load{position:relative;padding:0;width:44px;height:44px;font-size:13px}
+  .vehicle-load span{display:none}
+  .vehicle-load small{position:absolute;top:calc(100% + 4px);font-size:11px;margin:0}
+  #work,#career,#work.expanded{scroll-margin-top:0;padding-top:66px}
+  .rail-actions{margin-top:min(17vh,65px)}
+  #work:not(.expanded) .card{flex-basis:max(218px,29vw)}
+  .methods{margin-bottom:clamp(28px,9vh,52px)}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+#signoff {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  padding: max(10px, 1.2vw) var(--pad, 4.45vw) max(32px, 4.4vw, env(safe-area-inset-bottom));
+}
+#signoff img { display: block; width: 100%; height: auto; opacity: .4; }
+#signoff.dots-pending img, #signoff.dots-ready img { opacity: 0; }
+#signoff canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+</style>
+  <script type="module">var h=(t,r=document)=>r.querySelector(t),c=h("#cockpit"),N=h(".demo"),A=h(".cockpit-progress",N),D=h("[role=status]",A),x=h("button",A),H=h(".cockpit-tip",N),b=h(".vehicle-load",c),te="zy-cockpit-interacted-v1",s,E,z,ne,L,k,v,F=!1;try{F=localStorage.getItem(te)==="1"}catch{}function pe(){if(F)return;H.hidden=!1;let t=s.contentDocument,r=()=>{H.hidden=!0,F=!0;try{localStorage.setItem(te,"1")}catch{}t.removeEventListener("pointerdown",r,!0),t.removeEventListener("click",r,!0)};t.addEventListener("pointerdown",r,!0),t.addEventListener("click",r,!0)}function me(){let t=navigator.connection;return matchMedia("(pointer: coarse), (max-width: 900px)").matches||t?.saveData||["slow-2g","2g","3g"].includes(t?.effectiveType)||t?.downlink<3||t?.rtt>=350||performance.now()-ne>2200}function re(){!v||k||!L||(k=!0,b.hidden=!0,s.contentWindow.postMessage("hmi:start-vehicle-download",location.origin),s.contentWindow.postMessage("hmi:activate-vehicle",location.origin))}function oe(){!s||v||(clearTimeout(E),D.textContent="\u7F51\u7EDC\u5DF2\u65AD\u5F00\uFF0C\u8FDE\u63A5\u540E\u53EF\u91CD\u8BD5",x.hidden=!1)}function ie(){clearTimeout(E),s?.contentWindow?.postMessage("hmi:dispose",location.origin),s?.remove(),s=null,b.hidden=H.hidden=x.hidden=!0,k=v=!1}function P(){if(ie(),L=!0,ne=performance.now(),A.hidden=!1,D.textContent="\u6B63\u5728\u6253\u5F00\u5EA7\u8231\u2026",s=document.createElement("iframe"),s.title="\u667A\u80FD\u5EA7\u8231\u4EA4\u4E92\u539F\u578B",s.allowFullscreen=!0,s.src="/zhuyan/hmi/?mode=single&capture&preview&controlsFirst&v=cockpit-33",N.append(s),navigator.onLine===!1)return oe();E=setTimeout(()=>{D.textContent="\u7F51\u7EDC\u8F83\u6162\uFF0C\u6B63\u5728\u52A0\u8F7D\u5EA7\u8231\u63A7\u4EF6\u2026",E=setTimeout(()=>{x.hidden=!1},1e4)},5e3)}function se(t){if(!c.open){if(!c.showModal){location.href="/zhuyan/hmi/";return}z=t||document.activeElement,c.showModal(),document.documentElement.classList.add("showing"),P()}}window.addEventListener("message",t=>{!s||t.source!==s.contentWindow||t.origin!==location.origin||((t.data==="hmi:vehicle-visible"||t.data==="hmi:vehicle-hidden")&&(L=t.data==="hmi:vehicle-visible",b.hidden=!v||!L||k),t.data==="hmi:interface-ready"&&!v&&(clearTimeout(E),v=!0,A.hidden=!0,s.classList.add("ready"),pe(),me()||re(),b.hidden=k||!L))});window.addEventListener("offline",oe);window.addEventListener("online",()=>{c.open&&!v&&!x.hidden&&P()});x.onclick=P;b.onclick=re;h(".close",c).onclick=()=>c.close();c.addEventListener("click",t=>{t.target===c&&c.close()});c.addEventListener("close",()=>{document.documentElement.classList.remove("showing"),ie(),z?.focus({preventScroll:!0}),z=null});function ce(t){let r=document.querySelector("#work"),n=r.querySelector("#rail"),l=[...n.children],J=r.querySelector(".prev"),$=r.querySelector(".next"),j=r.querySelector(".track span"),I=r.querySelector(".switch"),q=r.querySelector(".reset"),de=[...document.querySelectorAll(".directory a")],p=l,m=!1,y="",u=null,T=()=>t.matches?"auto":"smooth",w=()=>p.length>1?p[1].offsetLeft-p[0].offsetLeft:n.clientWidth;function C(){if(m)return;let e=n.scrollWidth,o=n.clientWidth,i=Math.min(Math.max(0,n.scrollLeft),e-o);J.disabled=i<=1,$.disabled=e-o-i<=1,j.style.width=100*o/e+"%",j.style.transform="translateX("+100*i/o+"%)"}let K=e=>n.scrollBy({left:e*w(),behavior:T()});J.onclick=()=>K(-1),$.onclick=()=>K(1),n.addEventListener("scroll",C,{passive:!0}),addEventListener("resize",C),n.addEventListener("keydown",e=>{if(m||!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();let o=e.key==="ArrowLeft"?-1:1,i=p.indexOf(e.target.closest(".card"));if(i<0){K(o);return}let d=p[i+o];d&&(d.focus({preventScroll:!0}),n.scrollTo({left:(i+o)*w(),behavior:T()}))}),n.addEventListener("dragstart",e=>e.preventDefault()),n.addEventListener("pointerdown",e=>{e.pointerType==="mouse"&&!e.button&&!m&&(u={x:e.clientX,left:n.scrollLeft,id:e.pointerId})}),n.addEventListener("pointermove",e=>{if(!u||e.pointerId!==u.id||!e.buttons)return;let o=u.x-e.clientX;if(!n.hasPointerCapture(e.pointerId)){if(Math.abs(o)<6)return;n.setPointerCapture(e.pointerId),n.classList.add("dragging")}n.scrollLeft=u.left+o});function ue(){if(!u||(u=null,!n.classList.contains("dragging")))return;let e=Math.round(n.scrollLeft/w())*w();n.classList.remove("dragging"),n.scrollTo({left:e,behavior:T()})}for(let e of["pointerup","pointercancel","lostpointercapture"])n.addEventListener(e,ue);n.addEventListener("pointerleave",()=>{u&&!n.classList.contains("dragging")&&(u=null)});function M(e,o=!1){let i=de.find(d=>d.dataset.category===e);y=i?e:"",m=o,r.classList.toggle("expanded",o),I.setAttribute("aria-expanded",String(o)),I.querySelector(".switch-label").textContent=o?"\u6A2A\u5411\u6D4F\u89C8":"\u5168\u90E8\u4F5C\u54C1",q.hidden=!y,y&&(q.textContent=i.lastChild.textContent.trim()+" \xD7"),p=l.filter(d=>(d.hidden=!!y&&!d.dataset.tags.split(" ").includes(y),!d.hidden)),q.setAttribute("aria-label","\u53D6\u6D88\u5206\u7C7B\u7B5B\u9009"),n.scrollLeft=0,C()}I.onclick=()=>{M("",!m),r.scrollIntoView({block:"start",behavior:"instant"})},q.onclick=()=>{M(""),I.focus({preventScroll:!0})},document.querySelectorAll('a[href="#work"]').forEach(e=>e.addEventListener("click",o=>{!o.metaKey&&!o.ctrlKey&&!o.shiftKey&&!o.altKey&&M(e.dataset.category||"")}));let O="zy:last-project";n.addEventListener("click",e=>{let o=e.target.closest(".card");if(!o||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;let i={category:y,expanded:m,path:o.pathname,left:n.scrollLeft,top:o.getBoundingClientRect().top};try{sessionStorage.setItem(O,JSON.stringify(i))}catch{}});let f;try{f=JSON.parse(sessionStorage.getItem(O)),sessionStorage.removeItem(O)}catch{}let fe=f&&location.hash==="#work"&&document.referrer===location.origin+f.path,he=performance.getEntriesByType("navigation")[0]?.type==="back_forward",Y=l.find(e=>e.pathname===f?.path);Y&&(he||fe)?(M(f.category,f.expanded),n.scrollLeft=f.left,f.expanded&&addEventListener("pageshow",()=>{window.scrollBy({top:Y.getBoundingClientRect().top-f.top,behavior:"instant"})},{once:!0})):C();let R=e=>{let o=e.dataset.src;o&&(delete e.dataset.src,e.onerror=()=>{e.onerror=null,e.src=o+"?retry=1"},e.src=o)},_=l.map(e=>e.querySelector(".art img"));if(!("IntersectionObserver"in window)){_.forEach(R);return}let G=new IntersectionObserver(e=>{for(let{target:o,isIntersecting:i}of e)i&&(R(o),G.unobserve(o))},{rootMargin:"240px 0px"}),W=!1;function Q(){W||(W=!0,_.forEach(e=>G.observe(e)),U())}function U(){if(m)return;let e=w(),o=Math.max(0,Math.floor(n.scrollLeft/e)),i=Math.ceil(n.clientWidth/e)+1;p.slice(o,o+i).forEach((d,ee)=>{let B=d.querySelector(".art img");B.dataset.src&&(B.fetchPriority=ee===0?"high":ee===i-1?"low":"auto",R(B))})}let Z=new IntersectionObserver(([e])=>{e.isIntersecting&&(Q(),Z.disconnect())},{rootMargin:"0px 0px -8px 0px"});Z.observe(r),document.querySelectorAll('a[href="#work"]').forEach(e=>e.addEventListener("click",Q)),n.addEventListener("scroll",()=>{W&&U()},{passive:!0})}var g=t=>document.querySelector(t),S=matchMedia("(prefers-reduced-motion: reduce)"),ae=[...document.querySelectorAll(".floating a")],V=ae.map(t=>g(t.hash)),ve=g(".floating"),le=()=>{let t=scrollY+innerHeight>=document.documentElement.scrollHeight-3,r=0;V.forEach((n,l)=>{n.getBoundingClientRect().top<innerHeight*.34&&(r=l)}),t&&(r=V.length-1),ae.forEach((n,l)=>{l===r?n.hasAttribute("aria-current")||n.setAttribute("aria-current","location"):n.removeAttribute("aria-current")}),ve.classList.toggle("compact",V[0].getBoundingClientRect().bottom<innerHeight*.18)},X=!1;function ge(){X||(X=!0,requestAnimationFrame(()=>{X=!1,le()}))}for(let t of["scroll","resize","pageshow"])addEventListener(t,ge,{passive:!0});ce(S);le();g("[data-demo]").addEventListener("click",t=>{t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||(t.preventDefault(),se(t.currentTarget))});g(".copy").addEventListener("click",async()=>{let t=g(".methods small"),r=g(".address");try{await navigator.clipboard.writeText(r.textContent),t.textContent="\u90AE\u7BB1\u5DF2\u590D\u5236"}catch{let n=document.createRange();n.selectNodeContents(r),getSelection().removeAllRanges(),getSelection().addRange(n),t.textContent="\u5DF2\u9009\u4E2D\uFF0C\u8BF7\u590D\u5236"}setTimeout(()=>t.textContent="",2400)});if("IntersectionObserver"in window&&!S.matches){let t=new IntersectionObserver(r=>{for(let{target:n,isIntersecting:l}of r)l&&(n.classList.add("appear"),t.unobserve(n))},{threshold:.06});document.querySelectorAll(".card, .history details, .methods").forEach((r,n)=>{r.style.setProperty("--delay",n%3*45+"ms"),t.observe(r)})}var a=g("#light");if(a instanceof HTMLVideoElement){let t=!1,r=()=>{if(!(t&&!document.hidden&&!c.open&&!S.matches)){a.pause();return}a.src||(a.src=a.dataset.url,a.muted=!0,a.playbackRate=.8),a.play().catch(()=>{})};"IntersectionObserver"in window?new IntersectionObserver(([n])=>{t=n.isIntersecting&&n.intersectionRatio>=.18,r()},{threshold:.18}).observe(a):(t=!0,r()),S.addEventListener?.("change",r),document.addEventListener("visibilitychange",r),addEventListener("pageshow",r),new MutationObserver(r).observe(c,{attributes:!0,attributeFilter:["open"]}),a.addEventListener("error",()=>{a.hidden=!0})}else if(!S.matches){let t=()=>import("./light.js").then(r=>r.light(a)).catch(()=>{a.style.visibility="hidden"});if("IntersectionObserver"in window&&location.hash&&location.hash!=="#home"){let r=new IntersectionObserver(([n])=>{n.isIntersecting&&(r.disconnect(),t())});r.observe(a)}else t()}
+</script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4.5 19.5 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></symbol>
+    <symbol id="turn" viewBox="0 0 32 32"><path d="M2 10h19v18m-9-9 9 9 9-9"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  </defs>
+</svg>
+<header class="floating">
+  <nav aria-label="主导航">
+    <a href="#home" aria-current="location"><img src="/zhuyan/mark.svg?v=zy2" alt="朱炎 · 首页" width="36" height="18"></a>
+    <a href="#work">精选作品</a>
+    <a href="#career">个人履历</a>
+    <a href="#contact">联系我</a>
+  </nav>
+</header>
+<main>
+<section id="home" aria-labelledby="hero-title">
+  <div class="film" aria-hidden="true"><canvas id="light"></canvas></div>
+  <div class="signature">
+    <p class="edition">设计作品集<span>/</span>2026</p>
+    <h1 id="hero-title">朱炎 <span>· Zhu Yan</span><br>资深 HMI 视觉设计师</h1>
+    <p class="summary">9 年以上设计经验，专注智能座舱与数字仪表。<br>牵头搭建座舱设计系统，主导多款车型的视觉设计。</p>
+    <div class="actions"><a href="#work" class="explore">探索作品<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <a class="experience" data-demo href="/zhuyan/hmi/">体验智能座舱<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </div>
+    <div class="directory" aria-label="作品分类">
+      <a href="#work" data-category="cockpit"><span>01</span> 智能座舱</a>
+      <a href="#work" data-category="cluster"><span>02</span> 数字仪表</a>
+      <a href="#work" data-category="device"><span>03</span> 智能终端</a>
+      <a href="#work" data-category="system"><span>04</span> 设计系统</a>
+    </div>
+  </div>
+  <a href="#work" class="beneath" aria-label="向下浏览作品"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+  <section id="work" aria-labelledby="work-heading">
+    <div class="work-side">
+      <h2 id="work-heading">作品<svg aria-hidden="true"><use href="#turn"/></svg></h2>
+      <button class="switch" aria-expanded="false" aria-controls="rail"><span class="grid-icon" aria-hidden="true"></span><span class="switch-label">全部作品</span><small>11</small></button>
+      <button type="button" class="reset" hidden></button>
+      <div class="rail-actions">
+        <button class="circle prev" aria-label="上一组作品"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle next" aria-label="下一组作品"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="shelf"><div id="rail" role="region" aria-label="项目作品，左右滚动查看更多" tabindex="0">
+  <a class="card voyah" data-tags="system" href="/zhuyan/projects/voyah/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/voyah.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/voyah.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>岚图汽车</h3>
+    <p>逍遥座舱<br>设计系统</p>
+    <img class="emblem" src="/zhuyan/marks/voyah.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card gac-toyota" data-tags="cockpit system" href="/zhuyan/projects/gac-toyota/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/gac-toyota.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/gac-toyota.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>广汽丰田</h3>
+    <p>座舱应用<br>与视觉规范</p>
+    <img class="emblem" src="/zhuyan/marks/gac-toyota.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card beijing-offroad" data-tags="cockpit cluster" href="/zhuyan/projects/beijing-offroad/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/beijing-offroad.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/beijing-offroad.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>北京越野</h3>
+    <p>越野中控<br>与数字仪表</p>
+    <img class="emblem" src="/zhuyan/marks/beijing-offroad.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card saic-maxus" data-tags="cockpit" href="/zhuyan/projects/saic-maxus/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/saic-maxus.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/saic-maxus.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>上汽大通</h3>
+    <p>中控系统<br>日间与夜间</p>
+    <img class="emblem" src="/zhuyan/marks/saic-maxus.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card saic-volkswagen" data-tags="cockpit" href="/zhuyan/projects/saic-volkswagen/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/saic-volkswagen.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/saic-volkswagen.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>上汽大众</h3>
+    <p>宽屏车机界面</p>
+    <img class="emblem" src="/zhuyan/marks/saic-volkswagen.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card tank-suv" data-tags="cluster" href="/zhuyan/projects/tank-suv/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/tank-suv.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/tank-suv.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>坦克SUV</h3>
+    <p>机械与经典仪表</p>
+    <img class="emblem" src="/zhuyan/marks/tank-suv.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card wey" data-tags="cockpit cluster" href="/zhuyan/projects/wey/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/wey.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/wey.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>魏牌</h3>
+    <p>驾驶辅助<br>与能耗管理</p>
+    <img class="emblem" src="/zhuyan/marks/wey.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card xiaomi" data-tags="device" href="/zhuyan/projects/xiaomi/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/xiaomi.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/xiaomi.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>小米</h3>
+    <p>智能手表<br>200+表盘</p>
+    <img class="emblem" src="/zhuyan/marks/xiaomi.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card in-house" data-tags="cluster device" href="/zhuyan/projects/in-house/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/in-house.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/in-house.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>二轮车项目</h3>
+    <p>二轮车仪表<br>四套主题</p>
+    <img class="emblem" src="/zhuyan/marks/in-house.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card lingdong-robotics" data-tags="device" href="/zhuyan/projects/lingdong-robotics/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/lingdong-robotics.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/lingdong-robotics.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>聆动机器人</h3>
+    <p>机器人控制<br>与编程</p>
+    <img class="emblem" src="/zhuyan/marks/lingdong-robotics.svg" alt="" loading="lazy" draggable="false">
+  </a>
+  <a class="card plane-draft" data-tags="system cockpit" href="/zhuyan/projects/plane-draft/">
+    <span class="corner"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+    <div class="art" aria-hidden="true">
+      <img data-src="/zhuyan/covers/plane-draft.webp" alt="" decoding="async" draggable="false">
+      <noscript><img src="/zhuyan/covers/plane-draft.webp" alt="" loading="lazy"></noscript>
+    </div>
+    <h3>飞机稿</h3>
+    <p>座舱界面<br>与组件规范</p>
+    <img class="emblem" src="/zhuyan/marks/plane-draft.svg" alt="" loading="lazy" draggable="false">
+  </a></div>
+      <div class="track" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section id="career" aria-labelledby="job-heading">
+    <div class="career-heading">
+      <h2 id="job-heading">履历<svg aria-hidden="true"><use href="#turn"/></svg></h2>
+      <a class="resume-link" href="/zhuyan/zhuyan-resume.pdf" download="朱炎-资深HMI视觉设计师-个人简历.pdf">下载 PDF 简历<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="history">
+  <details open><summary><span class="period"><time datetime="2023-10">2023.10</time> 至今</span><h3>润芯微智能科技有限公司</h3><span>资深视觉设计师</span><svg aria-hidden="true"><use href="#add"/></svg></summary>
+    <ul><li>作为视觉负责人，牵头完成多个智能座舱项目的设计，把控团队整体设计质量。</li><li>搭建座舱设计系统，整理深浅色样式、通用控件和页面模板，供不同车型复用。</li><li>组织方案评审，统一中控屏与数字仪表的视觉规范，协同研发推进量产交付。</li></ul>
+  </details>
+  <details ><summary><span class="period"><time datetime="2021-07">2021.07</time> – <time datetime="2023-09">2023.09</time></span><h3>上海仙豆智能有限公司</h3><span>视觉设计师</span><svg aria-hidden="true"><use href="#add"/></svg></summary>
+    <ul><li>参与长城汽车座舱项目，负责数字仪表和中控屏的视觉设计。</li><li>设计辅助驾驶界面，通过布局和色彩区分行车信息、系统状态与驾驶提示。</li><li>与研发逐项核对界面细节，跟进问题修正和各阶段的设计验收。</li></ul>
+  </details>
+  <details ><summary><span class="period"><time datetime="2020-07">2020.07</time> – <time datetime="2021-07">2021.07</time></span><h3>上海快牛智能</h3><span>资深 UI 设计师</span><svg aria-hidden="true"><use href="#add"/></svg></summary>
+    <ul><li>主导泰国业务的移动应用设计，梳理核心流程，优化页面布局和交互反馈。</li><li>制定界面规范，统一常用控件的样式，优化团队的设计与交付流程。</li><li>为国内业务团队和集团提供设计支持。</li></ul>
+  </details>
+  <details ><summary><span class="period"><time datetime="2018-08">2018.08</time> – <time datetime="2020-07">2020.07</time></span><h3>江苏省领秀科技有限公司</h3><span>设计负责人</span><svg aria-hidden="true"><use href="#add"/></svg></summary>
+    <ul><li>负责移动应用的整体设计，围绕用户的操作路径优化页面布局和交互体验。</li><li>组建设计团队，分配项目任务、审核设计稿，组织团队分享项目经验。</li></ul>
+  </details>
+  <details ><summary><span class="period"><time datetime="2017-01">2017.01</time> – <time datetime="2018-07">2018.07</time></span><h3>上海宜泉资本信息有限公司</h3><span>高级 UI 设计师</span><svg aria-hidden="true"><use href="#add"/></svg></summary>
+    <ul><li>负责网站、手机应用、平板应用和客户关系管理系统的界面设计。</li><li>建立跨端视觉与交互规范，统一常用控件的样式和操作反馈。</li><li>对照设计稿检查开发版本，与研发一起修正界面细节，完成上线前的设计验收。</li></ul>
+  </details></div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="contact-info">
+    <div class="foot-label"><h2>联系我<svg aria-hidden="true"><use href="#turn"/></svg></h2><a class="to-top" href="#home">返回顶部<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="methods">
+      <div><span>邮箱</span><a class="address" href="mailto:www.zhuyan321@qq.com">www.zhuyan321@qq.com</a><button aria-label="复制邮箱" class="copy"><svg aria-hidden="true"><use href="#copy"/></svg></button><small role="status"></small></div>
+      <div><span>联系电话</span><a href="tel:18605175440">18605175440<svg aria-hidden="true"><use href="#diagonal"/></svg></a></div>
+    </div>
+    <div class="end"><span>© 2026 朱炎 Zhu Yan</span><a href="#home" aria-label="返回首页"><img src="/zhuyan/mark.svg?v=zy2" width="50" height="25" alt="Zhu Yan"></a></div>
+  </div>
+  <div id="signoff" lang="en">
+  <img src="/zhuyan/signoff.svg" width="1648" height="156" loading="lazy" decoding="async" fetchpriority="low" alt="Designed by Zhu Yan">
+</div>
+<script type="module">
+  const signoff = document.getElementById('signoff')
+  if ('IntersectionObserver' in window) {
+    // Prevent the solid fallback from flashing before the particles gather.
+    signoff.classList.add('dots-pending')
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      near.disconnect()
+      const fallback = () => signoff.classList.remove('dots-pending')
+      const timeout = setTimeout(fallback, 2200)
+      import('/zhuyan/signoff.js').then(m => m.mount(signoff)).catch(() => {
+        fallback()
+      }).finally(() => clearTimeout(timeout))
+    }, {rootMargin:'320px 0px'})
+    near.observe(signoff)
+  }
+</script>
+
+</footer>
+<dialog id="cockpit" aria-label="体验智能座舱">
+  <div class="tools">
+    <strong>智能座舱</strong>
+    <button class="vehicle-load" hidden aria-label="加载 3D 车模，模型约 40 MB"><span>加载 </span>3D<small>约 40 MB</small></button>
+    <a href="/zhuyan/hmi/" aria-label="独立打开" title="独立打开" target="_blank" rel="noopener">独立打开<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <button class="close circle" aria-label="关闭体验" autofocus><svg aria-hidden="true"><use href="#add"/></svg></button>
+  </div>
+  <div class="demo">
+    <div class="cockpit-progress"><span role="status">正在打开座舱…</span><button hidden>重新加载</button></div>
+    <span class="cockpit-tip" role="status" hidden>点底栏温度，试试调节风量</span>
+  </div>
+  <p class="rotate-tip">将手机转为横屏，放大体验座舱</p>
+</dialog>
+</body>
+</html>

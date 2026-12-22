@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="135px" height="135px" viewBox="0 0 135 135" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>BC4FCAB5-6B72-48AF-B71E-A069DD1D2191</title>
+    <defs>
+        <path d="M0,0 L1920,0 L1920,1080 L0,1080 Z" id="path-1"></path>
+        <path d="M630,0 L765,0 L765,135 L630,135 Z M420,0 L555,0 L555,135 L420,135 Z M210,0 L345,0 L345,135 L210,135 Z M103.5,103.5 L31.5,103.5 L31.5,31.5 L103.5,31.5 Z" id="path-2"></path>
+        <path d="M135,135 L0,135 L0,0 L135,0 Z" id="path-3"></path>
+    </defs>
+    <g id="首页" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="播放器完全沉浸态" transform="translate(-1275, -855)" xlink:href="#path-1">
+            <use fill="color(display-p3 0.000 0.000 0.000)" xlink:href="#path-1"></use>
+            <g id="层叠-4" transform="translate(1065, 855)" xlink:href="#path-2" fill="color(display-p3 1.000 1.000 1.000)">
+                <g id="pause" transform="translate(210, 0)" xlink:href="#path-3">
+                    <rect id="热区" fill-opacity="0" x="0" y="0" width="135" height="135"></rect>
+                    <g id="icon/media/pause_64" transform="translate(28.9286, 27.5456)" stroke-width="1">
+                        <g id="icon/media_pause_nol_64" transform="translate(0, 0.1722)">
+                            <rect id="容器" fill-opacity="0" x="0" y="0" width="77.1428571" height="77.1428571"></rect>
+                            <g id="icon" transform="translate(20.8355, 13.2589)">
+                                <path d="M27.9815051,0 L32.2863521,0 C34.4261032,0 36.1607143,1.73461104 36.1607143,3.87436219 L36.1607143,46.7506378 C36.1607143,48.890389 34.4261032,50.625 32.2863521,50.625 L27.9815051,50.625 C25.8417539,50.625 24.1071429,48.890389 24.1071429,46.7506378 L24.1071429,3.87436219 C24.1071429,1.73461104 25.8417539,0 27.9815051,0 Z" id="矩形"></path>
+                                <path d="M3.87436219,0 L8.17920923,0 C10.3189604,0 12.0535714,1.73461104 12.0535714,3.87436219 L12.0535714,46.7506378 C12.0535714,48.890389 10.3189604,50.625 8.17920923,50.625 L3.87436219,50.625 C1.73461104,50.625 0,48.890389 0,46.7506378 L0,3.87436219 C0,1.73461104 1.73461104,0 3.87436219,0 Z" id="矩形备份-2"></path>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>广汽丰田 · 智能座舱系统设计 | 朱炎 Zhu Yan</title>
+  <link rel="canonical" href="https://ryan-pixel72.github.io/zhuyan/projects/gac-toyota/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="朱炎 · 设计作品集">
+  <meta property="og:title" content="广汽丰田 · 智能座舱系统设计 | 朱炎 Zhu Yan">
+  <meta property="og:description" content="广汽丰田 · 视觉设计负责人。 主导座舱视觉提案，定义桌面、设置和多媒体的设计语言，完成 500 多个深浅色界面，跟进至产品上线。">
+  <meta property="og:url" content="https://ryan-pixel72.github.io/zhuyan/projects/gac-toyota/">
+  <meta property="og:image" content="https://ryan-pixel72.github.io/zhuyan/zhuyan-portfolio-2026.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="朱炎 · 资深 HMI 视觉设计师，2026 设计作品集与智能座舱交互原型">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="广汽丰田 · 智能座舱系统设计 | 朱炎 Zhu Yan">
+  <meta name="twitter:description" content="广汽丰田 · 视觉设计负责人。 主导座舱视觉提案，定义桌面、设置和多媒体的设计语言，完成 500 多个深浅色界面，跟进至产品上线。">
+  <meta name="twitter:image" content="https://ryan-pixel72.github.io/zhuyan/zhuyan-portfolio-2026.jpg">
+  <meta name="twitter:image:alt" content="朱炎 · 资深 HMI 视觉设计师，2026 设计作品集与智能座舱交互原型">
+  <meta name="description" content="广汽丰田 · 视觉设计负责人。 主导座舱视觉提案，定义桌面、设置和多媒体的设计语言，完成 500 多个深浅色界面，跟进至产品上线。">
+  <link rel="icon" href="/zhuyan/mark.svg?v=zy2">
+  <link rel="preload" href="/zhuyan/fonts/Detail-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Regular.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Medium.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Semibold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Semibold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Bold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  color-scheme:dark;--still:url('/zhuyan/light.webp');
+  --paper:#09090d;--ink:#f8f8fb;--muted:#aaaab6;--accent:#c6beff;
+  --panel:#19191f;--line:rgb(218 219 249 / .16);
+  --pad:clamp(24px,4.45vw,160px);--gap:clamp(14px,1.35vw,40px);--side:23.5vw;
+  --smooth:cubic-bezier(.2,.73,.21,1);
+  font:400 clamp(14px,1.04vw,23px)/1.5 MiSans,'PingFang SC',sans-serif;
+  color:var(--ink);background:var(--paper);scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+@media(max-width:720px) and (max-aspect-ratio:3/4){
+  :root:not(.reference){--still:url('/zhuyan/light-phone.webp')}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{overflow-anchor:none}
+a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none}
+button{display:inline-flex;justify-content:center;align-items:center;border:0;background:none;font:inherit;padding:0}
+svg{display:block;flex:none;width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.7}
+.symbols{position:absolute;height:0;width:0}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:#c9baff;color:#14101c}
+.circle{flex:none;width:clamp(44px,3.8vw,78px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff59;transition:color .28s,background .28s,transform .28s}
+.circle svg{width:43%;height:43%;stroke-width:1.5}
+.prev svg{transform:rotate(180deg)}
+.circle:disabled{opacity:.32;cursor:default}
+.circle:active:not(:disabled),.switch:active{transform:scale(.94)}
+
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Regular.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Bold.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Semibold.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root { font-family: CaseMiSans, MiSans, sans-serif; --pad: 6vw; --space: 36px; background: #000; color: #fff }
+body { isolation: isolate }
+#constellation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 105px);
+  mask-image: linear-gradient(transparent, #000 105px);
+}
+.detail-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: clamp(12px, 2.3148vw, 56px);
+  color: #e5e5eb;
+  font: 600 clamp(14px, .94vw, 20px)/1.35 CaseMiSans, MiSans, "PingFang SC", sans-serif;
+}
+header.detail-bar {
+  position: fixed;
+  inset: max(env(safe-area-inset-top), clamp(16px, 2.8vh, 32px)) 0 auto;
+  z-index: 2;
+  pointer-events: none;
+}
+footer { background: #000 }
+footer .detail-bar {
+  border-top: 1px solid #ffffff1f;
+  padding-block: 24px max(32px, env(safe-area-inset-bottom));
+}
+.detail-bar nav {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: .24em;
+  padding: .32em .46em;
+  pointer-events: auto;
+}
+header.detail-bar nav,
+header.detail-bar.scrolled > a {
+  border-radius: 999px;
+  background: #111116de;
+  border: 1px solid #ffffff30;
+  box-shadow: inset 0 1px 1px #fff1, 0 6px 24px #0503121c;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.detail-bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .76em 1.12em;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color .28s, color .28s;
+}
+.detail-bar nav a:first-child { position: relative; padding-right: 1.38em }
+.detail-bar nav a:first-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 30%;
+  height: 40%;
+  width: 1px;
+  background: #ffffff30;
+}
+.detail-bar img { width: 2.45em; height: auto; filter: invert(1) }
+.detail-bar nav a[aria-current], .detail-bar nav a:not(:first-child):hover { color: #fff; background: #ffffff18 }
+.detail-bar > a {
+  justify-self: end;
+  pointer-events: auto;
+  gap: .55em;
+  min-height: 44px;
+  color: #d9d9e1;
+  border: 1px solid transparent;
+}
+.detail-bar > .back { justify-self: start }
+.detail-bar > a:hover { color: var(--accent) }
+.detail-top svg { transform: rotate(-90deg) }
+.back svg { transform: rotate(180deg) }
+
+/* Centred 88% content area. Keep both columns aligned to the same baseline. */
+.brief {
+  margin-inline: var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  column-gap: 5%;
+  padding: calc(108px + 5.28vw) 0 calc(44px + 2.1vw);
+  font-family: CaseMiSans, MiSans, "PingFang SC", sans-serif;
+}
+.brief dl, .brief dd { margin: 0 }
+.brief dl { display: grid; gap: 1.4vw }
+.brief dt { font-size: clamp(13px, .65vw, 18px); line-height: 1.6; color: #a4a4ab }
+.brief dd, .brief h1 {
+  font-size: clamp(16px, 1.15vw, 36px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.brief dd { margin-top: .18em; text-wrap: balance }
+.brief .role { word-break: keep-all; overflow-wrap: anywhere }
+.statement h2 {
+  font-size: clamp(14px, .78vw, 24px);
+  line-height: 1.55;
+  font-weight: 400;
+}
+.statement p {
+  margin-top: 2vw;
+  font-weight: 700;
+  font-size: clamp(23px, 2.35vw, 72px);
+  line-height: 1.38;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+/* The moving set includes its trailing space, so the seam has the same gap. */
+.gallery, #gallery-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+}
+.gallery {
+  padding: 0 var(--pad);
+  background: #05050b;
+}
+.gallery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(14px, 1.5vw, 36px);
+  font-weight: 600;
+  font-size: clamp(14px, .96vw, 22px);
+}
+.gallery-bar h2 {
+  display: flex;
+  align-items: center;
+  min-height: max(44px, 2.8em);
+  gap: .65em;
+  font-size: clamp(18px, 1.3vw, 32px);
+  font-weight: 600;
+}
+.gallery-bar h2 span { color: var(--muted); font-size: .78em; font-variant-numeric: tabular-nums }
+.gallery-toggle {
+  gap: .5em;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid #ffffff30;
+  padding: .58em 1.08em;
+  color: #e5e5eb;
+  background: #15151d;
+}
+.gallery-toggle svg { width: 1.15em; height: 1.15em; stroke-width: 2.5; stroke-linecap: round }
+.gallery-toggle[data-paused] { color: #111116; background: #f2f2fa }
+.gallery-toggle[data-paused] svg { fill: currentColor; stroke: none }
+@media (hover: hover) {
+  .gallery-toggle:hover { border-color: var(--accent); color: var(--accent) }
+  .gallery-toggle[data-paused]:hover { color: #111116; background: var(--accent) }
+}
+.lane {
+  --height: 17.6vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.lane.panorama { --height: 14.5vw }
+.lane.portrait { --height: 32vw }
+/* The first five Voyah boards span 73.73vw. Keep the loop at least as
+   wide as its 88vw viewport, including the five gaps, on large screens. */
+@media (min-width: 750px) {
+  [data-project="voyah"] .lane:first-child { --space: max(36px, 3vw) }
+}
+.lane.loop {
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
+}
+.belt, .set { display: flex; width: max-content; align-items: center }
+.set { flex: none; gap: var(--space); padding-right: var(--space) }
+.frame {
+  display: block;
+  flex: none;
+  width: min(47vw, calc(var(--height) * var(--ratio)));
+  cursor: zoom-in;
+}
+.frame:focus-visible { outline-offset: -3px }
+.lane.focused { -webkit-mask-image: none; mask-image: none }
+.lane.dragging .frame { cursor: grabbing }
+.lane:not(.loop) [data-wrap] { display: none }
+.frame img { width: 100%; height: auto; display: block }
+.frame img[data-srcset]:not([srcset]) { visibility: hidden }
+.gallery video { width: 100%; height: auto; display: block }
+.outro { height: clamp(125px, 14vw, 450px) }
+
+html.viewing { overflow: hidden }
+.viewer {
+  background: #030305fa;
+  color: white;
+  border: 0;
+  padding: env(safe-area-inset-top) 3vw env(safe-area-inset-bottom);
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  font: 400 clamp(14px, 1vw, 22px)/1.5 CaseMiSans, MiSans, sans-serif;
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto }
+.viewer::backdrop { background: #000 }
+.viewer-bar, .viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  min-height: clamp(62px, 8vh, 108px);
+}
+.viewer button, .viewer a { min-height: 44px; min-width: 44px }
+.viewer a { display: inline-flex; gap: .4em; align-items: center; margin-left: auto }
+.viewer button:hover, .viewer a:hover { color: var(--accent) }
+.viewer button svg { width: 1.6em; height: 1.6em }
+.close svg { transform: rotate(45deg) }
+.counter { font-variant-numeric: tabular-nums; color: #c0c0c5 }
+.image-space { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; min-height: 0; min-width: 0; touch-action: pan-y pinch-zoom }
+.image-space img { width: 100%; height: 100%; object-fit: contain; min-height: 0; grid-area: 1/1 }
+.image-space[aria-busy]::after {
+  content: "";
+  grid-area: 1/1;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #ffffff40;
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: loading .8s .2s linear infinite;
+}
+@keyframes loading { from { opacity: 1 } to { opacity: 1; transform: rotate(360deg) } }
+.image-space .placeholder { z-index: 1; pointer-events: none }
+.image-space .zoomable { cursor: zoom-in }
+.image-space.zoomed img { flex: none; margin: auto; width: auto; height: auto; max-width: none; cursor: zoom-out }
+.image-space.zoomed { display: flex; overflow: auto; touch-action: auto; align-items: start }
+.viewer-actions { justify-content: space-between }
+.image-name { color: #d9d9e1; text-align: center }
+
+@media (max-width: 749.98px) {
+  :root { --space: 10px }
+  .brief {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(max(15px, env(safe-area-inset-top)) + 73px) 0 24px;
+    row-gap: 18px;
+  }
+  .brief dl { gap: 5px }
+  .brief dl > div {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 12px;
+    font-size: 13px;
+  }
+  .brief dd, .brief h1 { margin: 0; font-size: clamp(15px, 4.1vw, 18px) }
+  .statement p { margin-top: 6px; font-size: clamp(18px, 4.85vw, 24px); line-height: 1.45 }
+  .gallery-bar { padding-bottom: 4px }
+  .lane { --height: 130px }
+  .lane.panorama { --height: min(27vw, 125px) }
+  .lane.portrait { --height: min(62vw, 310px) }
+  .frame { width: min(76vw, calc(var(--height) * var(--ratio))) }
+  header.detail-bar { top: max(15px, env(safe-area-inset-top)) }
+  .detail-bar { font-size: clamp(12px, 3.33vw, 14px); padding-inline: 6px }
+  .detail-bar nav { gap: 0; padding: .35em }
+  .detail-bar a { padding: .88em .71em }
+  .detail-bar nav a:first-child { padding-right: 1.05em }
+  .detail-bar img { width: 2.15em }
+  .detail-bar > a { padding: 0; width: 44px }
+  .detail-bar > a span { display: none }
+  .detail-bar > a svg { width: 19px; height: 19px }
+}
+@media (max-width: 410px) {
+  .detail-bar a { padding-inline: .56em }
+  .detail-bar nav a:first-child { padding-right: .74em }
+}
+@media (max-width: 365px) {
+  .brief { padding-block: calc(max(15px, env(safe-area-inset-top)) + 62px) 16px; row-gap: 12px }
+  .statement p { font-size: 17px }
+  .detail-bar { padding-inline: 0 }
+  .detail-bar a { padding-inline: .34em }
+  .detail-bar nav a:first-child { padding-right: .4em }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  header.detail-bar { top: 7px; font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  .detail-bar a { transition: none }
+  .image-space[aria-busy]::after { animation: none; opacity: 1 }
+}
+
+#signoff {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  padding: max(10px, 1.2vw) var(--pad, 4.45vw) max(32px, 4.4vw, env(safe-area-inset-bottom));
+}
+#signoff img { display: block; width: 100%; height: auto; opacity: .4; }
+#signoff.dots-pending img, #signoff.dots-ready img { opacity: 0; }
+#signoff canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Reserve a clear area behind the floating navigation on direct links. */
+:root { --study-top: calc(max(env(safe-area-inset-top), clamp(16px, 2.8vh, 32px)) + clamp(62px, 4.6vw, 90px)) }
+@media (min-width: 750px) {
+  .brief { padding-bottom: max(var(--study-top), calc(44px + 2.1vw)) }
+}
+.study, #all-boards { scroll-margin-top: var(--study-top) }
+#all-boards:focus { outline: none }
+.study {
+  background: #05050b;
+  padding: 0 var(--pad) clamp(30px, 3.8vw, 84px);
+  --rail: 23.75%;
+  --control: clamp(14px, .96vw, 22px);
+}
+.study-header, .study-panel {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: 5%;
+}
+.study-header {
+  grid-template-columns: var(--rail) minmax(0, 1fr) auto;
+  align-items: center;
+  border-block: 1px solid var(--line);
+  font-weight: 600;
+  font-size: var(--control);
+}
+.study-header h2 { font-size: clamp(18px, 1.3vw, 32px); font-weight: 600 }
+.study-tabs, .study-header a {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.study-tabs { gap: clamp(22px, 3.2vw, 84px) }
+.study-tabs button, .study-header a {
+  position: relative;
+  min-height: 44px;
+  gap: .58em;
+  color: #aaaab6;
+  transition: color .2s;
+}
+.study-header svg { width: 1.15em; height: 1.15em; transform: rotate(90deg) }
+.study-tabs button { padding-block: clamp(20px, 1.75vw, 44px) }
+.study-header span { font-size: .82em; color: #91919f; font-variant-numeric: tabular-nums }
+.study-tabs [aria-selected="true"], .study-tabs button:hover, .study-header a:hover { color: #fff }
+.study-tabs [aria-selected="true"] span, .study-header a:hover svg { color: var(--accent) }
+.study-tabs button::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform .24s var(--smooth);
+}
+.study-tabs [aria-selected="true"]::after { transform: scaleX(1) }
+.study-panel {
+  padding-top: clamp(28px, 3vw, 80px);
+  grid-template-areas: "text image" "options image";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  row-gap: clamp(22px, 2vw, 48px);
+}
+.study-copy { grid-area: text }
+.study-copy h3 {
+  font-weight: 700;
+  font-size: clamp(21px, 1.65vw, 44px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.study-copy p {
+  color: #d0d0d8;
+  margin-top: 1em;
+  font-size: clamp(15px, 1.02vw, 26px);
+  line-height: 1.82;
+  text-wrap: pretty;
+}
+.study-copy p + p { color: #a8a8b5 }
+.study-options {
+  grid-area: options;
+  display: inline-flex;
+  justify-self: start;
+  background: #15151d;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 3px;
+  font-weight: 600;
+  font-size: var(--control);
+}
+.study-options button {
+  padding: .56em 1.05em;
+  min-height: 36px;
+  min-width: 5em;
+  border-radius: inherit;
+  white-space: nowrap;
+  color: #b9b9c4;
+  transition: background-color .2s, color .2s;
+}
+.study-options button:hover { color: #fff }
+.study-options [aria-pressed="true"], .study-options [aria-pressed="true"]:hover {
+  color: #111116;
+  background: #f2f2fa;
+}
+.study-art {
+  grid-area: image;
+  display: grid;
+  gap: 12px;
+  cursor: zoom-in;
+  min-width: 0;
+}
+.study-view {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+.study-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff16;
+}
+.study-crop { position: relative; width: 100%; overflow: hidden }
+.study-crop img { max-width: none; width: 100%; height: auto }
+.study-view.is-detail { padding: 3% 5% }
+.study-view.is-detail img { height: 100%; object-fit: contain }
+.study-zoom {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: .48em;
+  color: #aaaab6;
+  font-weight: 600;
+  font-size: clamp(13px, .85vw, 20px);
+}
+.study-art:hover .study-zoom { color: var(--accent) }
+.study-zoom svg { width: 1.1em; height: 1.1em }
+@media (min-width: 750px) and (max-width: 1023px) {
+  .study { --rail: 28% }
+  .study-tabs { gap: 2.2vw }
+  .study-header, .study-panel { column-gap: 3% }
+  .study-options button { padding-inline: .75em }
+}
+@media (max-width: 749.98px) {
+  :root { --study-top: calc(max(15px, env(safe-area-inset-top)) + 60px) }
+  .study-header { grid-template-columns: 1fr auto; padding-top: 4px }
+  .study-tabs { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0 }
+  .study-tabs button { padding-block: 10px; gap: .38em }
+  .study-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "image" "options" "body" "note";
+    grid-template-rows: auto;
+    row-gap: 12px;
+    padding-top: 16px;
+  }
+  .study-copy { display: contents }
+  .study-copy h3 { grid-area: title; font-size: clamp(18px, 5vw, 21px) }
+  .study-copy p { grid-area: body; margin-top: 0; line-height: 1.68 }
+  .study-copy p + p { grid-area: note }
+  .study-options button { min-height: 40px; padding-inline: .9em }
+  .study-art { position: relative }
+  .study-view.is-detail { padding: 1% 2% }
+  .study-zoom { position: absolute; top: 100%; margin-top: 12px; min-height: 50px }
+}
+@media (max-width: 374px) {
+  .study-tabs button span { display: none }
+  .study-zoom { font-size: 0; width: 46px; justify-content: center }
+  .study-zoom svg { width: 20px; height: 20px }
+}
+/* On short phones keep both navigation paths in a single, full-height row. */
+@media (max-width: 420px) and (max-height: 650px) {
+  .study-header { grid-template-columns: 1fr auto; column-gap: 5vw; padding-top: 0; font-size: 13px }
+  .study-header h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .study-header span { display: none }
+  .study-tabs { grid-column: 1; grid-row: 1 }
+  .study-header a { gap: .3em }
+  .study-panel { padding-top: 12px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-copy, .study-view img { animation: study-appear .24s var(--smooth) }
+  @keyframes study-appear { from { opacity: .3 } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study button, .study button::after, .study a { transition: none }
+}
+</style>
+  <link rel="modulepreload" href="/zhuyan/field.js">
+  <script type="module" src="/zhuyan/detail.js"></script>
+  <script type="module" src="/zhuyan/study.js"></script>
+  <noscript><style>.frame img[data-srcset],.study{display:none}</style></noscript>
+</head>
+<body id="page-top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4.5 19.5 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></symbol>
+    <symbol id="turn" viewBox="0 0 32 32"><path d="M2 10h19v18m-9-9 9 9 9-9"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  </defs>
+</svg>
+<canvas id="constellation" aria-hidden="true"></canvas>
+<header class="detail-bar">
+  <a class="back" href="/zhuyan/#work" aria-label="返回作品"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回作品</span></a>
+  
+  <nav aria-label="作品集导航">
+    <a href="/zhuyan/"><img src="/zhuyan/mark.svg?v=zy2" alt="朱炎 · 首页" width="36" height="18"></a>
+    <a href="/zhuyan/#work" aria-current="location">精选作品</a>
+    <a href="/zhuyan/#career">个人履历</a>
+    <a href="/zhuyan/#contact">联系我</a>
+  </nav>
+  <a hidden class="detail-top" href="#page-top" aria-label="返回顶部"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回顶部</span></a>
+</header>
+<main>
+  <section class="brief" aria-labelledby="project-title">
+    <dl>
+      <div><dt>项目名称</dt><dd><h1 id="project-title">广汽丰田</h1></dd></div>
+      <div><dt>我的角色</dt><dd class="role">视觉设计负责人</dd></div>
+      <div><dt>设计范围</dt><dd>设计方案、设计语言与组件框架</dd></div>
+    </dl>
+    <div class="statement">
+      <h2>智能座舱系统设计</h2>
+      <p>主导座舱视觉提案，定义桌面、设置和多媒体的设计语言，完成 500 多个深浅色界面，跟进至产品上线。</p>
+    </div>
+  </section>
+  <section class="study" id="design" aria-labelledby="design-title" data-themes>
+    <div class="study-header">
+      <h2 id="design-title">设计解读</h2>
+      <div class="study-tabs" role="tablist" aria-label="设计解读"><button role="tab" id="topic-0" aria-selected="true" aria-controls="study-0" tabindex="0"><span aria-hidden="true">01</span>深浅适配</button><button role="tab" id="topic-1" aria-selected="false" aria-controls="study-1" tabindex="-1"><span aria-hidden="true">02</span>控件选择</button><button role="tab" id="topic-2" aria-selected="false" aria-controls="study-2" tabindex="-1"><span aria-hidden="true">03</span>快捷车控</button></div>
+      <a href="#all-boards">全部原稿 <span>44</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="study-panel" role="tabpanel" id="study-0" aria-labelledby="topic-0">
+      <div class="study-copy">
+        <h3>切换主题，保留状态色</h3>
+        <p>以空调为例，温度数字随面板底色反转明暗，风量刻度和电源按钮始终用绿色。切换主题后，驾驶者仍能按同一种颜色识别开启状态。</p>
+        <p>我把深浅两套样式纳入组件框架，团队复用控件时就能直接切换主题。控件调用与深浅色适配的效率提升了至少 30%。</p>
+      </div>
+      <div class="study-options" role="group" aria-label="切换示例">
+        <button aria-pressed="true" data-board="/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp">深色</button><button aria-pressed="false" data-board="/zhuyan/runtime/media/toyota-ayt5/climate/light.webp">浅色</button>
+      </div>
+      <a class="study-art" href="/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp" aria-label="查看完整画板 · 切换主题，保留状态色" target="_blank" rel="noopener">
+        <span class="study-view"><span class="study-crop">
+    <img alt="深色" width="1280" height="720" srcset="/zhuyan/rail-images/01fffd12aa77e9e31876.webp 448w,/zhuyan/rail-images/e61e560ac1c80231c0ed.webp 736w,/zhuyan/rail-images/12c78154529bb9811e05.webp 960w,/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp 1280w" sizes="(max-width:749.98px) 88vw,63vw" fetchpriority="high" decoding="async">
+  </span></span><span class="study-view" hidden><span class="study-crop">
+    <img alt="浅色" width="1280" height="720" data-srcset="/zhuyan/rail-images/809c1d6b023bf9ade589.webp 448w,/zhuyan/rail-images/ef5cf19152bfabb76fab.webp 736w,/zhuyan/rail-images/3ed1f9c91aca493198d5.webp 960w,/zhuyan/runtime/media/toyota-ayt5/climate/light.webp 1280w" sizes="(max-width:749.98px) 88vw,63vw" decoding="async">
+  </span></span>
+        <span class="study-zoom">查看完整画板<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+      </a>
+    </div>
+    <div class="study-panel" role="tabpanel" id="study-1" aria-labelledby="topic-1" hidden>
+      <div class="study-copy">
+        <h3>按选择方式定义控件</h3>
+        <p>「变道确认」用开关表示是否启用。「变道偏好」则把柔和、标准、敏捷三个选项并排展开，让驾驶者能同时看到当前选择和其他选项。</p>
+        <p>同一套组件框架里，开关用绿色表示开启，单选用底色区分选中项。两种状态在深浅主题下都能辨认。</p>
+      </div>
+      <div class="study-options" role="group" aria-label="切换示例">
+        <button aria-pressed="true" data-board="/zhuyan/runtime/media/toyota-ayt5/driving-assistance/dark.webp">深色</button><button aria-pressed="false" data-board="/zhuyan/runtime/media/toyota-ayt5/driving-assistance/light.webp">浅色</button>
+      </div>
+      <a class="study-art" href="/zhuyan/runtime/media/toyota-ayt5/driving-assistance/dark.webp" aria-label="查看完整画板 · 按选择方式定义控件" target="_blank" rel="noopener">
+        <span class="study-view"><span class="study-crop">
+    <img alt="深色" width="1280" height="720" data-srcset="/zhuyan/rail-images/8420028d975094e85106.webp 448w,/zhuyan/rail-images/151292abfc3b20849def.webp 736w,/zhuyan/rail-images/04022dc7a0b3593eec92.webp 960w,/zhuyan/runtime/media/toyota-ayt5/driving-assistance/dark.webp 1280w" sizes="(max-width:749.98px) 88vw,63vw" decoding="async">
+  </span></span><span class="study-view" hidden><span class="study-crop">
+    <img alt="浅色" width="1280" height="720" data-srcset="/zhuyan/rail-images/c93548d1e78a684f034c.webp 448w,/zhuyan/rail-images/1d21f798296888ee7a1f.webp 736w,/zhuyan/rail-images/63bb4c8d5768dced180f.webp 960w,/zhuyan/runtime/media/toyota-ayt5/driving-assistance/light.webp 1280w" sizes="(max-width:749.98px) 88vw,63vw" decoding="async">
+  </span></span>
+        <span class="study-zoom">查看完整画板<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+      </a>
+    </div>
+    <div class="study-panel" role="tabpanel" id="study-2" aria-labelledby="topic-2" hidden>
+      <div class="study-copy">
+        <h3>把开合与上锁分成两组</h3>
+        <p>车模下方的六个快捷操作按用途分组。左边控制后背门、遮阳帘和车窗，右边集中放置三种锁控，中间用细线分隔。</p>
+        <p>我向客户汇报方案，组织团队对比不同应用里同类控件的表现，再和产品、研发一起核对实现效果，修正与设计稿不一致的地方。</p>
+      </div>
+      <div class="study-options" role="group" aria-label="切换示例">
+        <button aria-pressed="true" data-board="/zhuyan/runtime/media/toyota-ayt5/my-car/dark.webp">深色</button><button aria-pressed="false" data-board="/zhuyan/runtime/media/toyota-ayt5/my-car/light.webp">浅色</button>
+      </div>
+      <a class="study-art" href="/zhuyan/runtime/media/toyota-ayt5/my-car/dark.webp" aria-label="查看完整画板 · 把开合与上锁分成两组" target="_blank" rel="noopener">
+        <span class="study-view"><span class="study-crop">
+    <img alt="深色" width="1280" height="720" data-srcset="/zhuyan/rail-images/a83de38ce304afadd003.webp 448w,/zhuyan/rail-images/b4cfe408c1bcddcf8fc9.webp 736w,/zhuyan/rail-images/35f019d9c5d1ed527f83.webp 960w,/zhuyan/runtime/media/toyota-ayt5/my-car/dark.webp 1280w" sizes="(max-width:749.98px) 88vw,63vw" decoding="async">
+  </span></span><span class="study-view" hidden><span class="study-crop">
+    <img alt="浅色" width="1280" height="720" data-srcset="/zhuyan/rail-images/67053fa9451e3681f6e5.webp 448w,/zhuyan/rail-images/0cc5af8f3f46c4b1b0c9.webp 736w,/zhuyan/rail-images/9c9d510ad2a0c6ae5357.webp 960w,/zhuyan/runtime/media/toyota-ayt5/my-car/light.webp 1280w" sizes="(max-width:749.98px) 88vw,63vw" decoding="async">
+  </span></span>
+        <span class="study-zoom">查看完整画板<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+      </a>
+    </div>
+  </section>
+  <section class="gallery" id="all-boards" tabindex="-1" data-project="gac-toyota" aria-label="广汽丰田设计作品">
+    <div class="gallery-bar">
+      <h2>全部原稿 <span>44</span></h2>
+      <button class="gallery-toggle" type="button" aria-controls="gallery-rows" hidden>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg>
+        <span>暂停滚动</span>
+      </button>
+    </div>
+    <div id="gallery-rows"><div class="lane wide" data-direction="left" role="group" aria-label="第 1 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp" aria-label="空调主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/01fffd12aa77e9e31876.webp 448w,/zhuyan/rail-images/e61e560ac1c80231c0ed.webp 736w,/zhuyan/rail-images/12c78154529bb9811e05.webp 960w,/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/climate/light.webp" aria-label="空调主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/809c1d6b023bf9ade589.webp 448w,/zhuyan/rail-images/ef5cf19152bfabb76fab.webp 736w,/zhuyan/rail-images/3ed1f9c91aca493198d5.webp 960w,/zhuyan/runtime/media/toyota-ayt5/climate/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/climate/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/seat/dark.webp" aria-label="座椅概览 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/41fa390abc1b79beac74.webp 448w,/zhuyan/rail-images/7ef1150a37584b91d35d.webp 736w,/zhuyan/runtime/media/toyota-ayt5/seat/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/seat/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/seat/light.webp" aria-label="座椅概览 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/84297fe3ffd4b411d457.webp 448w,/zhuyan/rail-images/60f89b6c99044202fb75.webp 736w,/zhuyan/rail-images/67691bf63e49fa140545.webp 960w,/zhuyan/runtime/media/toyota-ayt5/seat/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/seat/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/sound-tuner/dark.webp" aria-label="调音大师播放主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/7f822f972ad4e17fdd1a.webp 448w,/zhuyan/rail-images/2caa5abe8191b2f1c857.webp 736w,/zhuyan/rail-images/79672454841560cafc62.webp 960w,/zhuyan/runtime/media/toyota-ayt5/sound-tuner/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/sound-tuner/dark.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 2 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/sound-tuner/light.webp" aria-label="调音大师播放主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c91da9c70719a32b2480.webp 448w,/zhuyan/rail-images/8012e9a00dd9a1912bfb.webp 736w,/zhuyan/rail-images/2b907b73ba7ff1f1417e.webp 960w,/zhuyan/runtime/media/toyota-ayt5/sound-tuner/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/sound-tuner/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/app-menu/dark.webp" aria-label="应用总览主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/16190229e8825695ccc5.webp 448w,/zhuyan/rail-images/04a7d4f2d447f940a1e9.webp 736w,/zhuyan/rail-images/265932188aa7e786cfd9.webp 960w,/zhuyan/runtime/media/toyota-ayt5/app-menu/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/app-menu/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/app-menu/light.webp" aria-label="应用总览主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d8cf5532d6d492e77028.webp 448w,/zhuyan/rail-images/c07e14886c926e6861eb.webp 736w,/zhuyan/rail-images/ebb1afef584d3f1ed5ba.webp 960w,/zhuyan/runtime/media/toyota-ayt5/app-menu/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/app-menu/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/parking-view/dark.webp" aria-label="智能泊车主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0e67287d687cbd31ad86.webp 448w,/zhuyan/rail-images/bd1888ee994720bd9218.webp 736w,/zhuyan/rail-images/e0821042c0a0ef209b36.webp 960w,/zhuyan/runtime/media/toyota-ayt5/parking-view/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/parking-view/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/parking-view/light.webp" aria-label="智能泊车主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/5200b7cf8da6d2239390.webp 448w,/zhuyan/rail-images/94cd381d4fc1084626ff.webp 736w,/zhuyan/rail-images/a60267676c14c7f10ef3.webp 960w,/zhuyan/runtime/media/toyota-ayt5/parking-view/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/parking-view/light.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 3 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/my-car/dark.webp" aria-label="车辆快捷控制主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/a83de38ce304afadd003.webp 448w,/zhuyan/rail-images/b4cfe408c1bcddcf8fc9.webp 736w,/zhuyan/rail-images/35f019d9c5d1ed527f83.webp 960w,/zhuyan/runtime/media/toyota-ayt5/my-car/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/my-car/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/my-car/light.webp" aria-label="车辆快捷控制主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/67053fa9451e3681f6e5.webp 448w,/zhuyan/rail-images/0cc5af8f3f46c4b1b0c9.webp 736w,/zhuyan/rail-images/9c9d510ad2a0c6ae5357.webp 960w,/zhuyan/runtime/media/toyota-ayt5/my-car/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/my-car/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/bluetooth-phone/dark.webp" aria-label="蓝牙拨号主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3220f523e24b635f0270.webp 448w,/zhuyan/rail-images/8e4ea16583d95e26465f.webp 736w,/zhuyan/runtime/media/toyota-ayt5/bluetooth-phone/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/bluetooth-phone/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/bluetooth-phone/light.webp" aria-label="蓝牙拨号主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/26249623908886b7b962.webp 448w,/zhuyan/rail-images/9ec7a7bd2adb00102618.webp 736w,/zhuyan/runtime/media/toyota-ayt5/bluetooth-phone/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/bluetooth-phone/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/ximalaya/dark.webp" aria-label="喜马拉雅分类首页 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/ed3af4d1c004ea1ecfbc.webp 448w,/zhuyan/rail-images/65bab7f24ce9890f8314.webp 736w,/zhuyan/rail-images/61bcee9b33c9e0dda71f.webp 960w,/zhuyan/runtime/media/toyota-ayt5/ximalaya/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/ximalaya/dark.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 4 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/ximalaya/light.webp" aria-label="喜马拉雅分类首页 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0f9d173e031b102715d3.webp 448w,/zhuyan/rail-images/4e34b8828d0660016108.webp 736w,/zhuyan/rail-images/75567e619593148950c3.webp 960w,/zhuyan/runtime/media/toyota-ayt5/ximalaya/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/ximalaya/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/weather/dark.webp" aria-label="天气首页 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/9fed8a5c5ecf44bfc3a1.webp 448w,/zhuyan/rail-images/028cffdb8d561379cdae.webp 736w,/zhuyan/rail-images/0896ec31f30cac305de3.webp 960w,/zhuyan/runtime/media/toyota-ayt5/weather/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/weather/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/weather/light.webp" aria-label="天气首页 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/55996f66d6f08a16c0d2.webp 448w,/zhuyan/rail-images/537a33908e43630349fc.webp 736w,/zhuyan/rail-images/6df63d957e2f54f4dbc8.webp 960w,/zhuyan/runtime/media/toyota-ayt5/weather/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/weather/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/netease-music/dark.webp" aria-label="网易云音乐全屏播放器 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c03ad3ea4dfdae2740af.webp 448w,/zhuyan/rail-images/149b14ebeb3a2fa6b4d5.webp 736w,/zhuyan/rail-images/e16e684190466cf96329.webp 960w,/zhuyan/runtime/media/toyota-ayt5/netease-music/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/netease-music/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/netease-music/light.webp" aria-label="网易云音乐全屏播放器 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/4e9d7b4fc5e3ff628134.webp 448w,/zhuyan/rail-images/57c620bdbcece0f73bbd.webp 736w,/zhuyan/rail-images/b18840a2b20acbe298d0.webp 960w,/zhuyan/runtime/media/toyota-ayt5/netease-music/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/netease-music/light.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 5 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/message-center/dark.webp" aria-label="消息通知主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/7b14170f6138d086260b.webp 448w,/zhuyan/rail-images/2450aa0caa5b0fb1cd5b.webp 736w,/zhuyan/rail-images/404b0ece490ae4393722.webp 960w,/zhuyan/runtime/media/toyota-ayt5/message-center/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/message-center/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/message-center/light.webp" aria-label="消息通知主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/28174d9360f36f3290dd.webp 448w,/zhuyan/rail-images/fea5d1d072a6ca809af8.webp 736w,/zhuyan/rail-images/6b38732ecab3474fb304.webp 960w,/zhuyan/runtime/media/toyota-ayt5/message-center/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/message-center/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/home-screen/dark.webp" aria-label="地图桌面主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0190740a407ed42cddc0.webp 448w,/zhuyan/rail-images/311abda3d27351638023.webp 736w,/zhuyan/rail-images/99d5926ffe8185c48528.webp 960w,/zhuyan/runtime/media/toyota-ayt5/home-screen/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/home-screen/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/home-screen/light.webp" aria-label="地图桌面主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/81e6a91f1d47cde636d1.webp 448w,/zhuyan/rail-images/a77ba75b36612c3af6d6.webp 736w,/zhuyan/rail-images/37e016438a7e8e30e167.webp 960w,/zhuyan/runtime/media/toyota-ayt5/home-screen/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/home-screen/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/control-center/dark.webp" aria-label="控制中心主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/50a3cf9f841541fa35bb.webp 448w,/zhuyan/rail-images/161157d22ec2757df824.webp 736w,/zhuyan/rail-images/2b71c25cd622e5301a68.webp 960w,/zhuyan/runtime/media/toyota-ayt5/control-center/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/control-center/dark.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 6 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/control-center/light.webp" aria-label="控制中心主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/4c6f1997cdadf5f34343.webp 448w,/zhuyan/rail-images/537c23b9a86549e09ada.webp 736w,/zhuyan/rail-images/6c6458b5ce18c99e9ca8.webp 960w,/zhuyan/runtime/media/toyota-ayt5/control-center/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/control-center/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/qq-music/dark.webp" aria-label="QQ音乐推荐首页 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e5193c0c71fe04608c2b.webp 448w,/zhuyan/rail-images/863e109ba393ca014924.webp 736w,/zhuyan/rail-images/e80c1dab80b79dec90ae.webp 960w,/zhuyan/runtime/media/toyota-ayt5/qq-music/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/qq-music/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/qq-music/light.webp" aria-label="QQ音乐推荐首页 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/76219bd2cfb18ad6c8b4.webp 448w,/zhuyan/rail-images/32811f6b9874e484887d.webp 736w,/zhuyan/rail-images/fc7b060f16256e0ce7a9.webp 960w,/zhuyan/runtime/media/toyota-ayt5/qq-music/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/qq-music/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/connection-panel/dark.webp" aria-label="WLAN 连接主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/705c328543a7ccec2b66.webp 448w,/zhuyan/rail-images/5d8fc932bb6e8891bc94.webp 736w,/zhuyan/runtime/media/toyota-ayt5/connection-panel/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/connection-panel/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/connection-panel/light.webp" aria-label="WLAN 连接主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/452faefb54877d9e2aec.webp 448w,/zhuyan/rail-images/9117de420520c17c962e.webp 736w,/zhuyan/rail-images/38f4401d5d20df267b22.webp 960w,/zhuyan/runtime/media/toyota-ayt5/connection-panel/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/connection-panel/light.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 7 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/sound-effects/dark.webp" aria-label="声场调节主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/9ce81979e2a95c3bb0c1.webp 448w,/zhuyan/rail-images/f09f31d44545d73086b2.webp 736w,/zhuyan/rail-images/22bba6a12d6621f4097a.webp 960w,/zhuyan/runtime/media/toyota-ayt5/sound-effects/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/sound-effects/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/sound-effects/light.webp" aria-label="声场调节主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8f69b7fc50422f024e07.webp 448w,/zhuyan/rail-images/caecd859417b7e2e76ed.webp 736w,/zhuyan/rail-images/3ba3850a341fca387dc2.webp 960w,/zhuyan/runtime/media/toyota-ayt5/sound-effects/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/sound-effects/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/smart-recommendations/dark.webp" aria-label="周边推荐设置 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e290606a26a8298ece6d.webp 448w,/zhuyan/rail-images/d4e5cceacdf0dc1a62cd.webp 736w,/zhuyan/rail-images/77c0643ed0174f2d18fb.webp 960w,/zhuyan/runtime/media/toyota-ayt5/smart-recommendations/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/smart-recommendations/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/smart-recommendations/light.webp" aria-label="周边推荐设置 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/891395a0c0629cd4f077.webp 448w,/zhuyan/rail-images/b795e18d3caf2caf3f09.webp 736w,/zhuyan/rail-images/4f25d8c7f4c9d8afa3cb.webp 960w,/zhuyan/runtime/media/toyota-ayt5/smart-recommendations/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/smart-recommendations/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/driving-assistance/dark.webp" aria-label="巡航辅助设置主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8420028d975094e85106.webp 448w,/zhuyan/rail-images/151292abfc3b20849def.webp 736w,/zhuyan/rail-images/04022dc7a0b3593eec92.webp 960w,/zhuyan/runtime/media/toyota-ayt5/driving-assistance/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/driving-assistance/dark.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 8 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/driving-assistance/light.webp" aria-label="巡航辅助设置主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c93548d1e78a684f034c.webp 448w,/zhuyan/rail-images/1d21f798296888ee7a1f.webp 736w,/zhuyan/rail-images/63bb4c8d5768dced180f.webp 960w,/zhuyan/runtime/media/toyota-ayt5/driving-assistance/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/driving-assistance/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/voice-assistant/dark.webp" aria-label="语音助手唤醒界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/9a70bb7e713b756597bd.webp 448w,/zhuyan/rail-images/56f4e303c755fa6b44fe.webp 736w,/zhuyan/rail-images/0099931745358afa6690.webp 960w,/zhuyan/runtime/media/toyota-ayt5/voice-assistant/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/voice-assistant/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/voice-assistant/light.webp" aria-label="语音助手唤醒界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/5b7ff86d7fd7caf9d1ee.webp 448w,/zhuyan/rail-images/af8d479c673629ea9797.webp 736w,/zhuyan/rail-images/469d0bb31fbad7f003bb.webp 960w,/zhuyan/runtime/media/toyota-ayt5/voice-assistant/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/voice-assistant/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/broadcast-radio/dark.webp" aria-label="广播电台主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8698c56a364445b48ea2.webp 448w,/zhuyan/rail-images/8f5fe703e69b0a8c480a.webp 736w,/zhuyan/rail-images/dd39fc16e0a126986da4.webp 960w,/zhuyan/runtime/media/toyota-ayt5/broadcast-radio/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/broadcast-radio/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/broadcast-radio/light.webp" aria-label="广播电台主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d3d0cb0e4a190a6bbb68.webp 448w,/zhuyan/rail-images/ca1d1a4e635d141051c4.webp 736w,/zhuyan/rail-images/618bcb83451f8cb43ab8.webp 960w,/zhuyan/runtime/media/toyota-ayt5/broadcast-radio/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/broadcast-radio/light.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 9 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/navigation-map/dark.webp" aria-label="地图导航主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8a575535c82424772719.webp 448w,/zhuyan/rail-images/9a292b8ce60ed417e6f7.webp 736w,/zhuyan/rail-images/c6c8e448caa64e4cf20a.webp 960w,/zhuyan/runtime/media/toyota-ayt5/navigation-map/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/navigation-map/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/navigation-map/light.webp" aria-label="地图导航主界面 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8094746470255c4c2295.webp 448w,/zhuyan/rail-images/cf41752a67f6bc04ad7c.webp 736w,/zhuyan/rail-images/1ca42ea000b5edc4df0b.webp 960w,/zhuyan/runtime/media/toyota-ayt5/navigation-map/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/navigation-map/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/scene-master/dark.webp" aria-label="场景大师推荐首页 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/165d6522463137d97ace.webp 448w,/zhuyan/rail-images/01587976a92eeb5f9878.webp 736w,/zhuyan/rail-images/0b324dc18c46bbafc0f0.webp 960w,/zhuyan/runtime/media/toyota-ayt5/scene-master/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/scene-master/dark.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/scene-master/light.webp" aria-label="场景大师推荐首页 · 浅色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/2b06723b9db2e396e33c.webp 448w,/zhuyan/rail-images/046b315c666311c52148.webp 736w,/zhuyan/rail-images/f13b45dfaab870831bf9.webp 960w,/zhuyan/runtime/media/toyota-ayt5/scene-master/light.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/scene-master/light.webp" width="1280" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp" aria-label="空调主界面 · 深色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.7777777777777777" data-wrap aria-hidden="true" tabindex="-1"><img class="project-atlas-art" alt="" width="1280" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/01fffd12aa77e9e31876.webp 448w,/zhuyan/rail-images/e61e560ac1c80231c0ed.webp 736w,/zhuyan/rail-images/12c78154529bb9811e05.webp 960w,/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp 1280w"><noscript><img alt="" src="/zhuyan/runtime/media/toyota-ayt5/climate/dark.webp" width="1280" height="720" loading="lazy"></noscript></a></div></div>
+    </div></div>
+    
+  </section>
+  <div class="outro" aria-hidden="true"></div>
+</main>
+<footer>
+  <div class="detail-bar">
+  <nav aria-label="作品集导航">
+    <a href="/zhuyan/"><img src="/zhuyan/mark.svg?v=zy2" alt="朱炎 · 首页" width="36" height="18"></a>
+    <a href="/zhuyan/#work" aria-current="location">精选作品</a>
+    <a href="/zhuyan/#career">个人履历</a>
+    <a href="/zhuyan/#contact">联系我</a>
+  </nav><a class="detail-top" href="#page-top" aria-label="返回顶部"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回顶部</span></a></div>
+  <div id="signoff" lang="en">
+  <img src="/zhuyan/signoff.svg" width="1648" height="156" loading="lazy" decoding="async" fetchpriority="low" alt="Designed by Zhu Yan">
+</div>
+<script type="module">
+  const signoff = document.getElementById('signoff')
+  if ('IntersectionObserver' in window) {
+    // Prevent the solid fallback from flashing before the particles gather.
+    signoff.classList.add('dots-pending')
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      near.disconnect()
+      const fallback = () => signoff.classList.remove('dots-pending')
+      const timeout = setTimeout(fallback, 2200)
+      import('/zhuyan/signoff.js').then(m => m.mount(signoff)).catch(() => {
+        fallback()
+      }).finally(() => clearTimeout(timeout))
+    }, {rootMargin:'320px 0px'})
+    near.observe(signoff)
+  }
+</script>
+
+</footer>
+<dialog class="viewer" aria-label="原图浏览">
+  <div class="viewer-bar">
+    <span class="counter"></span>
+    <a class="original" target="_blank" rel="noopener">查看原图<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <button class="close" aria-label="关闭预览" autofocus><svg aria-hidden="true"><use href="#add"/></svg></button>
+  </div>
+  <div class="image-space"></div>
+  <div class="viewer-actions">
+    <button class="prev" aria-label="上一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <span class="image-name" aria-live="polite"></span>
+    <button class="next" aria-label="下一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>

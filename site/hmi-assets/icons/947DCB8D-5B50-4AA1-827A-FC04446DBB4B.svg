@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>1054C99C-EF8E-5EB8-B086-B6D3347E87DE</title>
+    <defs>
+        <path d="M48,48 L0,48 L0,0 L48,0 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="48" height="48"></rect>
+        <rect id="path-4" x="0" y="0" width="40" height="40"></rect>
+    </defs>
+    <g id="icon/状态栏/电量/默认_48px" stroke="none" fill="none" xlink:href="#path-1">
+        <mask id="mask-3" fill="white">
+            <use xlink:href="#path-2"></use>
+        </mask>
+        <g id="矩形"></g>
+        <g id="Clipped" stroke-width="1" fill-rule="evenodd" mask="url(#mask-3)">
+            <g transform="translate(4, 4)">
+                <mask id="mask-5" fill="white">
+                    <use xlink:href="#path-4"></use>
+                </mask>
+                <g id="矩形" stroke="none" fill="none"></g>
+                <g id="编组" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" mask="url(#mask-5)">
+                    <g transform="translate(3, 11)">
+                        <rect id="矩形" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3" fill="none" x="0" y="0" width="31" height="18" rx="4"></rect>
+                        <rect id="矩形" stroke="none" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="evenodd" x="34" y="5" width="3" height="8" rx="1.5"></rect>
+                        <path d="M3,4 L3,14 C3,14.552299 3.44775391,15 4,15 L17,15 L17,3 L4,3 C3.44775391,3 3,3.44771576 3,4 Z" id="路径" stroke="none" fill="color(display-p3 0.071 0.880 0.420)" fill-rule="evenodd"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

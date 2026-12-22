@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN" data-barba-prevent="all">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151518" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="hmi-vehicle-renderer" content="/zhuyan/hmi-assets/vehicle/scene-runtime-v18.js" />
+    <link rel="icon" href="/zhuyan/runtime/media/zy-favicon-v1-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/zhuyan/runtime/media/zy-favicon-v1-180.png" sizes="180x180" />
+    <title>智能座舱交互原型</title>
+    <script type="importmap">{"imports":{"three":"/zhuyan/hmi-assets/vehicle/three-runtime.js?v=vehicle-speed-6","three/addons/":"/zhuyan/hmi-assets/vehicle/addons/"}}</script>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const mode = params.get("mode") || "triple";
+      const warming = params.has("preview") && window.parent !== window;
+      const controlsFirst = warming && params.has("controlsFirst");
+      const connection = navigator.connection;
+      const beginsWithVehicle = mode !== "map" && mode !== "music" && !params.has("app") && !params.has("settings");
+      // Share the actual request with the controller. WebKit can otherwise
+      // fetch a preload and the corresponding fetch() separately.
+      if (beginsWithVehicle && mode === "single" && !connection?.saveData && !connection?.effectiveType?.endsWith("2g")) {
+        const size = innerWidth * Math.min(devicePixelRatio || 1, 1.5) > 1440 ? 2880 : 1440;
+        const head = window.hmiOrbitHead = window.frameElement?.hmiOrbitHead ?? new Map();
+        function warmOrbit(file) {
+          const url = `/zhuyan/hmi-assets/orbit-v1/${size}/${file}`;
+          if (head.has(url)) return;
+          const controller = new AbortController();
+          const request = fetch(url, { priority: "high", signal: controller.signal });
+          request.catch(() => {});
+          head.set(url,{controller,request});
+        }
+        if (!controlsFirst) {
+          warmOrbit("1.webp");
+          warmOrbit("119.webp");
+        }
+        // Start both sectors before the model takes the network slots.
+        function warmTurntable() {
+          warmOrbit("arcA.bin");
+          warmOrbit("arcB.bin");
+        }
+        if (!warming) warmTurntable();
+        else window.addEventListener("message", function onStart({origin,source,data}) {
+          if (source !== window.parent || origin !== location.origin || data !== "hmi:start-vehicle-download") return;
+          window.removeEventListener("message", onStart);
+          if (window.hmiOrbitHead) warmTurntable();
+        });
+      }
+      if (beginsWithVehicle && typeof WebGL2RenderingContext !== "undefined") {
+        let transferModule;
+        let appParsed = false;
+        window.addEventListener("DOMContentLoaded", () => { appParsed = true; }, {once:true});
+        let transferRequested = false;
+        let foregroundRequested = false;
+        function preloadVehicle(foreground) {
+          transferRequested = true;
+          foregroundRequested ||= foreground;
+          transferModule ??= import("/zhuyan/hmi-assets/vehicle/vehicle-transfer-runtime-v18.js");
+          transferModule.then(({ prepareVehicleTransfer }) => {
+            // Let the browser finish fetching the embedded app before
+            // sharing the connection with large vehicle assets.
+            const start = () => {
+              if (transferRequested) prepareVehicleTransfer(foregroundRequested);
+            };
+            if (warming && !appParsed)
+              window.addEventListener("DOMContentLoaded", start, {once:true});
+            else start();
+          }).catch(() => {});
+        }
+        function cancelVehiclePreload() {
+          transferRequested = false;
+          foregroundRequested = false;
+          transferModule?.then(({ cancelVehicleTransfer }) => cancelVehicleTransfer()).catch(() => {});
+        }
+        window.addEventListener("hmi:cancel-vehicle-preload", cancelVehiclePreload);
+        if (warming) {
+          // Only desktop users who linger over a visible cockpit get a bounded early
+          // model transfer. Report cache and link state to the visible parent.
+          let warmHead = false;
+          window.addEventListener("message", ({ origin, source, data }) => {
+            if (origin !== location.origin || source !== window.parent) return;
+            if (data === "hmi:warm-head" && !transferRequested) {
+              warmHead = true;
+              transferModule ??= import("/zhuyan/hmi-assets/vehicle/vehicle-transfer-runtime-v18.js");
+              transferModule.then(module => {
+                if (warmHead && !transferRequested) module.warmVehicleHead(() => {
+                  if (warmHead && !transferRequested && !document.hidden)
+                    window.parent.postMessage("hmi:vehicle-cached", location.origin);
+                }, () => {
+                  if (warmHead && !transferRequested && !document.hidden)
+                    window.parent.postMessage("hmi:fast-vehicle-link", location.origin);
+                });
+              }).catch(() => {});
+            }
+            if (data === "hmi:cancel-vehicle-preload") warmHead = false;
+            if (data === "hmi:preload-vehicle") preloadVehicle(false);
+            if (data === "hmi:start-vehicle-download") preloadVehicle(true);
+            if (data === "hmi:cancel-vehicle-preload") cancelVehiclePreload();
+          });
+          window.parent.postMessage("hmi:transfer-ready", location.origin);
+        } else {
+          preloadVehicle(true);
+        }
+      }
+      if (beginsWithVehicle && !(warming && (connection?.saveData || connection?.effectiveType?.endsWith("2g")))) {
+        const entry = document.querySelector('meta[name="hmi-vehicle-renderer"]').content;
+        const assetDirectory = new URL(".", new URL(entry, location.href));
+        const priority = warming ? "low" : "high";
+        function headLink(attributes) {
+          document.head.append(Object.assign(document.createElement("link"), attributes));
+        }
+        function warmRenderer() {
+          headLink({rel: "modulepreload", href: entry, fetchPriority: priority});
+          headLink({rel: "modulepreload", href: new URL("three-runtime.js?v=vehicle-speed-6", assetDirectory).href, fetchPriority: priority});
+        }
+        if (!warming || (!controlsFirst && matchMedia("(hover: hover) and (pointer: fine)").matches)) {
+          warmRenderer();
+        } else {
+          // Discover both imports together even on a quick tap.
+          function onWarm({ source, origin, data }) {
+            if (source !== window.parent || origin !== location.origin ||
+                !["hmi:warm-renderer", "hmi:start-vehicle-download"].includes(data)) return;
+            window.removeEventListener("message", onWarm);
+            warmRenderer();
+          }
+          window.addEventListener("message", onWarm);
+        }
+        if (!controlsFirst && typeof WebGL2RenderingContext !== "undefined") {
+          headLink({rel: "modulepreload", href: new URL("vehicle-download-runtime-v18.js", assetDirectory).href, fetchPriority: "auto"});
+          headLink({rel: "modulepreload", href: new URL("vehicle-transfer-runtime-v18.js", assetDirectory).href, fetchPriority: "auto"});
+        }
+        const reference = mode === "single" ? "approved-vehicle-home" : mode === "dual" ? "purple-vehicle-preview" : "approved-vehicle-top-dark";
+        headLink({rel: "preload", as: "image", type: "image/avif", href: `/zhuyan/hmi-assets/bitmaps/${reference}.avif`, fetchPriority: "high"});
+      }
+    </script>
+<meta name="hmi-screens" content="/zhuyan/hmi/secondary-screens-D5FUA134.js">
+<script>
+  (() => {
+    const avif = window.hmiAvifSupport = (function probeAvif(sample) {
+  return new Promise(resolve => {
+    const image = new Image();
+    const finish = supported => {
+      clearTimeout(deadline);
+      image.onload = image.onerror = null;
+      resolve(supported);
+    };
+    const deadline = setTimeout(() => finish(false), 120);
+    image.onload = () => finish(image.naturalWidth > 0);
+    image.onerror = () => finish(false);
+    image.src = sample;
+  });
+})("data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAGgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAIm1kYXQSAAoFGAA2BCAyDxQAAwwwxAAAeUzf04wubQ==");
+    const query = new URLSearchParams(location.search);
+    const setting = query.get('settings');
+    const app = query.get('app') || (!setting && ['map', 'music'].includes(query.get('mode')) ? query.get('mode') : null);
+    if (!app && !setting) return;
+    if (setting === 'driving' && !app) {
+      document.head.append(Object.assign(document.createElement('link'), {
+        rel: 'modulepreload', href: document.querySelector('meta[name="hmi-screens"]').content,
+        fetchPriority: 'high'
+      }));
+    }
+    const apps = {"music":[{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-current-cover-6b9e4335cc.avif","srcset":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-current-cover-a791c69f0b.avif 480w, /zhuyan/hmi-assets/screen-images/apps-20261112-music-images-current-cover-6b9e4335cc.avif 1080w","sizes":"min(18.75vw, 33.33333333333333vh)","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/current-cover.png"}},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-playlist-01-4f8cc9335b.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-01.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-playlist-02-79952eab0e.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-02.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-playlist-03-c312653772.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-03.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-playlist-04-12babb1894.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-04.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-playlist-05-db9286c6b1.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-05.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-playlist-06-bec1a79740.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-06.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-playlist-07-dd5e4d1c6e.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-07.jpg"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-music-images-playlist-08-d61711df79.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-08.jpg"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-09.jpg","priority":"auto"},{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-10.jpg","priority":"auto"},{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-11.jpg","priority":"auto"},{"src":"/zhuyan/hmi-assets/apps-20261112/music/images/playlist-12.jpg","priority":"auto"}],"weather":[{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-weather-background-2254-0ee84b1543.avif","srcset":"/zhuyan/hmi-assets/screen-images/apps-20261112-weather-background-2254-0ee84b1543.avif 2254w, /zhuyan/hmi-assets/screen-images/apps-20261112-weather-background-4508-b7b9006efb.avif 4508w, /zhuyan/hmi-assets/screen-images/apps-20261112-weather-background-f73116f6df.avif 5600w","sizes":"min(117.4vw, 208.7vh)","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/weather/background-2254.png","srcset":"/zhuyan/hmi-assets/apps-20261112/weather/background-2254.png 2254w, /zhuyan/hmi-assets/apps-20261112/weather/background-4508.png 4508w, /zhuyan/hmi-assets/apps-20261112/weather/background.png 8360w","sizes":"min(117.4vw, 208.7vh)"}}],"surround":[{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-surround-ground-a84dbaca4e.avif","srcset":"/zhuyan/hmi-assets/screen-images/apps-20261112-surround-ground-31646c0c1a.avif 670w, /zhuyan/hmi-assets/screen-images/apps-20261112-surround-ground-a84dbaca4e.avif 1464w","sizes":"min(31.770833333333336vw, 56.48148148148148vh)","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/surround/ground.png"}},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-surround-camera-front-b0b7d10a1d.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/surround/camera-front.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-surround-wheel-left-ground-5b9c343275.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/surround/wheel-left-ground.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-surround-wheel-right-ground-35f7294206.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/surround/wheel-right-ground.png"},"priority":"auto"}],"seat":[{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-seat-seats-1724-3a95db265c.avif","srcset":"/zhuyan/hmi-assets/screen-images/apps-20261112-seat-seats-1724-3a95db265c.avif 1724w, /zhuyan/hmi-assets/screen-images/apps-20261112-seat-seats-3840-165e67b656.avif 3000w","sizes":"(min-aspect-ratio: 16/9) 159.63vh, 89.8vw","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/seat/seats-1724.png","srcset":"/zhuyan/hmi-assets/apps-20261112/seat/seats-1724.png 1724w, /zhuyan/hmi-assets/apps-20261112/seat/seats-3840.png 3840w","sizes":"(min-aspect-ratio: 16/9) 159.63vh, 89.8vw"}},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-seat-background-b30630aeef.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/seat/background.png"}}],"climate":[{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-climate-background-9a8b43c621.avif","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/climate/background.png"}},{"src":"/zhuyan/hmi-assets/apps-20261112/climate/overlay.svg","priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-climate-foot-e03e6a3652.avif","srcset":"/zhuyan/hmi-assets/screen-images/apps-20261112-climate-foot-627c34772a.avif 1536w, /zhuyan/hmi-assets/screen-images/apps-20261112-climate-foot-e03e6a3652.avif 2400w","sizes":"min(100vw, 177.77777777777777vh)","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/climate/foot.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-climate-face-a8d255872d.avif","srcset":"/zhuyan/hmi-assets/screen-images/apps-20261112-climate-face-7564c849ca.avif 1536w, /zhuyan/hmi-assets/screen-images/apps-20261112-climate-face-a8d255872d.avif 2400w","sizes":"min(100vw, 177.77777777777777vh)","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/climate/face.png"},"priority":"auto"},{"src":"/zhuyan/hmi-assets/screen-images/apps-20261112-climate-windshield-1727ac785a.avif","srcset":"/zhuyan/hmi-assets/screen-images/apps-20261112-climate-windshield-287df7f3a6.avif 1536w, /zhuyan/hmi-assets/screen-images/apps-20261112-climate-windshield-1727ac785a.avif 2400w","sizes":"min(100vw, 177.77777777777777vh)","fallback":{"src":"/zhuyan/hmi-assets/apps-20261112/climate/windshield.png"},"priority":"auto"}],"apps":[{"src":"/zhuyan/hmi-assets/screen-images/app-center-background@2x-05fda7d11a.webp"}],"map":[{"src":"/zhuyan/hmi-assets/screen-images/bitmaps-map-bc8f1a4baa.avif","fallback":{"src":"/zhuyan/hmi-assets/bitmaps/map.png"}},{"src":"/zhuyan/hmi-assets/screen-images/bitmaps-map-position-d971678bc6.avif","fallback":{"src":"/zhuyan/hmi-assets/bitmaps/map-position.png"},"priority":"auto"}]};
+    const settings = {"quick":{"main":[]},"doors":{"main":[]},"lights":{"exterior":[],"ambient":[{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-light-energy-cabin-66243af083.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/detail-light-energy/cabin.png"}}]},"energy":{"charge":[{"src":"/zhuyan/hmi-assets/screen-images/settings-cars-charge-5b153f0bb4.avif","srcset":"/zhuyan/hmi-assets/screen-images/settings-cars-charge-ee70d90250.avif 1200w, /zhuyan/hmi-assets/screen-images/settings-cars-charge-5b153f0bb4.avif 2172w","sizes":"min(75.41666666666667vw, 134.07407407407408vh)","fallback":{"src":"/zhuyan/hmi-assets/settings/cars/charge.webp"}}],"discharge":[{"src":"/zhuyan/hmi-assets/screen-images/settings-cars-discharge-2a08bc1b2b.avif","srcset":"/zhuyan/hmi-assets/screen-images/settings-cars-discharge-cf69434902.avif 1200w, /zhuyan/hmi-assets/screen-images/settings-cars-discharge-2a08bc1b2b.avif 2172w","sizes":"min(75.41666666666667vw, 134.07407407407408vh)","fallback":{"src":"/zhuyan/hmi-assets/settings/cars/discharge.webp"}}]},"driving":{"main":[{"src":"/zhuyan/hmi-assets/settings/cars/sport-r6.webp"}]},"assist":{"active":[{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-driving-forward-collision-2b2a33d52e.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/detail-driving/forward-collision.png"}},{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-driving-emergency-braking-feb73be81c.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/detail-driving/emergency-braking.png"}},{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-driving-emergency-steering-095eb92035.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/detail-driving/emergency-steering.png"}}],"blindSpot":[],"intelligent":[]},"display":{"center":[],"cluster":[],"hud":[]},"sound":{"volume":[],"effects":[{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-sound-sound-interior-4d9c0fea49.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/detail-sound/sound-interior.png"}},{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-sound-sound-wave-5675ad8f79.webp"},{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-sound-sound-glow-a2d3467dd0.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/detail-sound/sound-glow.png"}}]},"devices":{"main":[{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-sound-devices-interior-d1b16df22b.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/detail-sound/devices-interior.png"}},{"src":"/zhuyan/hmi-assets/screen-images/settings-detail-sound-devices-shadow-a3160965cb.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/detail-sound/devices-shadow.png"}}]},"system":{"main":[{"src":"/zhuyan/hmi-assets/screen-images/settings-cars-system-0d7c6ab864.avif","fallback":{"src":"/zhuyan/hmi-assets/settings/cars/system.webp"}}]}};
+    const tabs = Object.prototype.hasOwnProperty.call(settings, setting) ? settings[setting] : {};
+    const tab = Object.prototype.hasOwnProperty.call(tabs, query.get('tab')) ? query.get('tab') : Object.keys(tabs)[0];
+    if (setting === 'driving') {
+      const films = query.get('theme') === 'light'
+        ? {"sport":[{"src":"/zhuyan/hmi-assets/settings/cars/sport-047-day-v3.webp"}],"eco":[{"src":"/zhuyan/hmi-assets/settings/cars/eco-047-day-v3.webp"}],"comfort":[{"src":"/zhuyan/hmi-assets/settings/cars/comfort-047-day-v4.webp"}],"performance":[{"src":"/zhuyan/hmi-assets/settings/cars/performance-047-day-v4.webp"}],"snow":[{"src":"/zhuyan/hmi-assets/settings/cars/snow-047-day-v4.webp"}]} : {"sport":[{"src":"/zhuyan/hmi-assets/settings/cars/sport-r6.webp"}],"eco":[{"src":"/zhuyan/hmi-assets/settings/cars/eco-047-v16.webp"}],"comfort":[{"src":"/zhuyan/hmi-assets/settings/cars/comfort-047-v9.webp"}],"performance":[{"src":"/zhuyan/hmi-assets/settings/cars/performance-047-v16.webp"}],"snow":[{"src":"/zhuyan/hmi-assets/settings/cars/snow-047-v10.webp"}]};
+      const drive = query.get('drive');
+      tabs.main = Object.prototype.hasOwnProperty.call(films, drive) ? films[drive] : films.sport;
+    }
+    const images = Object.prototype.hasOwnProperty.call(apps, app) ? apps[app] : tabs[tab] ?? [];
+    avif.then(supported => {
+      for (const [index, image] of images.entries()) {
+        const request = !supported && image.fallback ? image.fallback : image;
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.fetchPriority = image.priority ?? (index === 0 ? 'high' : 'auto');
+        if (request.src.endsWith('.avif')) link.type = 'image/avif';
+        if (request.srcset) link.imageSrcset = request.srcset;
+        if (request.sizes) link.imageSizes = request.sizes;
+        link.href = request.src;
+        document.head.append(link);
+      }
+    });
+  })();
+</script>
+    <link rel="stylesheet" href="/zhuyan/hmi/app.css?v=driving-047-33" />
+    <script type="module" src="/zhuyan/hmi/app.js?v=cockpit-33"></script>
+  </head>
+  <body data-barba-prevent="all">
+    <div id="hmi-root"></div>
+  </body>
+</html>

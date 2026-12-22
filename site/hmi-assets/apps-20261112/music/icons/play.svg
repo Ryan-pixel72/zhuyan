@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="44px" height="44px" viewBox="0 0 44 44" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>B0A3B865-DF4B-55B8-914E-AA8952EDE209</title>
+    <defs>
+        <path d="M44,44 L0,44 L0,0 L44,0 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="44" height="44"></rect>
+    </defs>
+    <g id="music-icon-play" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/首页/卡片/下一首备份" xlink:href="#path-1">
+            <g id="Clipped">
+                <mask id="mask-3" fill="white">
+                    <use xlink:href="#path-2"></use>
+                </mask>
+                <g id="矩形"></g>
+                <path d="M7.4222382,29.7601866 C5.66261363,32.6928933 7.77511171,36.4239679 11.1952076,36.4239679 L35.2527311,36.4239679 C38.6728258,36.4239679 40.7853263,32.6928933 39.0257014,29.7601866 L26.9969385,9.71225159 C25.2879631,6.86395999 21.1599755,6.86395999 19.4510001,9.71225159 L7.4222382,29.7601866 Z" id="路径" fill="color(display-p3 1.000 1.000 1.000)" mask="url(#mask-3)" transform="translate(23.224, 22) rotate(90) translate(-23.224, -22)"></path>
+            </g>
+        </g>
+    </g>
+</svg>

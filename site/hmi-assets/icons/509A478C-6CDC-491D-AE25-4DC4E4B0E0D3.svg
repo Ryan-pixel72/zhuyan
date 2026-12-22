@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="80px" height="80px" viewBox="0 0 80 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>128182DC-8379-545F-833E-9C2A787F275C</title>
+    <defs>
+        <path d="M80,80 L0,80 L0,0 L80,0 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="80" height="80"></rect>
+    </defs>
+    <g id="首页/dock/icon/首页" stroke="none" fill="none" xlink:href="#path-1">
+        <mask id="mask-3" fill="white">
+            <use xlink:href="#path-2"></use>
+        </mask>
+        <g id="矩形"></g>
+        <path d="M55,58 L25,58 C23.8954401,58 23,57.104599 23,56 L23,38 L22.359417,38 C20.5082541,38 19.650578,35.701677 21.04918,34.488947 L38.6546,19.22325 C39.4174,18.52975 40.5826,18.52975 41.3454,19.22325 L58.950821,34.488948 C60.349422,35.701677 59.491745,38 57.640583,38 L57,38 L57,56 C57,57.104599 56.104599,58 55,58 Z M42,54.000252 L53,54.000252 L53,34.31543 L40,23.4060497 L27,34.31543 L27,54.000252 L38,54.000252 L38,44.00025 C38,42.895679 38.89543,42.00025 40,42.00025 C41.10457,42.00025 42,42.895679 42,44.00025 L42,54.000252 Z" id="形状" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="nonzero" mask="url(#mask-3)"></path>
+    </g>
+</svg>

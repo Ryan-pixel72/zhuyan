@@ -1,0 +1,242 @@
+{
+  "D12E0B1E-7EB7-42FA-AAA5-061B6CC78F25": {
+    "url": "/zhuyan/hmi-assets/icons/D12E0B1E-7EB7-42FA-AAA5-061B6CC78F25.svg",
+    "name": "首页/dock/icon/声音",
+    "sourceInstance": "46BCFE5E-E11A-45A1-BF12-B3787D429141",
+    "viewBox": [
+      0.0,
+      0.0,
+      80.0,
+      80.0
+    ],
+    "vectorOnly": true
+  },
+  "5E89F55E-C012-4530-B245-E48B005016EA": {
+    "url": "/zhuyan/hmi-assets/icons/5E89F55E-C012-4530-B245-E48B005016EA.svg",
+    "name": "首页/dock/icon/箭头",
+    "sourceInstance": "32D34A8D-0294-427F-A920-04A29A9FF8A5",
+    "viewBox": [
+      0.0,
+      0.0,
+      40.0,
+      40.0
+    ],
+    "vectorOnly": true
+  },
+  "0DC665B8-3664-494B-A5E6-EE61FF44C7BF": {
+    "url": "/zhuyan/hmi-assets/icons/0DC665B8-3664-494B-A5E6-EE61FF44C7BF.svg",
+    "name": "Genera/icon/search/search_32px_nor",
+    "sourceInstance": "8223C637-2224-48C1-83F5-0EABA54889B4",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "947DCB8D-5B50-4AA1-827A-FC04446DBB4B": {
+    "url": "/zhuyan/hmi-assets/icons/947DCB8D-5B50-4AA1-827A-FC04446DBB4B.svg",
+    "name": "icon/图标库/状态栏/电量",
+    "sourceInstance": "F0882D7A-D6B4-41F4-A14B-81279A0DF83E",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "7E594BFB-2DD2-42D3-BE0B-4C42557FE070": {
+    "url": "/zhuyan/hmi-assets/icons/7E594BFB-2DD2-42D3-BE0B-4C42557FE070.svg",
+    "name": "icon/图标库/听服务/下拉",
+    "sourceInstance": "2AC8FD58-1D05-42ED-B9A9-944DFA006582",
+    "viewBox": [
+      0.0,
+      0.0,
+      24.0,
+      24.0
+    ],
+    "vectorOnly": true
+  },
+  "3A02D405-99C2-42DF-9CCA-B56804B457F3": {
+    "url": "/zhuyan/hmi-assets/icons/3A02D405-99C2-42DF-9CCA-B56804B457F3.svg",
+    "name": "icon/图标库/听服务/播放",
+    "sourceInstance": "636B241F-9CC0-4EE2-A930-43177E0BE870",
+    "viewBox": [
+      0.0,
+      0.0,
+      32.0,
+      32.0
+    ],
+    "vectorOnly": true
+  },
+  "AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A": {
+    "url": "/zhuyan/hmi-assets/icons/AE6E8F09-367A-4A1A-87A5-9735DF7F0D8A.svg",
+    "name": "首页/分屏/分屏控制器",
+    "sourceInstance": "166F4A6A-B054-4DB7-A1F2-AD19B10961AC",
+    "viewBox": [
+      0.0,
+      0.0,
+      10.0,
+      80.0
+    ],
+    "vectorOnly": true
+  },
+  "509A478C-6CDC-491D-AE25-4DC4E4B0E0D3": {
+    "url": "/zhuyan/hmi-assets/icons/509A478C-6CDC-491D-AE25-4DC4E4B0E0D3.svg",
+    "name": "首页/dock/home",
+    "sourceInstance": "42B74AAA-7088-4B93-A112-28A813273894",
+    "viewBox": [
+      0.0,
+      0.0,
+      80.0,
+      80.0
+    ],
+    "vectorOnly": true
+  },
+  "AAF01DB1-486D-491A-B65D-CC16EAFA9DD1": {
+    "url": "/zhuyan/hmi-assets/icons/AAF01DB1-486D-491A-B65D-CC16EAFA9DD1.svg",
+    "name": "icon/图标库/状态栏/个人热点",
+    "sourceInstance": "B02F5011-046A-4FB6-A726-954AA2D700F1",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "FA7BB3B0-A69A-4682-810F-68C9180218FD": {
+    "url": "/zhuyan/hmi-assets/icons/FA7BB3B0-A69A-4682-810F-68C9180218FD.svg",
+    "name": "icon/图标库/车控/后背门打开",
+    "sourceInstance": "6331907C-4EB9-4C15-B48D-C59FB1A133A0",
+    "viewBox": [
+      0.0,
+      0.0,
+      40.0,
+      40.0
+    ],
+    "vectorOnly": true
+  },
+  "AE4351BB-7D2C-468F-8586-58626D7348D2": {
+    "url": "/zhuyan/hmi-assets/icons/AE4351BB-7D2C-468F-8586-58626D7348D2.svg",
+    "name": "icon/图标库/车控/车锁",
+    "sourceInstance": "40AAF970-EB54-46D1-A36A-0599BABD8220",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "DCA6F526-E052-4D5F-A177-8CEB7AAC38AC": {
+    "url": "/zhuyan/hmi-assets/icons/DCA6F526-E052-4D5F-A177-8CEB7AAC38AC.svg",
+    "name": "icon/图标库/状态栏/桌面切换",
+    "sourceInstance": "84F979ED-0CB5-4C10-8435-1AB24EDB9F9A",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "ED812415-BFAD-4A52-B2BE-2ED601289075": {
+    "url": "/zhuyan/hmi-assets/icons/ED812415-BFAD-4A52-B2BE-2ED601289075.svg",
+    "name": "icon/图标库/状态栏/5G_5格",
+    "sourceInstance": "24B0F247-318C-444B-B264-7EFE0990EC04",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "E9F2086B-1BFB-4DA4-8461-E200A0360D10": {
+    "url": "/zhuyan/hmi-assets/icons/E9F2086B-1BFB-4DA4-8461-E200A0360D10.svg",
+    "name": "icon/图标库/状态栏/wifi_5格",
+    "sourceInstance": "64BBC294-A55C-46B4-A6C5-15141E62DD68",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "C11B68B1-4C37-4B2A-8415-673BFE18A4A5": {
+    "url": "/zhuyan/hmi-assets/icons/C11B68B1-4C37-4B2A-8415-673BFE18A4A5.svg",
+    "name": "icon/图标库/状态栏/消息",
+    "sourceInstance": "D053D530-1BF6-440A-A91A-232857FA5893",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "35ABACF6-B1E5-4057-9ED4-CC166C8D75DB": {
+    "url": "/zhuyan/hmi-assets/icons/35ABACF6-B1E5-4057-9ED4-CC166C8D75DB.svg",
+    "name": "icon/图标库/听服务/下一首",
+    "sourceInstance": "AE8ABC5A-D413-4BC4-97F7-9E0A87E52392",
+    "viewBox": [
+      0.0,
+      0.0,
+      32.0,
+      32.0
+    ],
+    "vectorOnly": true
+  },
+  "56EDA33C-1AED-4C50-B5A0-018B852EEAA1": {
+    "url": "/zhuyan/hmi-assets/icons/56EDA33C-1AED-4C50-B5A0-018B852EEAA1.svg",
+    "name": "icon/图标库/车控/充电口",
+    "sourceInstance": "C42E41FC-EB59-4E33-8CF8-801D23819E6B",
+    "viewBox": [
+      0.0,
+      0.0,
+      40.0,
+      40.0
+    ],
+    "vectorOnly": true
+  },
+  "5E948316-B439-45E2-AAF3-511882F33ED0": {
+    "url": "/zhuyan/hmi-assets/icons/5E948316-B439-45E2-AAF3-511882F33ED0.svg",
+    "name": "icon/图标库/状态栏/无线充电",
+    "sourceInstance": "F1D5A37F-55F5-463E-AAB7-AE8AADACA389",
+    "viewBox": [
+      0.0,
+      0.0,
+      48.0,
+      48.0
+    ],
+    "vectorOnly": true
+  },
+  "C626371D-5590-4361-A7E6-47CA6EA72606": {
+    "url": "/zhuyan/hmi-assets/icons/C626371D-5590-4361-A7E6-47CA6EA72606.svg",
+    "name": "首页/dock/icon/座椅",
+    "sourceInstance": "EC5DBD86-F9BB-4AA3-B0A5-9DB6DFCCFC38",
+    "viewBox": [
+      0.0,
+      0.0,
+      80.0,
+      80.0
+    ],
+    "vectorOnly": true
+  },
+  "login-avatar": {
+    "url": "/zhuyan/hmi-assets/icons/login-avatar.svg",
+    "name": "登录头像原始轮廓",
+    "sourceInstance": "51B5942B-416C-454C-B603-7FB9FFD20950",
+    "viewBox": [
+      1.0,
+      0.0,
+      24.0,
+      26.0
+    ],
+    "vectorOnly": true
+  }
+}

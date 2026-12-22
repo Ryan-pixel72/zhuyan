@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>491D3C52-B8A5-5637-BAC8-6EC95FDFAA8A</title>
+    <g id="music-icon-pause" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/media_pause_48">
+            <rect id="容器" x="0" y="0" width="48" height="48"></rect>
+            <g id="icon" transform="translate(13.7143, 9.75)" fill="color(display-p3 1.000 1.000 1.000)">
+                <path d="M14.7142857,0 L19.5714286,0 C20.1237133,0 20.5714286,0.44771525 20.5714286,1 L20.5714286,27.5 C20.5714286,28.0522847 20.1237133,28.5 19.5714286,28.5 L14.7142857,28.5 C14.162001,28.5 13.7142857,28.0522847 13.7142857,27.5 L13.7142857,1 C13.7142857,0.44771525 14.162001,0 14.7142857,0 Z" id="矩形"></path>
+                <path d="M1,0 L5.85714286,0 C6.40942761,0 6.85714286,0.44771525 6.85714286,1 L6.85714286,27.5 C6.85714286,28.0522847 6.40942761,28.5 5.85714286,28.5 L1,28.5 C0.44771525,28.5 0,28.0522847 0,27.5 L0,1 C0,0.44771525 0.44771525,0 1,0 Z" id="矩形备份-2"></path>
+            </g>
+        </g>
+    </g>
+</svg>

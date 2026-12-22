@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1920px" height="1080px" viewBox="0 0 1920 1080" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>6419E44C-E4EA-5970-9E9D-C55ABE68EAF6</title>
+    <defs>
+        <linearGradient x1="97.8098958%" y1="50%" x2="0%" y2="50%" id="linearGradient-1">
+            <stop stop-color="color(display-p3 0.039 0.039 0.047)" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="color(display-p3 0.039 0.039 0.047)" stop-opacity="0.970970613" offset="70.4600773%"></stop>
+            <stop stop-color="color(display-p3 0.039 0.039 0.047)" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="97.8098958%" y1="50%" x2="0%" y2="50%" id="linearGradient-2">
+            <stop stop-color="color(display-p3 0.039 0.039 0.047)" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="color(display-p3 0.039 0.039 0.047)" stop-opacity="0.970970613" offset="70.4600773%"></stop>
+            <stop stop-color="color(display-p3 0.039 0.039 0.047)" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="climate-overlay" stroke="none" fill="none" fill-rule="evenodd">
+        <rect id="矩形-2" fill="url(#linearGradient-1)" x="0" y="0" width="340" height="1080"></rect>
+        <rect id="矩形-2" fill="url(#linearGradient-1)" transform="translate(1750, 540) scale(-1, 1) translate(-1750, -540)" x="1580" y="0" width="340" height="1080"></rect>
+        <rect id="矩形-2" fill="url(#linearGradient-2)" transform="translate(960, 910) scale(-1, 1) rotate(-90) translate(-960, -910)" x="790" y="-50" width="340" height="1920"></rect>
+        <rect id="矩形-2" fill="url(#linearGradient-2)" transform="translate(960, 170) scale(-1, -1) rotate(-90) translate(-960, -170)" x="790" y="-790" width="340" height="1920"></rect>
+    </g>
+</svg>

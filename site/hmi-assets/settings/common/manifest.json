@@ -1,0 +1,213 @@
+{
+  "frames": {
+    "quick": "C04012A1-1D00-4C72-B9D8-F8CBFBDEC427",
+    "doors": "DED20482-D6D4-49B0-AF1C-798816AFDA96",
+    "lights-exterior": "59E2842E-13E3-41B8-B6F8-53491694F82E",
+    "lights-ambient": "DA5CF9B2-5E94-4020-B406-118E3FC4B908",
+    "energy-charge": "AA0717BC-8326-48E0-A12C-5072240D17E0",
+    "energy-discharge": "D5DAA1CD-5B5E-409F-8DAF-5B4775DCC14D",
+    "driving": "66576840-72FF-4E51-96E3-63092093DCD9",
+    "mode-sport": "D0B068C7-8330-4A5D-9B1F-77CC6A1543FF",
+    "mode-eco": "4ED1BE6A-7003-4C83-ABC3-B397CC53E915",
+    "mode-comfort": "0A9814AD-90E4-497F-973E-E3DCCE81F5E5",
+    "mode-performance": "1FF4E1C7-8885-4305-BA8E-BEB409BAA415",
+    "mode-snow": "AA33908B-ECD5-46E6-9000-6D31A2F14FA2",
+    "assist": "7F865A1B-FE21-4A36-9E84-3FAE1D34092A",
+    "display": "E774F988-391D-4062-868D-1BF6DF3384B8",
+    "sound-volume": "0DC2A89D-51B6-4AC1-90C1-BCE0C4D2137B",
+    "sound-effects": "218E38E6-43A3-408A-AA1D-B8CD28350117",
+    "devices": "4DA50D53-CA38-4FFC-BA56-D8E18D9DC221",
+    "system": "ECBC48EE-5E72-469A-A61A-809A8540F2F5"
+  },
+  "icons": {
+    "headlight-height": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/headlight-height.png",
+      "symbolID": "65CC9FA2-3903-42C6-9F80-A0EC7EC34E5C",
+      "name": "icon/图标库/负一屏/前灯高度调节",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "close": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/close.png",
+      "symbolID": "AC08947A-360A-4E6D-AD05-FF7081773EC6",
+      "name": "icon/图标库/车辆设置/关闭",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "volume-navigation": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/volume-navigation.png",
+      "symbolID": "7B7CDF78-418A-4C88-8895-5ED54FAD7F33",
+      "name": "icon/图标库/车辆设置/导航音量",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "volume-voice": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/volume-voice.png",
+      "symbolID": "BCD049C6-B27C-4342-870F-5B0F0C2AA182",
+      "name": "icon/图标库/车辆设置/语音",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "volume-call": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/volume-call.png",
+      "symbolID": "A6BC0F8A-5E04-4C64-8336-750CC92F2101",
+      "name": "icon/图标库/车辆设置/通话音量",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "volume-media": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/volume-media.png",
+      "symbolID": "F9BE3609-F08B-4234-854B-23585AFE09F7",
+      "name": "icon/图标库/车辆设置/媒体音量",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "low-beam": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/low-beam.png",
+      "symbolID": "D2947D97-6232-4656-83F8-470686CB0483",
+      "name": "icon/图标库/负一屏/近光灯",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "position-light": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/position-light.png",
+      "symbolID": "3323066D-F401-493F-9592-2B433256FDE6",
+      "name": "icon/图标库/负一屏/位置灯",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "ai-agent": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/ai-agent.png",
+      "symbolID": "D2FD3051-9595-4C2C-A851-D4F25D690AF5",
+      "name": "icon/图标库/车辆设置/AI智能体",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "check": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/check.png",
+      "symbolID": "64F85C6B-F849-407F-BAD4-15D75FB886CC",
+      "name": "icon/图标库/车辆设置/勾选",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "mode-eco": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/mode-eco.png",
+      "symbolID": "DEB963CC-D996-45B8-BD73-0415333B4492",
+      "name": "icon/图标库/车辆设置/经济",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "mode-sport": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/mode-sport.png",
+      "symbolID": "E4619E1F-0518-4253-BC11-AC748BBF36D6",
+      "name": "icon/图标库/车辆设置/运动模式",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "mode-comfort": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/mode-comfort.png",
+      "symbolID": "4E2FBF6E-CC29-44F4-9500-AB466D06B242",
+      "name": "icon/图标库/车辆设置/舒适",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "mode-snow": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/mode-snow.png",
+      "symbolID": "75414FA5-9FE8-45B6-A0C4-F10BD96B9277",
+      "name": "icon/图标库/车辆设置/雪地",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "mode-performance": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/mode-performance.png",
+      "symbolID": "8F3F3941-429A-41DD-AFCC-667AB2D7779F",
+      "name": "icon/图标库/车辆设置/高能",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    },
+    "rear-fog": {
+      "url": "/zhuyan/hmi-assets/settings/common/icons/rear-fog.png",
+      "symbolID": "0DD28FB6-8796-41E0-B2B4-AFA943348419",
+      "name": "icon/图标库/负一屏/后雾灯",
+      "size": [
+        48,
+        48
+      ],
+      "alphaMax": 255
+    }
+  },
+  "fonts": {
+    "MiSans-Demibold": {
+      "url": "/zhuyan/hmi-assets/fonts/MiSans-Demibold.woff2",
+      "glyphCharacters": 655,
+      "metadataWeight": 450
+    },
+    "MiSans-Regular": {
+      "url": "/zhuyan/hmi-assets/fonts/MiSans-Regular.woff2",
+      "glyphCharacters": 655,
+      "metadataWeight": 330
+    },
+    "MiSans-Medium": {
+      "url": "/zhuyan/hmi-assets/fonts/MiSans-Medium.woff2",
+      "glyphCharacters": 655,
+      "metadataWeight": 380
+    },
+    "MiSans-Light": {
+      "url": "/zhuyan/hmi-assets/fonts/MiSans-Light.woff2",
+      "glyphCharacters": 655,
+      "metadataWeight": 250
+    }
+  },
+  "bitmaps": [],
+  "notes": [
+    "Framework increment: no new bitmap illustrations are shipped; vehicle/ADAS/interior imagery stays private pending same-vehicle assets.",
+    "Icon pixels are native Sketch symbol exports. DOM supplies every control, text and panel.",
+    "Native defaults retain their original geometry and alpha; check alphaMax for each asset before applying control-state opacity.",
+    "ai-agent is an old source naming variant only and does not replace the approved nav-devices item."
+  ]
+}

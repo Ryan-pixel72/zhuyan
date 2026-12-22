@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="44px" height="44px" viewBox="0 0 44 44" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>11F20E9F-4F65-5780-B140-6352D44DA157</title>
+    <defs>
+        <path d="M44,44 L4.23228244e-08,44 L7.10542736e-15,0 L44,0 Z" id="path-1"></path>
+        <filter x="-12.2%" y="-0.3%" width="118.9%" height="115.0%" filterUnits="objectBoundingBox" id="filter-2">
+            <feOffset dx="0" dy="4" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="3" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.0621629902 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="icon/图标库/车辆设置/运动模式" stroke="none" fill="none" xlink:href="#path-1">
+        <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+        <rect id="容器" transform="translate(22, 22) scale(-1, 1) translate(-22, -22)" x="6.51330841e-15" y="0" width="44" height="44"></rect>
+        <g id="icon" stroke-width="1" fill-rule="evenodd" transform="translate(20.8028, 21.1642) scale(-1, 1) translate(-20.8028, -21.1642)translate(6.9297, 8.1499)" stroke="color(display-p3 1.000 1.000 1.000)" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6">
+            <path d="M7.96163748,16.6001134 C10.8425899,16.6001134 14.1163994,16.9929705 17.7830661,17.7786848 C17.7830661,14.3739229 18.0449708,11.8858276 18.5687803,10.3143991 C19.0925899,8.7429705 20.1402089,7.17154193 21.7116375,5.60011336 C21.4497327,4.29058955 21.5806851,3.11201812 22.1044946,2.06439907 C22.8902089,0.492970498 24.4616375,-0.292743787 26.0330661,0.100113356 C27.6044946,0.492970498 27.9973518,2.06439907 27.6044946,4.02868478 C27.2116375,5.9929705 22.8902089,22.1001134 22.4973518,23.6715419 C22.1044946,25.2429705 20.9259232,26.0286848 18.9616375,26.0286848 L3.64020891,26.0286848 C1.6759232,26.0286848 0.49735177,22.4929705 0.104494627,20.9215419 C-0.288362516,19.3501134 0.49735177,18.1715419 1.28306606,17.7786848 C2.06878034,17.3858276 3.64020891,16.6001134 7.96163748,16.6001134 Z" id="路径-18备份-3" stroke-width="2.56666667" transform="translate(13.8731, 13.0143) scale(-1, 1) translate(-13.8731, -13.0143)"></path>
+            <polyline id="路径" stroke-width="2.56666667" points="15.2644918 3.04123305 12.9454281 5.53805844 15.0117305 7.58091559 12.6926668 9.3967886 14.7589692 11.4396457 12.4399055 13.2555188"></polyline>
+            <polyline id="路径" stroke-width="2.56666667" points="20.839078 3.04123305 18.5200143 5.53805844 20.5863168 7.58091559 18.2672531 9.3967886 20.3335555 11.4396457 18.0144918 13.2555188"></polyline>
+            <polyline id="路径" stroke-width="2.56666667" points="26.4136643 3.04123305 24.0946006 5.53805844 26.160903 7.58091559 23.8418393 9.3967886 25.9081417 11.4396457 23.589078 13.2555188"></polyline>
+        </g>
+    </g>
+</svg>

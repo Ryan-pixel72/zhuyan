@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="58px" height="58px" viewBox="0 0 58 58" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>1CBBACEC-2F3D-5600-9AF0-D671D1487EC1</title>
+    <defs>
+        <path d="M50.75,50.75 L7.25,50.75 L7.25,7.25 L50.75,7.25 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="47.125" height="47.125"></rect>
+        <rect id="path-4" x="0" y="0" width="14.5" height="14.5"></rect>
+    </defs>
+    <g id="control-center-clean" stroke="none" fill="none" fill-rule="evenodd" stroke-width="1">
+        <g id="icon/图标库/负一屏/车锁" xlink:href="#path-1">
+            <g id="屏幕清洁" transform="translate(7.25, 7.25)">
+                <g id="Clipped" transform="translate(-1.8125, -1.8125)">
+                    <mask id="mask-3" fill="white">
+                        <use xlink:href="#path-2"></use>
+                    </mask>
+                    <g id="矩形"></g>
+                    <g id="编组" mask="url(#mask-3)">
+                        <g transform="translate(7.25, 9.0625)">
+                            <rect id="矩形" stroke="color(display-p3 1.000 1.000 1.000)" stroke-width="3.625" x="0" y="0" width="32.625" height="29" rx="5.4375"></rect>
+                            <g id="Clipped" stroke="none" stroke-width="1" fill-rule="evenodd" transform="translate(4.5313, 4.5313)">
+                                <mask id="mask-5" fill="white">
+                                    <use xlink:href="#path-4"></use>
+                                </mask>
+                                <g id="矩形"></g>
+                                <path d="M9.66666266,9.66637227 C10.6677064,9.66637227 11.4791627,10.4778276 11.4791627,11.4788723 C11.4791627,12.479916 10.6677064,13.2913723 9.66666266,13.2913723 C8.6656181,13.2913723 7.85416221,12.479916 7.85416221,11.4788723 C7.85416221,10.4778276 8.6656181,9.66637227 9.66666266,9.66637227 Z M3.62499542,7.2497053 C4.95968417,7.2497053 6.04166221,8.33170753 6.04166221,9.66637227 C6.04166221,11.0010365 4.95968417,12.0830383 3.62499542,12.0830383 C2.29030667,12.0830383 1.20832872,11.0010365 1.20832872,9.66637227 C1.20832872,8.33170753 2.29030667,7.2497053 3.62499542,7.2497053 Z M8.76041266,1.20803833 C10.5956287,1.20803833 12.0833287,2.69575646 12.0833287,4.53095503 C12.0833287,6.36617172 10.5956287,7.85387181 8.76041266,7.85387181 C6.92519578,7.85387181 5.43749569,6.36617172 5.43749569,4.53095503 C5.43749569,2.69575646 6.92519578,1.20803833 8.76041266,1.20803833 Z" id="形状" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="nonzero" mask="url(#mask-5)"></path>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

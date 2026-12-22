@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>飞机稿 · 智能座舱 · 个人设计练习（非量产） | 朱炎 Zhu Yan</title>
+  <link rel="canonical" href="https://ryan-pixel72.github.io/zhuyan/projects/plane-draft/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="朱炎 · 设计作品集">
+  <meta property="og:title" content="飞机稿 · 智能座舱 · 个人设计练习（非量产） | 朱炎 Zhu Yan">
+  <meta property="og:description" content="飞机稿 · 独立设计师。 独立完成智能座舱的产品定义、交互与视觉设计，并借助 AI 工具制作动效和 3D 内容。">
+  <meta property="og:url" content="https://ryan-pixel72.github.io/zhuyan/projects/plane-draft/">
+  <meta property="og:image" content="https://ryan-pixel72.github.io/zhuyan/zhuyan-portfolio-2026.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="朱炎 · 资深 HMI 视觉设计师，2026 设计作品集与智能座舱交互原型">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="飞机稿 · 智能座舱 · 个人设计练习（非量产） | 朱炎 Zhu Yan">
+  <meta name="twitter:description" content="飞机稿 · 独立设计师。 独立完成智能座舱的产品定义、交互与视觉设计，并借助 AI 工具制作动效和 3D 内容。">
+  <meta name="twitter:image" content="https://ryan-pixel72.github.io/zhuyan/zhuyan-portfolio-2026.jpg">
+  <meta name="twitter:image:alt" content="朱炎 · 资深 HMI 视觉设计师，2026 设计作品集与智能座舱交互原型">
+  <meta name="description" content="飞机稿 · 独立设计师。 独立完成智能座舱的产品定义、交互与视觉设计，并借助 AI 工具制作动效和 3D 内容。">
+  <link rel="icon" href="/zhuyan/mark.svg?v=zy2">
+  <link rel="preload" href="/zhuyan/fonts/Detail-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Regular.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Medium.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Semibold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Semibold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:MiSans;src:url(/zhuyan/fonts/Bold.woff2) format("woff2"),url(/zhuyan/runtime/fonts/MiSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  color-scheme:dark;--still:url('/zhuyan/light.webp');
+  --paper:#09090d;--ink:#f8f8fb;--muted:#aaaab6;--accent:#c6beff;
+  --panel:#19191f;--line:rgb(218 219 249 / .16);
+  --pad:clamp(24px,4.45vw,160px);--gap:clamp(14px,1.35vw,40px);--side:23.5vw;
+  --smooth:cubic-bezier(.2,.73,.21,1);
+  font:400 clamp(14px,1.04vw,23px)/1.5 MiSans,'PingFang SC',sans-serif;
+  color:var(--ink);background:var(--paper);scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+@media(max-width:720px) and (max-aspect-ratio:3/4){
+  :root:not(.reference){--still:url('/zhuyan/light-phone.webp')}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{overflow-anchor:none}
+a,button,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none}
+button{display:inline-flex;justify-content:center;align-items:center;border:0;background:none;font:inherit;padding:0}
+svg{display:block;flex:none;width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.7}
+.symbols{position:absolute;height:0;width:0}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:#c9baff;color:#14101c}
+.circle{flex:none;width:clamp(44px,3.8vw,78px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff59;transition:color .28s,background .28s,transform .28s}
+.circle svg{width:43%;height:43%;stroke-width:1.5}
+.prev svg{transform:rotate(180deg)}
+.circle:disabled{opacity:.32;cursor:default}
+.circle:active:not(:disabled),.switch:active{transform:scale(.94)}
+
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Regular.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Bold.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: CaseMiSans;
+  src: url("/zhuyan/fonts/Detail-Semibold.woff2") format("woff2"), url("/zhuyan/runtime/fonts/MiSans-Semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root { font-family: CaseMiSans, MiSans, sans-serif; --pad: 6vw; --space: 36px; background: #000; color: #fff }
+body { isolation: isolate }
+#constellation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 105px);
+  mask-image: linear-gradient(transparent, #000 105px);
+}
+.detail-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: clamp(12px, 2.3148vw, 56px);
+  color: #e5e5eb;
+  font: 600 clamp(14px, .94vw, 20px)/1.35 CaseMiSans, MiSans, "PingFang SC", sans-serif;
+}
+header.detail-bar {
+  position: fixed;
+  inset: max(env(safe-area-inset-top), clamp(16px, 2.8vh, 32px)) 0 auto;
+  z-index: 2;
+  pointer-events: none;
+}
+footer { background: #000 }
+footer .detail-bar {
+  border-top: 1px solid #ffffff1f;
+  padding-block: 24px max(32px, env(safe-area-inset-bottom));
+}
+.detail-bar nav {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: .24em;
+  padding: .32em .46em;
+  pointer-events: auto;
+}
+header.detail-bar nav,
+header.detail-bar.scrolled > a {
+  border-radius: 999px;
+  background: #111116de;
+  border: 1px solid #ffffff30;
+  box-shadow: inset 0 1px 1px #fff1, 0 6px 24px #0503121c;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.detail-bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .76em 1.12em;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color .28s, color .28s;
+}
+.detail-bar nav a:first-child { position: relative; padding-right: 1.38em }
+.detail-bar nav a:first-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 30%;
+  height: 40%;
+  width: 1px;
+  background: #ffffff30;
+}
+.detail-bar img { width: 2.45em; height: auto; filter: invert(1) }
+.detail-bar nav a[aria-current], .detail-bar nav a:not(:first-child):hover { color: #fff; background: #ffffff18 }
+.detail-bar > a {
+  justify-self: end;
+  pointer-events: auto;
+  gap: .55em;
+  min-height: 44px;
+  color: #d9d9e1;
+  border: 1px solid transparent;
+}
+.detail-bar > .back { justify-self: start }
+.detail-bar > a:hover { color: var(--accent) }
+.detail-top svg { transform: rotate(-90deg) }
+.back svg { transform: rotate(180deg) }
+
+/* Centred 88% content area. Keep both columns aligned to the same baseline. */
+.brief {
+  margin-inline: var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  column-gap: 5%;
+  padding: calc(108px + 5.28vw) 0 calc(44px + 2.1vw);
+  font-family: CaseMiSans, MiSans, "PingFang SC", sans-serif;
+}
+.brief dl, .brief dd { margin: 0 }
+.brief dl { display: grid; gap: 1.4vw }
+.brief dt { font-size: clamp(13px, .65vw, 18px); line-height: 1.6; color: #a4a4ab }
+.brief dd, .brief h1 {
+  font-size: clamp(16px, 1.15vw, 36px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.brief dd { margin-top: .18em; text-wrap: balance }
+.brief .role { word-break: keep-all; overflow-wrap: anywhere }
+.statement h2 {
+  font-size: clamp(14px, .78vw, 24px);
+  line-height: 1.55;
+  font-weight: 400;
+}
+.statement p {
+  margin-top: 2vw;
+  font-weight: 700;
+  font-size: clamp(23px, 2.35vw, 72px);
+  line-height: 1.38;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+/* The moving set includes its trailing space, so the seam has the same gap. */
+.gallery, #gallery-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+}
+.gallery {
+  padding: 0 var(--pad);
+  background: #05050b;
+}
+.gallery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(14px, 1.5vw, 36px);
+  font-weight: 600;
+  font-size: clamp(14px, .96vw, 22px);
+}
+.gallery-bar h2 {
+  display: flex;
+  align-items: center;
+  min-height: max(44px, 2.8em);
+  gap: .65em;
+  font-size: clamp(18px, 1.3vw, 32px);
+  font-weight: 600;
+}
+.gallery-bar h2 span { color: var(--muted); font-size: .78em; font-variant-numeric: tabular-nums }
+.gallery-toggle {
+  gap: .5em;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid #ffffff30;
+  padding: .58em 1.08em;
+  color: #e5e5eb;
+  background: #15151d;
+}
+.gallery-toggle svg { width: 1.15em; height: 1.15em; stroke-width: 2.5; stroke-linecap: round }
+.gallery-toggle[data-paused] { color: #111116; background: #f2f2fa }
+.gallery-toggle[data-paused] svg { fill: currentColor; stroke: none }
+@media (hover: hover) {
+  .gallery-toggle:hover { border-color: var(--accent); color: var(--accent) }
+  .gallery-toggle[data-paused]:hover { color: #111116; background: var(--accent) }
+}
+.lane {
+  --height: 17.6vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.lane.panorama { --height: 14.5vw }
+.lane.portrait { --height: 32vw }
+/* The first five Voyah boards span 73.73vw. Keep the loop at least as
+   wide as its 88vw viewport, including the five gaps, on large screens. */
+@media (min-width: 750px) {
+  [data-project="voyah"] .lane:first-child { --space: max(36px, 3vw) }
+}
+.lane.loop {
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
+}
+.belt, .set { display: flex; width: max-content; align-items: center }
+.set { flex: none; gap: var(--space); padding-right: var(--space) }
+.frame {
+  display: block;
+  flex: none;
+  width: min(47vw, calc(var(--height) * var(--ratio)));
+  cursor: zoom-in;
+}
+.frame:focus-visible { outline-offset: -3px }
+.lane.focused { -webkit-mask-image: none; mask-image: none }
+.lane.dragging .frame { cursor: grabbing }
+.lane:not(.loop) [data-wrap] { display: none }
+.frame img { width: 100%; height: auto; display: block }
+.frame img[data-srcset]:not([srcset]) { visibility: hidden }
+.gallery video { width: 100%; height: auto; display: block }
+.outro { height: clamp(125px, 14vw, 450px) }
+
+html.viewing { overflow: hidden }
+.viewer {
+  background: #030305fa;
+  color: white;
+  border: 0;
+  padding: env(safe-area-inset-top) 3vw env(safe-area-inset-bottom);
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  font: 400 clamp(14px, 1vw, 22px)/1.5 CaseMiSans, MiSans, sans-serif;
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto }
+.viewer::backdrop { background: #000 }
+.viewer-bar, .viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  min-height: clamp(62px, 8vh, 108px);
+}
+.viewer button, .viewer a { min-height: 44px; min-width: 44px }
+.viewer a { display: inline-flex; gap: .4em; align-items: center; margin-left: auto }
+.viewer button:hover, .viewer a:hover { color: var(--accent) }
+.viewer button svg { width: 1.6em; height: 1.6em }
+.close svg { transform: rotate(45deg) }
+.counter { font-variant-numeric: tabular-nums; color: #c0c0c5 }
+.image-space { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; min-height: 0; min-width: 0; touch-action: pan-y pinch-zoom }
+.image-space img { width: 100%; height: 100%; object-fit: contain; min-height: 0; grid-area: 1/1 }
+.image-space[aria-busy]::after {
+  content: "";
+  grid-area: 1/1;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #ffffff40;
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: loading .8s .2s linear infinite;
+}
+@keyframes loading { from { opacity: 1 } to { opacity: 1; transform: rotate(360deg) } }
+.image-space .placeholder { z-index: 1; pointer-events: none }
+.image-space .zoomable { cursor: zoom-in }
+.image-space.zoomed img { flex: none; margin: auto; width: auto; height: auto; max-width: none; cursor: zoom-out }
+.image-space.zoomed { display: flex; overflow: auto; touch-action: auto; align-items: start }
+.viewer-actions { justify-content: space-between }
+.image-name { color: #d9d9e1; text-align: center }
+
+@media (max-width: 749.98px) {
+  :root { --space: 10px }
+  .brief {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(max(15px, env(safe-area-inset-top)) + 73px) 0 24px;
+    row-gap: 18px;
+  }
+  .brief dl { gap: 5px }
+  .brief dl > div {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 12px;
+    font-size: 13px;
+  }
+  .brief dd, .brief h1 { margin: 0; font-size: clamp(15px, 4.1vw, 18px) }
+  .statement p { margin-top: 6px; font-size: clamp(18px, 4.85vw, 24px); line-height: 1.45 }
+  .gallery-bar { padding-bottom: 4px }
+  .lane { --height: 130px }
+  .lane.panorama { --height: min(27vw, 125px) }
+  .lane.portrait { --height: min(62vw, 310px) }
+  .frame { width: min(76vw, calc(var(--height) * var(--ratio))) }
+  header.detail-bar { top: max(15px, env(safe-area-inset-top)) }
+  .detail-bar { font-size: clamp(12px, 3.33vw, 14px); padding-inline: 6px }
+  .detail-bar nav { gap: 0; padding: .35em }
+  .detail-bar a { padding: .88em .71em }
+  .detail-bar nav a:first-child { padding-right: 1.05em }
+  .detail-bar img { width: 2.15em }
+  .detail-bar > a { padding: 0; width: 44px }
+  .detail-bar > a span { display: none }
+  .detail-bar > a svg { width: 19px; height: 19px }
+}
+@media (max-width: 410px) {
+  .detail-bar a { padding-inline: .56em }
+  .detail-bar nav a:first-child { padding-right: .74em }
+}
+@media (max-width: 365px) {
+  .brief { padding-block: calc(max(15px, env(safe-area-inset-top)) + 62px) 16px; row-gap: 12px }
+  .statement p { font-size: 17px }
+  .detail-bar { padding-inline: 0 }
+  .detail-bar a { padding-inline: .34em }
+  .detail-bar nav a:first-child { padding-right: .4em }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  header.detail-bar { top: 7px; font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  .detail-bar a { transition: none }
+  .image-space[aria-busy]::after { animation: none; opacity: 1 }
+}
+
+#signoff {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  padding: max(10px, 1.2vw) var(--pad, 4.45vw) max(32px, 4.4vw, env(safe-area-inset-bottom));
+}
+#signoff img { display: block; width: 100%; height: auto; opacity: .4; }
+#signoff.dots-pending img, #signoff.dots-ready img { opacity: 0; }
+#signoff canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+</style>
+  <link rel="modulepreload" href="/zhuyan/field.js">
+  <script type="module" src="/zhuyan/detail.js"></script>
+  <noscript><style>.frame img[data-srcset]{display:none}</style></noscript>
+</head>
+<body id="page-top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4.5 19.5 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></symbol>
+    <symbol id="turn" viewBox="0 0 32 32"><path d="M2 10h19v18m-9-9 9 9 9-9"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  </defs>
+</svg>
+<canvas id="constellation" aria-hidden="true"></canvas>
+<header class="detail-bar">
+  <a class="back" href="/zhuyan/#work" aria-label="返回作品"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回作品</span></a>
+  
+  <nav aria-label="作品集导航">
+    <a href="/zhuyan/"><img src="/zhuyan/mark.svg?v=zy2" alt="朱炎 · 首页" width="36" height="18"></a>
+    <a href="/zhuyan/#work" aria-current="location">精选作品</a>
+    <a href="/zhuyan/#career">个人履历</a>
+    <a href="/zhuyan/#contact">联系我</a>
+  </nav>
+  <a hidden class="detail-top" href="#page-top" aria-label="返回顶部"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回顶部</span></a>
+</header>
+<main>
+  <section class="brief" aria-labelledby="project-title">
+    <dl>
+      <div><dt>项目名称</dt><dd><h1 id="project-title">飞机稿</h1></dd></div>
+      <div><dt>我的角色</dt><dd class="role">独立设计师</dd></div>
+      <div><dt>设计范围</dt><dd>产品、交互、视觉、动效与 3D</dd></div>
+    </dl>
+    <div class="statement">
+      <h2>智能座舱 · 个人设计练习（非量产）</h2>
+      <p>独立完成智能座舱的产品定义、交互与视觉设计，并借助 AI 工具制作动效和 3D 内容。</p>
+    </div>
+  </section>
+  <section class="gallery" data-project="plane-draft" aria-label="飞机稿设计作品">
+    <div class="gallery-bar">
+      <h2>全部原稿 <span>125</span></h2>
+      <button class="gallery-toggle" type="button" aria-controls="gallery-rows" hidden>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg>
+        <span>暂停滚动</span>
+      </button>
+    </div>
+    <div id="gallery-rows"><div class="lane panorama" data-direction="left" role="group" aria-label="第 1 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/01-01.webp" aria-label="HUD_超速" target="_blank" rel="noopener" draggable="false" style="--ratio:2.257142857142857"><img class="project-atlas-art" alt="" width="790" height="350" decoding="async" draggable="false" sizes="(max-width:749.98px) min(76vw,calc(min(27vw,125px) * 2.257142857142857)),min(47vw,32.72857142857143vw)" srcset="/zhuyan/rail-images/c4bce27f5cf5957de9ea.webp 448w,/zhuyan/runtime/media/plane-draft/01-01.webp 790w" fetchpriority="high"></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/01-02.webp" aria-label="HUD_正常车速+NOH" target="_blank" rel="noopener" draggable="false" style="--ratio:2.257142857142857"><img class="project-atlas-art" alt="" width="790" height="350" decoding="async" draggable="false" sizes="(max-width:749.98px) min(76vw,calc(min(27vw,125px) * 2.257142857142857)),min(47vw,32.72857142857143vw)" srcset="/zhuyan/rail-images/535158c1c8daf2e16178.webp 448w,/zhuyan/runtime/media/plane-draft/01-02.webp 790w" fetchpriority="high"></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/01-03.webp" aria-label="HUD_全车道" target="_blank" rel="noopener" draggable="false" style="--ratio:2.257142857142857"><img class="project-atlas-art" alt="" width="790" height="350" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/43537b4f58c58fad989f.webp 448w,/zhuyan/rail-images/a93524c5ea7b2b82a0f3.webp 790w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/01-03.webp" width="790" height="350" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/01-04.webp" aria-label="HUD_左侧来车" target="_blank" rel="noopener" draggable="false" style="--ratio:2.257142857142857"><img class="project-atlas-art" alt="" width="790" height="350" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/9b3d1cc80e556978bca8.webp 448w,/zhuyan/rail-images/d41464b5ee4ef32a77a9.webp 790w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/01-04.webp" width="790" height="350" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/01-05.webp" aria-label="HUD_跟车车距" target="_blank" rel="noopener" draggable="false" style="--ratio:2.257142857142857"><img class="project-atlas-art" alt="" width="790" height="350" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/267a38c7edb729176caa.webp 448w,/zhuyan/rail-images/83f4a5532e601be07201.webp 790w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/01-05.webp" width="790" height="350" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane panorama" data-direction="right" role="group" aria-label="第 2 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/01-06.webp" aria-label="应用场景" target="_blank" rel="noopener" draggable="false" style="--ratio:1.675"><img class="project-atlas-art" alt="" width="1340" height="800" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/59961c79b6bc28a11fa7.webp 448w,/zhuyan/rail-images/754875cb182349c756a4.webp 736w,/zhuyan/rail-images/d15efb220d4e974b2bfd.webp 960w,/zhuyan/rail-images/8621a5ff333ca593acee.webp 1340w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/01-06.webp" width="1340" height="800" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/02-01.webp" aria-label="仪表_自启动后" target="_blank" rel="noopener" draggable="false" style="--ratio:2.6666666666666665"><img class="project-atlas-art" alt="" width="1920" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/b4106858290bce201cf2.webp 448w,/zhuyan/rail-images/d6540ad34351d08289ba.webp 736w,/zhuyan/rail-images/92d45a7d686447822e27.webp 960w,/zhuyan/rail-images/23ba0b6def912e546982.webp 1440w,/zhuyan/runtime/media/project-hd/ac971265eae1c47b53.webp 1536w,/zhuyan/runtime/media/plane-draft/02-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/02-01.webp" width="1920" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/02-02.webp" aria-label="仪表_胎温胎压" target="_blank" rel="noopener" draggable="false" style="--ratio:2.6666666666666665"><img class="project-atlas-art" alt="" width="1920" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/f12bfac220d60bf3c8f2.webp 448w,/zhuyan/rail-images/95fbb1518f8df7acc87f.webp 736w,/zhuyan/rail-images/7e68bada186cbad5d81e.webp 960w,/zhuyan/rail-images/212e1d1993127f8ee704.webp 1440w,/zhuyan/runtime/media/project-hd/a25afb07c8b4502df5.webp 1536w,/zhuyan/runtime/media/plane-draft/02-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/02-02.webp" width="1920" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/02-03.webp" aria-label="仪表_多媒体" target="_blank" rel="noopener" draggable="false" style="--ratio:2.6666666666666665"><img class="project-atlas-art" alt="" width="1920" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/333ccce5ed380a48515e.webp 448w,/zhuyan/rail-images/a03c306c7ba25ec43985.webp 736w,/zhuyan/rail-images/3df9307a1c1d7a82549e.webp 960w,/zhuyan/rail-images/7dcc8b56537f3f214757.webp 1440w,/zhuyan/runtime/media/project-hd/a7dea488eedf0c8fc2.webp 1536w,/zhuyan/runtime/media/plane-draft/02-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/02-03.webp" width="1920" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/02-04.webp" aria-label="仪表_报警信息" target="_blank" rel="noopener" draggable="false" style="--ratio:2.6666666666666665"><img class="project-atlas-art" alt="" width="1920" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/33c1d6f9811d17b97173.webp 448w,/zhuyan/rail-images/afa191c4f58d6b07c86d.webp 736w,/zhuyan/rail-images/5d70d901ea19c08a4ab3.webp 960w,/zhuyan/rail-images/2c5b3b4bab0cbcb0247c.webp 1440w,/zhuyan/runtime/media/project-hd/4cd2daa5bbe1de7eab.webp 1536w,/zhuyan/runtime/media/plane-draft/02-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/02-04.webp" width="1920" height="720" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 3 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/02-05.webp" aria-label="仪表_充电信息" target="_blank" rel="noopener" draggable="false" style="--ratio:2.6666666666666665"><img class="project-atlas-art" alt="" width="1920" height="720" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/1b966dd282f93db4a1da.webp 448w,/zhuyan/rail-images/6e46139cf3c3d80a4344.webp 736w,/zhuyan/rail-images/3a797b173dc32815955f.webp 960w,/zhuyan/rail-images/c20434a4e58615cb764c.webp 1440w,/zhuyan/runtime/media/project-hd/b1e064e5656720b666.webp 1536w,/zhuyan/runtime/media/plane-draft/02-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/02-05.webp" width="1920" height="720" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-01.webp" aria-label="中控_主界面_车控模式" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/02a22de3db38109d40bf.webp 448w,/zhuyan/rail-images/bc9154ca0b8874bb09c8.webp 736w,/zhuyan/rail-images/5477c29556b9409a50a6.webp 960w,/zhuyan/rail-images/5fd210a64c97ae93921d.webp 1440w,/zhuyan/runtime/media/project-hd/a5a5698dd9ee71f1db.webp 1536w,/zhuyan/runtime/media/plane-draft/03-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-01.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-02.webp" aria-label="中控_主界面_消息中心" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/1bcd4476f700908000ae.webp 448w,/zhuyan/rail-images/658b71dbfbc37cbe134d.webp 736w,/zhuyan/rail-images/fd4ad11a8a8bae819a67.webp 960w,/zhuyan/rail-images/fb466bab24480e2bcd80.webp 1440w,/zhuyan/runtime/media/project-hd/a8df338d3f46b5a20d.webp 1536w,/zhuyan/runtime/media/plane-draft/03-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-02.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-03.webp" aria-label="中控_来电" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/53ceab9450196521f264.webp 448w,/zhuyan/rail-images/4a3dfdc68fb6992474f1.webp 736w,/zhuyan/rail-images/bae8a696e41a8f54fc89.webp 960w,/zhuyan/rail-images/2ebaf2e5a939a060e843.webp 1440w,/zhuyan/runtime/media/project-hd/da732f1a901dbeee4d.webp 1536w,/zhuyan/runtime/media/plane-draft/03-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-03.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-04.webp" aria-label="中控_主界面_壁纸模式" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/761d8a5a4e6ecbbc757b.webp 448w,/zhuyan/rail-images/952067d8f141d7a41adc.webp 736w,/zhuyan/rail-images/e1a639a3e79935e5e511.webp 960w,/zhuyan/rail-images/074d9a6cc163ed75ff55.webp 1440w,/zhuyan/runtime/media/project-hd/7668dee3a51ff4e3c1.webp 1536w,/zhuyan/runtime/media/plane-draft/03-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-04.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 4 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/03-05.webp" aria-label="中控_天气" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e6c7d90796417e44aa9a.webp 448w,/zhuyan/rail-images/c7f660aba410abf0cfae.webp 736w,/zhuyan/rail-images/0f40205ff156ef00f6a2.webp 960w,/zhuyan/rail-images/66bdaccdf7a7843348cc.webp 1440w,/zhuyan/runtime/media/plane-draft/03-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-05.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-06.webp" aria-label="中控_主界面_地图模式" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/87b770d48fc2943729e8.webp 448w,/zhuyan/rail-images/ffe780a75433dca09930.webp 736w,/zhuyan/rail-images/bdcfad8deccf10042469.webp 960w,/zhuyan/rail-images/7d8d9e700251a0ef94ff.webp 1440w,/zhuyan/runtime/media/plane-draft/03-06.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-06.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-07.webp" aria-label="中控_组件编辑" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/cd875ab20541936cb442.webp 448w,/zhuyan/rail-images/873481596aa9d86f168e.webp 736w,/zhuyan/rail-images/74ac82170763f14a38e7.webp 960w,/zhuyan/rail-images/29ada80bd407c4922223.webp 1440w,/zhuyan/runtime/media/project-hd/aff65d8f2b51c70bc9.webp 1536w,/zhuyan/runtime/media/plane-draft/03-07.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-07.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-08.webp" aria-label="中控_组件选择" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d2fe8cacb82e005449c5.webp 448w,/zhuyan/rail-images/066080ecb94c0c0be5bd.webp 736w,/zhuyan/rail-images/03eceaab822d88800ed8.webp 960w,/zhuyan/rail-images/c3662483f6ec2d86441c.webp 1440w,/zhuyan/runtime/media/project-hd/92462c138ceb78782f.webp 1536w,/zhuyan/runtime/media/plane-draft/03-08.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-08.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-09.webp" aria-label="中控_组件选择_1" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/23f208f4e4040787f627.webp 448w,/zhuyan/rail-images/a2f68b899108b8fb19f3.webp 736w,/zhuyan/rail-images/a6e42cbc02f2924e5b90.webp 960w,/zhuyan/rail-images/ebe233aab64368225065.webp 1440w,/zhuyan/runtime/media/project-hd/bb154ede282058a009.webp 1536w,/zhuyan/runtime/media/plane-draft/03-09.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-09.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 5 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/03-10.webp" aria-label="中控_车辆控制编辑态" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/1f29e582762fbbae3522.webp 448w,/zhuyan/rail-images/31a2ba0108c3e03bd581.webp 736w,/zhuyan/rail-images/7ab3cb8a29a600f813a3.webp 960w,/zhuyan/rail-images/16376cec8d24c0535d9f.webp 1440w,/zhuyan/runtime/media/project-hd/c6c2c072c8687c97ac.webp 1536w,/zhuyan/runtime/media/plane-draft/03-10.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-10.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-11.webp" aria-label="中控_应用中心编辑态" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/bff79cc2a4fce73b3f11.webp 448w,/zhuyan/rail-images/f8d15c26ce67adca35b7.webp 736w,/zhuyan/rail-images/a7ad201a6f5b7d404146.webp 960w,/zhuyan/rail-images/61932fb7add018c5466c.webp 1440w,/zhuyan/runtime/media/project-hd/d53ed0f12c196b67da.webp 1536w,/zhuyan/runtime/media/plane-draft/03-11.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-11.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-12.webp" aria-label="中控_负一屏" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d8bcab8b634af3ccd3f9.webp 448w,/zhuyan/rail-images/e4eb0af3c739ab0bcf61.webp 736w,/zhuyan/rail-images/8c63078dfc85e2a596ce.webp 960w,/zhuyan/rail-images/6c8556c763ed9a3b7d98.webp 1440w,/zhuyan/runtime/media/project-hd/17d097f055a6a4eea8.webp 1536w,/zhuyan/runtime/media/plane-draft/03-12.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-12.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-13.webp" aria-label="中控_右滑Applist" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/575d9dd3ea8494de5946.webp 448w,/zhuyan/rail-images/c1df95f31301b8562f1d.webp 736w,/zhuyan/rail-images/0fcd476dd6315b5b2fda.webp 960w,/zhuyan/rail-images/bd10cb94fcb4a2cbe8c7.webp 1440w,/zhuyan/runtime/media/plane-draft/03-13.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-13.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-14.webp" aria-label="中控_来电_全屏" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3452a605ac7b44becc17.webp 448w,/zhuyan/rail-images/19e73f0bb6a90ecbbd08.webp 736w,/zhuyan/rail-images/6d0d1ef866ae9553ab7e.webp 960w,/zhuyan/rail-images/9a07df62b79b889dd28c.webp 1440w,/zhuyan/runtime/media/project-hd/426ea07ea66990aff5.webp 1536w,/zhuyan/runtime/media/plane-draft/03-14.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-14.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 6 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/03-15.webp" aria-label="中控_来电_一路来电" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/9b72c8043de0935c3598.webp 448w,/zhuyan/rail-images/70f879b9fdb121f5f023.webp 736w,/zhuyan/rail-images/96647332c8ab55b1c256.webp 960w,/zhuyan/rail-images/200dd69d711f780becdc.webp 1440w,/zhuyan/runtime/media/project-hd/c11226049c02860316.webp 1536w,/zhuyan/runtime/media/plane-draft/03-15.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-15.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-16.webp" aria-label="中控_来电_二路电话切换" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/10ccc5b7f81dbafaa4ff.webp 448w,/zhuyan/rail-images/e003c32d65cfc900cc40.webp 736w,/zhuyan/rail-images/bbcfee80864ba947a368.webp 960w,/zhuyan/rail-images/e196c0550e9b77e30485.webp 1440w,/zhuyan/runtime/media/project-hd/7517287cbffedb070e.webp 1536w,/zhuyan/runtime/media/plane-draft/03-16.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-16.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-17.webp" aria-label="中控_来电_二路来电" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/9957ac42316dc9765b11.webp 448w,/zhuyan/rail-images/d7c05f9f92cfdd977aff.webp 736w,/zhuyan/rail-images/3f4d45867f1c225ef179.webp 960w,/zhuyan/rail-images/19c0ba0d1472f3f5d72c.webp 1440w,/zhuyan/runtime/media/project-hd/a3f47b3ba695066aad.webp 1536w,/zhuyan/runtime/media/plane-draft/03-17.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-17.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-18.webp" aria-label="中控_来电_通讯录" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/a338de0a75baa30fdbc2.webp 448w,/zhuyan/rail-images/6ef98cc8d194b69995b0.webp 736w,/zhuyan/rail-images/3dd47d18e0fb13dd4b1e.webp 960w,/zhuyan/rail-images/1e36eb4d7413a4785072.webp 1440w,/zhuyan/runtime/media/plane-draft/03-18.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-18.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-19.webp" aria-label="中控_来电_通话记录" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/70708a9144eca4dcd93d.webp 448w,/zhuyan/rail-images/0ae5359e7b56d715bfd6.webp 736w,/zhuyan/rail-images/0df81598389e34600cc0.webp 960w,/zhuyan/rail-images/2004653c2dcdb184746a.webp 1440w,/zhuyan/runtime/media/plane-draft/03-19.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-19.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 7 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/03-20.webp" aria-label="中控_来电_搜索联系人" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/6d02b6ff3a5ebe4edb1e.webp 448w,/zhuyan/rail-images/beeab6a740336159a7ce.webp 736w,/zhuyan/rail-images/5802ff412c5746245953.webp 960w,/zhuyan/rail-images/e5db6a8daa566c5991d6.webp 1440w,/zhuyan/runtime/media/plane-draft/03-20.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-20.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/03-21.webp" aria-label="中控_来电_搜索联系人_1" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/2f5769efd3017b779275.webp 448w,/zhuyan/rail-images/9804ab9093a8487ec188.webp 736w,/zhuyan/rail-images/615b8e3cd788264f0840.webp 960w,/zhuyan/rail-images/74c33d4123752563b68d.webp 1440w,/zhuyan/runtime/media/plane-draft/03-21.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/03-21.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/04-01.webp" aria-label="地图_主界面" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d3ca15058ff17918d6c4.webp 448w,/zhuyan/rail-images/525c73438f778ac75cc0.webp 736w,/zhuyan/rail-images/a1f191d9561fc0eaf432.webp 960w,/zhuyan/rail-images/b9a9a91c3d813abaabc1.webp 1440w,/zhuyan/runtime/media/project-hd/2b27385f44af58d386.webp 1536w,/zhuyan/runtime/media/plane-draft/04-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/04-01.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/04-02.webp" aria-label="地图_主界面_设置_导航" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/42eb1a01bcbfd1e44942.webp 448w,/zhuyan/rail-images/f00b0379c89cb696e518.webp 736w,/zhuyan/rail-images/c334fb0c4edc927ad342.webp 960w,/zhuyan/rail-images/4797a551c882ed8f22fb.webp 1440w,/zhuyan/runtime/media/plane-draft/04-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/04-02.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/04-03.webp" aria-label="地图_主界面_设置_播报" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/725e7212ccc0e04a437d.webp 448w,/zhuyan/rail-images/35e5718b1e872ab1b2b9.webp 736w,/zhuyan/rail-images/52652d3b5bf12f28fda1.webp 960w,/zhuyan/rail-images/a8967ae50258a620ee7c.webp 1440w,/zhuyan/runtime/media/plane-draft/04-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/04-03.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 8 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/04-04.webp" aria-label="地图_路线列表" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/b37915e953d5800265e7.webp 448w,/zhuyan/rail-images/808c1372561fd3362412.webp 736w,/zhuyan/rail-images/94f5de11661954fac481.webp 960w,/zhuyan/rail-images/3bb953eea7bca5ef98d9.webp 1440w,/zhuyan/runtime/media/plane-draft/04-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/04-04.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/04-05.webp" aria-label="地图_搜索目的地" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/7969c3e148ddf74bfea7.webp 448w,/zhuyan/rail-images/1545df29b880f8c185b4.webp 736w,/zhuyan/rail-images/b1ca33ab80590973968a.webp 960w,/zhuyan/rail-images/9f52cd2efb25bfda7075.webp 1440w,/zhuyan/runtime/media/plane-draft/04-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/04-05.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/04-06.webp" aria-label="地图_目的地详情" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/244acaafb1104695637a.webp 448w,/zhuyan/rail-images/80a3c5427c1e33b37a25.webp 736w,/zhuyan/rail-images/285996dbc92dc799226f.webp 960w,/zhuyan/rail-images/f89b1e13cce1a5ef704d.webp 1440w,/zhuyan/runtime/media/project-hd/40540d9220b5b96db1.webp 1536w,/zhuyan/runtime/media/plane-draft/04-06.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/04-06.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/04-07.webp" aria-label="地图_开始导航" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/44e45d8fecc43abf474c.webp 448w,/zhuyan/rail-images/28923f98ab2dbb127547.webp 736w,/zhuyan/rail-images/b0822ada7252d9439cbf.webp 960w,/zhuyan/rail-images/4dc7005688fde89321fe.webp 1440w,/zhuyan/runtime/media/plane-draft/04-07.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/04-07.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/05-01.webp" aria-label="360_常规_倒车1" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3bce16d2619d8e7b9074.webp 448w,/zhuyan/rail-images/260b676e2cf02a5a7c4e.webp 736w,/zhuyan/rail-images/69acb9b95e08161599e1.webp 960w,/zhuyan/rail-images/aa4bc6d5840ce72fd1a5.webp 1440w,/zhuyan/runtime/media/project-hd/6106b6b43895fc43ae.webp 1536w,/zhuyan/runtime/media/plane-draft/05-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-01.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 9 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/05-02.webp" aria-label="360_轮毂" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/cbf03018904342d39269.webp 448w,/zhuyan/rail-images/c104b62324acd5a9e717.webp 736w,/zhuyan/rail-images/0d39e67b4d8bf9982ac5.webp 960w,/zhuyan/rail-images/bfea0dfa4327880b7fa7.webp 1440w,/zhuyan/runtime/media/project-hd/b7c180cbe20e3fc461.webp 1536w,/zhuyan/runtime/media/plane-draft/05-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-02.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/05-03.webp" aria-label="360_常规_2D" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3a46c083779ffe502e0e.webp 448w,/zhuyan/rail-images/7f144741956cf6514c97.webp 736w,/zhuyan/rail-images/99650f91c1e2fb2fd968.webp 960w,/zhuyan/rail-images/5a240e672fa67984fef2.webp 1440w,/zhuyan/runtime/media/project-hd/c43cb81fa44c332bc4.webp 1536w,/zhuyan/runtime/media/plane-draft/05-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-03.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/05-04.webp" aria-label="360_常规_D档视角" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/823881f42f858c836889.webp 448w,/zhuyan/rail-images/d0f94eb079f3b1c00c9d.webp 736w,/zhuyan/rail-images/65c3597fdc75762d759a.webp 960w,/zhuyan/rail-images/6035364d088f32add93d.webp 1440w,/zhuyan/runtime/media/project-hd/b020e6044cbc032764.webp 1536w,/zhuyan/runtime/media/plane-draft/05-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-04.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/05-05.webp" aria-label="360_常规_R档视角" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3f7d4caf7e7a297e6b00.webp 448w,/zhuyan/rail-images/0e90120942828b243385.webp 736w,/zhuyan/rail-images/021b6b69703b67b74520.webp 960w,/zhuyan/rail-images/493a8f0b2b565e215326.webp 1440w,/zhuyan/runtime/media/project-hd/df3837407ab482b04c.webp 1536w,/zhuyan/runtime/media/plane-draft/05-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-05.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/05-06.webp" aria-label="360_常规_倒车2" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/4dfff3fac9269d0dc556.webp 448w,/zhuyan/rail-images/5af881ca7ac57b6bc335.webp 736w,/zhuyan/rail-images/0628d84a1c260dd49d7b.webp 960w,/zhuyan/rail-images/55086c30783017ac5459.webp 1440w,/zhuyan/runtime/media/project-hd/b44d36752c60db48c3.webp 1536w,/zhuyan/runtime/media/plane-draft/05-06.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-06.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 10 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/05-07.webp" aria-label="360_设置" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/1c239d75ebf4b502faec.webp 448w,/zhuyan/rail-images/ac6c1def4160756889f7.webp 736w,/zhuyan/rail-images/4357d7fdfead828874e4.webp 960w,/zhuyan/rail-images/640c0b0e2120f4a8abf2.webp 1440w,/zhuyan/runtime/media/project-hd/a57f8ee89fe66d25f3.webp 1536w,/zhuyan/runtime/media/plane-draft/05-07.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-07.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/05-08.webp" aria-label="泊车" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0fa04dd9fd1a6470350f.webp 448w,/zhuyan/rail-images/465ef8a00807f074f83f.webp 736w,/zhuyan/rail-images/c0fa1ac7d17391113778.webp 960w,/zhuyan/rail-images/d3b29b1c1a5a645a5731.webp 1440w,/zhuyan/runtime/media/project-hd/1e019e15cf8fe942de.webp 1536w,/zhuyan/runtime/media/plane-draft/05-08.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-08.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/05-09.webp" aria-label="泊车_开始泊车" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8e3950edbca3328fabed.webp 448w,/zhuyan/rail-images/4e7d4749dc9c70d73569.webp 736w,/zhuyan/rail-images/241426da56d4230f7884.webp 960w,/zhuyan/rail-images/ab975bf6f189ff736b0c.webp 1440w,/zhuyan/runtime/media/project-hd/4118985b91ea39a602.webp 1536w,/zhuyan/runtime/media/plane-draft/05-09.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-09.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/05-10.webp" aria-label="泊车_俯视" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8a0b6776dff0bd24fd8b.webp 448w,/zhuyan/rail-images/2cf04467903f64fd698e.webp 736w,/zhuyan/rail-images/299dabf390bad653c54a.webp 960w,/zhuyan/rail-images/2d5ff7566f374df5d5a7.webp 1440w,/zhuyan/runtime/media/project-hd/972e805e8ca0742049.webp 1536w,/zhuyan/runtime/media/plane-draft/05-10.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/05-10.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/06-01.webp" aria-label="中控_QQ音乐主页" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/7acbd8e7d61fa6df339f.webp 448w,/zhuyan/rail-images/cac03ce321bb4f1d9c56.webp 736w,/zhuyan/rail-images/63d78f63b49b9301e751.webp 960w,/zhuyan/rail-images/8fabd69b78f974fd4509.webp 1440w,/zhuyan/runtime/media/project-hd/938e85d07660000133.webp 1536w,/zhuyan/runtime/media/plane-draft/06-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-01.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 11 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/06-02.webp" aria-label="中控_腾讯视频主页" target="_blank" rel="noopener" draggable="false" style="--ratio:0.7303157093952073"><img class="project-atlas-art" alt="" width="1920" height="2629" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0d5946e935b624e476ea.webp 327w,/zhuyan/rail-images/5e2c0c8f9194ea1863d8.webp 538w,/zhuyan/rail-images/9bbc284bbd899b41cb5b.webp 701w,/zhuyan/rail-images/6b57ef36acfb9ee32126.webp 1052w,/zhuyan/runtime/media/project-hd/5a7b7d8b02e337d99f.webp 1122w,/zhuyan/runtime/media/project-hd/04eda64135574da95f.webp 1496w,/zhuyan/runtime/media/plane-draft/06-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-02.webp" width="1920" height="2629" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/06-03.webp" aria-label="中控_腾讯视频主页_更多编辑态" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e59147106fcf1d1fb54e.webp 448w,/zhuyan/rail-images/11ec0c702a7c38a49681.webp 736w,/zhuyan/rail-images/00a8f485f11af41041f1.webp 960w,/zhuyan/rail-images/a267a30f2a8d416d2979.webp 1440w,/zhuyan/runtime/media/project-hd/e26e7a13b4967ae877.webp 1536w,/zhuyan/runtime/media/plane-draft/06-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-03.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/06-04.webp" aria-label="中控_腾讯视频_电影简介" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/33721c5e6e29aa17621f.webp 448w,/zhuyan/rail-images/528fbae0624669b1a7c9.webp 736w,/zhuyan/rail-images/8675996b5122bdd9763e.webp 960w,/zhuyan/rail-images/78f9d8dd8eab9f3b87db.webp 1440w,/zhuyan/runtime/media/project-hd/49b4740d459eaca32d.webp 1536w,/zhuyan/runtime/media/plane-draft/06-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-04.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/06-05.webp" aria-label="中控_腾讯视频播放窗口" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/a86293fd13fb9885d7f6.webp 448w,/zhuyan/rail-images/b67a7f2cafc37d2cb5bc.webp 736w,/zhuyan/rail-images/e0063ed2d9894c052a79.webp 960w,/zhuyan/rail-images/32d31514b288a209297f.webp 1440w,/zhuyan/runtime/media/project-hd/52b3439cea9a588b17.webp 1536w,/zhuyan/runtime/media/plane-draft/06-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-05.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/06-06.webp" aria-label="中控_腾讯视频主页_历史观看" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d92480bda8ec791e0631.webp 448w,/zhuyan/rail-images/977d590d765aac72fc5d.webp 736w,/zhuyan/rail-images/00e3bfc2773048dec1df.webp 960w,/zhuyan/rail-images/736df0b8ec4474b7ebb7.webp 1440w,/zhuyan/runtime/media/project-hd/e4c63b3b46ed1a5b1f.webp 1536w,/zhuyan/runtime/media/plane-draft/06-06.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-06.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 12 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/06-07.webp" aria-label="中控_QQ音乐专辑列表" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/2b97a0a6dfda9f682de7.webp 448w,/zhuyan/rail-images/80fabf58b749e01b2b82.webp 736w,/zhuyan/rail-images/f229f2c9123f48a7d75e.webp 960w,/zhuyan/rail-images/01036fcb02a9ca909b76.webp 1440w,/zhuyan/runtime/media/plane-draft/06-07.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-07.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/06-08.webp" aria-label="中控_QQ音乐搜索" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/71c4ceda6fabc47570fc.webp 448w,/zhuyan/rail-images/d9457936b3a2516f3918.webp 736w,/zhuyan/rail-images/e98559ade5b871daa391.webp 960w,/zhuyan/runtime/media/plane-draft/06-08.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-08.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/06-09.webp" aria-label="中控_QQ音乐播放器" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3720ead7b6ef22a42baf.webp 448w,/zhuyan/rail-images/c4642f397b3611b12440.webp 736w,/zhuyan/rail-images/595ca305db4835f70d5d.webp 960w,/zhuyan/rail-images/6f04dccdc0a840ff3eee.webp 1440w,/zhuyan/runtime/media/project-hd/51e08a49b3434f207d.webp 1536w,/zhuyan/runtime/media/plane-draft/06-09.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-09.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/06-10.webp" aria-label="中控_QQ音乐播放器_播放列表" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c930108801e95f26d36c.webp 448w,/zhuyan/rail-images/800a52a09648ca9fe18d.webp 736w,/zhuyan/rail-images/22cd1d2d86c97f6a6b8f.webp 960w,/zhuyan/rail-images/f4e2b47a8deb8183a116.webp 1440w,/zhuyan/runtime/media/plane-draft/06-10.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/06-10.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/07-01.webp" aria-label="香氛_奇幻之旅" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/f872d42fb629995ea057.webp 448w,/zhuyan/rail-images/37bac61d1286d268840d.webp 736w,/zhuyan/rail-images/fd8eb57be1887920a38f.webp 960w,/zhuyan/rail-images/170063851af4ad37920e.webp 1440w,/zhuyan/runtime/media/project-hd/f04331344a4dda8325.webp 1536w,/zhuyan/runtime/media/plane-draft/07-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-01.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 13 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/07-02.webp" aria-label="空调" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/1e1d727c00b760af4670.webp 448w,/zhuyan/rail-images/61af7c93ab96abde9fca.webp 736w,/zhuyan/rail-images/17658f7b3c50ab7e9e3d.webp 960w,/zhuyan/rail-images/720af4a60a5c7a07bae9.webp 1440w,/zhuyan/runtime/media/project-hd/01a842841dbc77d744.webp 1536w,/zhuyan/runtime/media/plane-draft/07-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-02.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/07-03.webp" aria-label="中控_主界面_车控模式_空调快捷操作_温度" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d378a274adbaf5bd535f.webp 448w,/zhuyan/rail-images/fb3904f95de421446a28.webp 736w,/zhuyan/rail-images/b40da4d947afecab8790.webp 960w,/zhuyan/rail-images/c8738a7481774ec23eb8.webp 1440w,/zhuyan/runtime/media/project-hd/bb7a403ea311fa5abc.webp 1536w,/zhuyan/runtime/media/plane-draft/07-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-03.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/07-04.webp" aria-label="中控_主界面_车控模式_空调快捷操作_温度1" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0f02c0b548532a3fec3a.webp 448w,/zhuyan/rail-images/19ec2ac0d31b56e09fcc.webp 736w,/zhuyan/rail-images/3fc996aa0855ab8039c4.webp 960w,/zhuyan/rail-images/db04bb64684808abbf04.webp 1440w,/zhuyan/runtime/media/project-hd/09cb47f49741c61542.webp 1536w,/zhuyan/runtime/media/plane-draft/07-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-04.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/07-05.webp" aria-label="中控_主界面_车控模式_空调快捷操作_风量" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e944addc15f39b0d557e.webp 448w,/zhuyan/rail-images/dde7b75d8904156ad9ef.webp 736w,/zhuyan/rail-images/aedf44b7f88f544f44e8.webp 960w,/zhuyan/rail-images/04e3ed1a26d704180a6a.webp 1440w,/zhuyan/runtime/media/project-hd/e974fa381a13ba1a5b.webp 1536w,/zhuyan/runtime/media/plane-draft/07-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-05.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/07-06.webp" aria-label="空调_新风系统_温柔海风" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/a6239d088f2ac0d7d00f.webp 448w,/zhuyan/rail-images/a792fab519acc59d25b4.webp 736w,/zhuyan/rail-images/c6efa9ae7473966a435a.webp 960w,/zhuyan/rail-images/1ed5773370c057068837.webp 1440w,/zhuyan/runtime/media/project-hd/5208c78838a7e12758.webp 1536w,/zhuyan/runtime/media/plane-draft/07-06.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-06.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 14 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/07-07.webp" aria-label="空调_新风系统_夏日暖阳" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/fb73306497c2342f59bc.webp 448w,/zhuyan/rail-images/3a9f5e5f393307f1a690.webp 736w,/zhuyan/rail-images/74539145d6d8733e9fab.webp 960w,/zhuyan/rail-images/1ae2629aae12551000cd.webp 1440w,/zhuyan/runtime/media/project-hd/50670403b0eb306b96.webp 1536w,/zhuyan/runtime/media/plane-draft/07-07.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-07.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/07-08.webp" aria-label="空调_新风系统_深秋山林" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/2946ce4c14b1636fd76c.webp 448w,/zhuyan/rail-images/2d9c88c61d50265a72dd.webp 736w,/zhuyan/rail-images/b940e785a9133446a044.webp 960w,/zhuyan/rail-images/7675f416f16d9b207400.webp 1440w,/zhuyan/runtime/media/project-hd/c14ca05da5b1b2f726.webp 1536w,/zhuyan/runtime/media/plane-draft/07-08.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-08.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/07-09.webp" aria-label="香氛_和煦之光" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/700703e8eb6fad1ed47c.webp 448w,/zhuyan/rail-images/a2ac1031ddda2195d359.webp 736w,/zhuyan/rail-images/b1828fe896d696ced2a9.webp 960w,/zhuyan/rail-images/82034c3a03f189e18a01.webp 1440w,/zhuyan/runtime/media/project-hd/7b37d67d1ccbd1328f.webp 1536w,/zhuyan/runtime/media/plane-draft/07-09.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-09.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/07-10.webp" aria-label="香氛_空灵之境" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/08cff9a63046fd712d37.webp 448w,/zhuyan/rail-images/9d0fcf077cafd0f9e072.webp 736w,/zhuyan/rail-images/b77ddaf07920e1980548.webp 960w,/zhuyan/rail-images/fe9f9d4a9d46b8add06b.webp 1440w,/zhuyan/runtime/media/project-hd/4ba77a0e82c4f8ca0a.webp 1536w,/zhuyan/runtime/media/plane-draft/07-10.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/07-10.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/08-01.webp" aria-label="小憩一下" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/8673935a5c6cbc318309.webp 448w,/zhuyan/rail-images/ce82f857b71ccb9847ce.webp 736w,/zhuyan/rail-images/c885c67cd7a325fca879.webp 960w,/zhuyan/rail-images/7567dc1d9873faca7045.webp 1440w,/zhuyan/runtime/media/project-hd/2d3bfa1a254f9d1c49.webp 1536w,/zhuyan/runtime/media/plane-draft/08-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/08-01.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 15 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/08-02.webp" aria-label="露营空间" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/a5e55f9282f1745bbe08.webp 448w,/zhuyan/rail-images/7596e69909acb08e75a4.webp 736w,/zhuyan/rail-images/fae6d5831dce5153fa42.webp 960w,/zhuyan/rail-images/b59a6721d4be2cec37d0.webp 1440w,/zhuyan/runtime/media/project-hd/f4ea9fb1b03f9c7a37.webp 1536w,/zhuyan/runtime/media/plane-draft/08-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/08-02.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/08-03.webp" aria-label="宠物模式" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/7b1516e67d40811cf8db.webp 448w,/zhuyan/rail-images/39e137f3fd2be9687b83.webp 736w,/zhuyan/rail-images/6e798c4ae4a623320e0a.webp 960w,/zhuyan/rail-images/4a124510624c959fedf1.webp 1440w,/zhuyan/runtime/media/project-hd/ea121f0c0e08210191.webp 1536w,/zhuyan/runtime/media/plane-draft/08-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/08-03.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/08-04.webp" aria-label="儿童模式" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e0922f0589c7f7b72b0f.webp 448w,/zhuyan/rail-images/777ccec4d297a3b01c49.webp 736w,/zhuyan/rail-images/549850b74283aa86b758.webp 960w,/zhuyan/rail-images/4508a3944059730f26f5.webp 1440w,/zhuyan/runtime/media/project-hd/4bb04e187a46a0789e.webp 1536w,/zhuyan/runtime/media/plane-draft/08-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/08-04.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/08-05.webp" aria-label="女王模式" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/ebf3f08f9daf1d98823f.webp 448w,/zhuyan/rail-images/e37bd53e851ae436acf7.webp 736w,/zhuyan/rail-images/b078f2def0c7de9f533e.webp 960w,/zhuyan/rail-images/5429dbf2afaef89c9bbf.webp 1440w,/zhuyan/runtime/media/project-hd/3575bc134fc9590a55.webp 1536w,/zhuyan/runtime/media/plane-draft/08-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/08-05.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-01.webp" aria-label="车辆设置_实况车控_运动" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/2df3185e94faf1b261b6.webp 448w,/zhuyan/rail-images/3723a1fa67580bbb13cc.webp 736w,/zhuyan/rail-images/0a874a12776661e9bf3a.webp 960w,/zhuyan/rail-images/549bb1b970923297091e.webp 1440w,/zhuyan/runtime/media/project-hd/0fe984869ece0da47d.webp 1536w,/zhuyan/runtime/media/plane-draft/10-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-01.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 16 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/10-02.webp" aria-label="车辆设置_实况车控_经济" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c106582cf5764759bb9f.webp 448w,/zhuyan/rail-images/d15f6e949b18f9d1ede7.webp 736w,/zhuyan/rail-images/0955881bf2bc87d05e3f.webp 960w,/zhuyan/rail-images/44965b76a40f995b6989.webp 1440w,/zhuyan/runtime/media/project-hd/1744543c85f2946887.webp 1536w,/zhuyan/runtime/media/plane-draft/10-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-02.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-03.webp" aria-label="车辆设置_实况车控_舒适" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/289ac2f95e1d65b0d00e.webp 448w,/zhuyan/rail-images/e034b383dedbc2e9ace8.webp 736w,/zhuyan/rail-images/d702b324076f1d7f6c06.webp 960w,/zhuyan/rail-images/7c114783a90f02d8bee8.webp 1440w,/zhuyan/runtime/media/project-hd/d9bd86e748626a3e34.webp 1536w,/zhuyan/runtime/media/plane-draft/10-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-03.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-04.webp" aria-label="车辆设置_车身设置_车灯调节" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/da0e5db295bc85ff71ba.webp 448w,/zhuyan/rail-images/2ff5aa2a544cc8c0f095.webp 736w,/zhuyan/rail-images/ffb058a53b729952555a.webp 960w,/zhuyan/rail-images/a5f60cd2b43673b11055.webp 1440w,/zhuyan/runtime/media/project-hd/cc259d410aa1b00429.webp 1536w,/zhuyan/runtime/media/plane-draft/10-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-04.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-05.webp" aria-label="车辆设置_车身设置_后视镜调节" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e34f3932eabc3bea09df.webp 448w,/zhuyan/rail-images/f47101a3b34d3523b280.webp 736w,/zhuyan/rail-images/b2579f7a9df415e0139c.webp 960w,/zhuyan/rail-images/364ab0bb4128167e57da.webp 1440w,/zhuyan/runtime/media/project-hd/5407dc73d161ce650b.webp 1536w,/zhuyan/runtime/media/plane-draft/10-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-05.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-06.webp" aria-label="车辆设置_车身设置_门窗调节" target="_blank" rel="noopener" draggable="false" style="--ratio:1.310580204778157"><img class="project-atlas-art" alt="" width="1920" height="1465" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/f7f44a9ead7c78a6885f.webp 448w,/zhuyan/rail-images/afb448fd3d8895897a27.webp 736w,/zhuyan/rail-images/a225cb089e72b6df9ab3.webp 960w,/zhuyan/rail-images/f4be82cbcfaebcd542cd.webp 1440w,/zhuyan/runtime/media/project-hd/8ed8b747d138766c9f.webp 1536w,/zhuyan/runtime/media/plane-draft/10-06.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-06.webp" width="1920" height="1465" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 17 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/10-07.webp" aria-label="车辆设置_车身设置_方向盘调节" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/1bf3d27ef2b3aec3418f.webp 448w,/zhuyan/rail-images/de03ece400f728ff8dad.webp 736w,/zhuyan/rail-images/cd089c52b8a483d4df04.webp 960w,/zhuyan/rail-images/81cf4f4144bf8de02ef2.webp 1440w,/zhuyan/runtime/media/project-hd/248fcb0a0ff186001a.webp 1536w,/zhuyan/runtime/media/plane-draft/10-07.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-07.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-08.webp" aria-label="车辆设置_车身设置_调节指引" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/cd70a658db59993d292f.webp 448w,/zhuyan/rail-images/09930f94993b698d08e6.webp 736w,/zhuyan/rail-images/f5ac72f591359ff2be66.webp 960w,/zhuyan/rail-images/4b2033c074330326a80f.webp 1440w,/zhuyan/runtime/media/project-hd/0a898082ee6ade56d5.webp 1536w,/zhuyan/runtime/media/plane-draft/10-08.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-08.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-09.webp" aria-label="车辆设置_灯光氛围_氛围灯" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/d74038d85d78a614f60d.webp 448w,/zhuyan/rail-images/562a37dc78927c56d22c.webp 736w,/zhuyan/rail-images/7531da5076f95e06cf95.webp 960w,/zhuyan/rail-images/fff2d796f262f36161e4.webp 1440w,/zhuyan/runtime/media/project-hd/9a6ca51ebccd204b4d.webp 1536w,/zhuyan/runtime/media/plane-draft/10-09.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-09.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-10.webp" aria-label="车辆设置_辅助驾驶" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/ade7a84ddc04d23438aa.webp 448w,/zhuyan/rail-images/1cfb9a802b3d93ce9a4e.webp 736w,/zhuyan/rail-images/9378eec665ab61195fa4.webp 960w,/zhuyan/rail-images/dc967c172ab6cc930a64.webp 1440w,/zhuyan/runtime/media/project-hd/3ee43e8859faa50370.webp 1536w,/zhuyan/runtime/media/plane-draft/10-10.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-10.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-11.webp" aria-label="车辆设置_驾驶体验" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/bc662efdd4ada3ae9b66.webp 448w,/zhuyan/rail-images/6ed5e698c354f2954e8e.webp 736w,/zhuyan/rail-images/e509719051d4fcfa4f6a.webp 960w,/zhuyan/rail-images/4add4a22b22d12078f77.webp 1440w,/zhuyan/runtime/media/project-hd/8655e6c1ef85b0c6dc.webp 1536w,/zhuyan/runtime/media/plane-draft/10-11.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-11.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 18 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/10-12.webp" aria-label="车辆设置_关于软件" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/7b3fe0db8730bd7bfab4.webp 448w,/zhuyan/rail-images/02c23d773aa1568a0fa2.webp 736w,/zhuyan/rail-images/1215903cef32a7f35788.webp 960w,/zhuyan/rail-images/05d28a343f4f3c7c4037.webp 1440w,/zhuyan/runtime/media/project-hd/7ad95272f2f0e49ed9.webp 1536w,/zhuyan/runtime/media/plane-draft/10-12.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-12.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-13.webp" aria-label="车辆设置_语音助手" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/b093cef70fb1b778e454.webp 448w,/zhuyan/rail-images/66ff38f294338e96d031.webp 736w,/zhuyan/rail-images/a7e3c8bc07ee9981bac7.webp 960w,/zhuyan/rail-images/4e521496c48121a28ac3.webp 1440w,/zhuyan/runtime/media/project-hd/3ac161eef9ad506b8b.webp 1536w,/zhuyan/runtime/media/plane-draft/10-13.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-13.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-14.webp" aria-label="车辆设置_系统显示" target="_blank" rel="noopener" draggable="false" style="--ratio:1.2955465587044535"><img class="project-atlas-art" alt="" width="1920" height="1482" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/f0b5b8895f65032caa76.webp 448w,/zhuyan/rail-images/512153dbf13dbcd4d011.webp 736w,/zhuyan/rail-images/13ae45866c25a171b8c1.webp 960w,/zhuyan/rail-images/b54feab09a80b4431903.webp 1440w,/zhuyan/runtime/media/project-hd/365d24334ec04a4f63.webp 1536w,/zhuyan/runtime/media/plane-draft/10-14.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-14.webp" width="1920" height="1482" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-15.webp" aria-label="车辆设置_声音设置" target="_blank" rel="noopener" draggable="false" style="--ratio:1.28"><img class="project-atlas-art" alt="" width="1920" height="1500" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/f06f3f09ae0ec73f661c.webp 448w,/zhuyan/rail-images/84e4918f50bf3aa492b8.webp 736w,/zhuyan/rail-images/5dcd726659f570e0b5bf.webp 960w,/zhuyan/rail-images/7048b9274478c51e59fc.webp 1440w,/zhuyan/runtime/media/project-hd/a58990632a2af84031.webp 1536w,/zhuyan/runtime/media/plane-draft/10-15.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-15.webp" width="1920" height="1500" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-16.webp" aria-label="车辆设置_HUD调节" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3997a1621a9a9dbe2b36.webp 448w,/zhuyan/rail-images/6e4fcfb0ff7ebe1a9922.webp 736w,/zhuyan/rail-images/d4932e9313d52702aae3.webp 960w,/zhuyan/rail-images/38d5c3b41374d51945ec.webp 1440w,/zhuyan/runtime/media/project-hd/10ae3f5584dad9973d.webp 1536w,/zhuyan/runtime/media/plane-draft/10-16.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-16.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 19 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/10-17.webp" aria-label="车辆设置_车身设置_HUD调节_指引" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/9bdf38aa61a8037e8783.webp 448w,/zhuyan/rail-images/fca97c4e477331831d45.webp 736w,/zhuyan/rail-images/4df8543708d57a33e9a1.webp 960w,/zhuyan/rail-images/972210ac72e93c1920f6.webp 1440w,/zhuyan/runtime/media/project-hd/82bcf51873cc6d5a48.webp 1536w,/zhuyan/runtime/media/plane-draft/10-17.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-17.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/09-01.webp" aria-label="能耗助手_ON" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/df4a9dc3a32f8ede03b0.webp 448w,/zhuyan/rail-images/109772c01a3c0e59d06a.webp 736w,/zhuyan/rail-images/d7c77a1c14eb01b10177.webp 960w,/zhuyan/rail-images/d573f608294a45f15fca.webp 1440w,/zhuyan/runtime/media/project-hd/d2f0d57e7aa3555aaa.webp 1536w,/zhuyan/runtime/media/plane-draft/09-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/09-01.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-19.webp" aria-label="车辆设置_能耗中心" target="_blank" rel="noopener" draggable="false" style="--ratio:1.119533527696793"><img class="project-atlas-art" alt="" width="1920" height="1715" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/191f7055d01d3e67df61.webp 448w,/zhuyan/rail-images/fe0f65589432d456f9c0.webp 736w,/zhuyan/rail-images/ce2b51d8576c4831fd92.webp 960w,/zhuyan/rail-images/1c37e707b798bea46c83.webp 1440w,/zhuyan/runtime/media/project-hd/b57e5fc4dba5d5da5f.webp 1536w,/zhuyan/runtime/media/plane-draft/10-19.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-19.webp" width="1920" height="1715" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-21.webp" aria-label="车辆设置_能耗中心_里程统计_日" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/e1da920811ce8f370133.webp 448w,/zhuyan/rail-images/8359bf0bc9f88a696b60.webp 736w,/zhuyan/rail-images/02b5bfd10f9b57935bb1.webp 960w,/zhuyan/rail-images/dde06759b9f1ae696bcb.webp 1440w,/zhuyan/runtime/media/project-hd/4a3fbb3d79c95c78e0.webp 1536w,/zhuyan/runtime/media/plane-draft/10-21.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-21.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-22.webp" aria-label="车辆设置_能耗中心_里程统计_月" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/400c2a2a79c3c6f48457.webp 448w,/zhuyan/rail-images/c492bd3832159d7e314a.webp 736w,/zhuyan/rail-images/bbf9974ae7ba2deb7e99.webp 960w,/zhuyan/rail-images/fbc5c7f90d91b6124813.webp 1440w,/zhuyan/runtime/media/project-hd/0810de6b6f6181d5a9.webp 1536w,/zhuyan/runtime/media/plane-draft/10-22.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-22.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 20 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/10-23.webp" aria-label="车辆设置_车身设置_座椅调节_主驾座椅_调节座椅" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/2da686f33260bc751098.webp 448w,/zhuyan/rail-images/658b2a77f59cf376f791.webp 736w,/zhuyan/rail-images/64cf30d5260088fd940e.webp 960w,/zhuyan/rail-images/152fbf7457c1168feb92.webp 1440w,/zhuyan/runtime/media/project-hd/2d4f0546efc78cccf5.webp 1536w,/zhuyan/runtime/media/plane-draft/10-23.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-23.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-24.webp" aria-label="车辆设置_车身设置_座椅调节_主驾座椅_座椅通风" target="_blank" rel="noopener" draggable="false" style="--ratio:1.3714285714285714"><img class="project-atlas-art" alt="" width="1920" height="1400" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/55bdc7ee4d09dd6b44fd.webp 448w,/zhuyan/rail-images/aeff76bb6dc48b4c1697.webp 736w,/zhuyan/rail-images/40d13fcfe392a2c10254.webp 960w,/zhuyan/rail-images/e5e8c36d25b1a078eba6.webp 1440w,/zhuyan/runtime/media/project-hd/ebaa934462c29fc7bd.webp 1536w,/zhuyan/runtime/media/plane-draft/10-24.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-24.webp" width="1920" height="1400" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-25.webp" aria-label="车辆设置_车身设置_座椅调节_主驾座椅_座椅加热" target="_blank" rel="noopener" draggable="false" style="--ratio:1.3714285714285714"><img class="project-atlas-art" alt="" width="1920" height="1400" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0afc12d2a39e0cb13c79.webp 448w,/zhuyan/rail-images/3f93151632c287815b11.webp 736w,/zhuyan/rail-images/0f64e51fd2663054bbe3.webp 960w,/zhuyan/rail-images/66cd1ef44fcf26193ad4.webp 1440w,/zhuyan/runtime/media/project-hd/9c2600b0d4f8130f41.webp 1536w,/zhuyan/runtime/media/plane-draft/10-25.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-25.webp" width="1920" height="1400" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-26.webp" aria-label="车辆设置_车身设置_座椅调节_主驾座椅_座椅按摩" target="_blank" rel="noopener" draggable="false" style="--ratio:1.263157894736842"><img class="project-atlas-art" alt="" width="1920" height="1520" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/6bdc8f5d375405622aad.webp 448w,/zhuyan/rail-images/0bdedeac015e8697ca57.webp 736w,/zhuyan/rail-images/20750105d838edd35609.webp 960w,/zhuyan/rail-images/58efeeb4b5585786d16a.webp 1440w,/zhuyan/runtime/media/project-hd/c8b4ecdda5457b7339.webp 1536w,/zhuyan/runtime/media/plane-draft/10-26.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-26.webp" width="1920" height="1520" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/10-27.webp" aria-label="车辆设置_车身设置_后视镜调节_指引" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/28cec43a1d152d9d73d8.webp 448w,/zhuyan/rail-images/dd6d2542f9d0e8255495.webp 736w,/zhuyan/rail-images/1af3fbf5295fb63b8d64.webp 960w,/zhuyan/rail-images/d4d2aaf3d0db31ae2696.webp 1440w,/zhuyan/runtime/media/project-hd/a9ae23c4750f999760.webp 1536w,/zhuyan/runtime/media/plane-draft/10-27.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/10-27.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 21 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-00.webp" aria-label="组件规范封面" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/97d9c4f3145f89c1f20f.webp 448w,/zhuyan/rail-images/30a1ed7bdf7d39b3ffcb.webp 736w,/zhuyan/rail-images/a96db58003eb83ce6486.webp 960w,/zhuyan/rail-images/14e01fc50c36fc966448.webp 1440w,/zhuyan/runtime/media/plane-draft/guideline-00.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-00.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-01.webp" aria-label="组件规范 01 · 字体" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/b6fdf1c8b199467a31ee.webp 448w,/zhuyan/rail-images/139612e557e9cb91c807.webp 736w,/zhuyan/rail-images/63b26b2cf7d292c1e0db.webp 960w,/zhuyan/runtime/media/plane-draft/guideline-01.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-01.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-02.webp" aria-label="组件规范 02 · 字体" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/f062c652599666517495.webp 448w,/zhuyan/rail-images/a53351a55ce154ff2e40.webp 736w,/zhuyan/runtime/media/plane-draft/guideline-02.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-02.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-03.webp" aria-label="组件规范 03 · 品牌色与中性色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/0b457f136069df545222.webp 448w,/zhuyan/runtime/media/plane-draft/guideline-03.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-03.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-04.webp" aria-label="组件规范 04 · 功能色" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/dbedff232bf6ee3c43d9.webp 448w,/zhuyan/runtime/media/plane-draft/guideline-04.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-04.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 22 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-05.webp" aria-label="组件规范 05 · 按钮" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/a80ff1c4b208a4a13d85.webp 448w,/zhuyan/rail-images/6d7ff5a63b5c50a07a88.webp 736w,/zhuyan/rail-images/ba5fbfa739c11c4afb28.webp 960w,/zhuyan/runtime/media/plane-draft/guideline-05.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-05.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-06.webp" aria-label="组件规范 06 · 幽灵按钮与图标按钮" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/06b4c28f28230d1d49d2.webp 448w,/zhuyan/rail-images/2e8d7ca1311f365f710d.webp 736w,/zhuyan/runtime/media/plane-draft/guideline-06.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-06.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-07.webp" aria-label="组件规范 07 · 导航与标签" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/71a995ddf63475bf5375.webp 448w,/zhuyan/runtime/media/plane-draft/guideline-07.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-07.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-08.webp" aria-label="组件规范 08 · 单选与选择控件" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/be2659e3d119f8030f7c.webp 448w,/zhuyan/rail-images/26fba84beb5989ac7546.webp 736w,/zhuyan/runtime/media/plane-draft/guideline-08.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-08.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-09.webp" aria-label="组件规范 09 · 文字选项与开关" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/34a5ec48a507c80ab946.webp 736w,/zhuyan/rail-images/9d328a4c0331b4bfb221.webp 960w,/zhuyan/rail-images/1dfdd5766bbfda6e6a3a.webp 1440w,/zhuyan/runtime/media/plane-draft/guideline-09.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-09.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 23 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-10.webp" aria-label="组件规范 10 · 图文与图标选择" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/runtime/media/project-hd/c7bce695c00b010e51.webp 384w,/zhuyan/runtime/media/project-hd/841fc920f9014b6925.webp 576w,/zhuyan/runtime/media/plane-draft/guideline-10.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-10.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-11.webp" aria-label="组件规范 11 · 滑块与选择控件状态" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/runtime/media/project-hd/9b838b60cb3beabc4a.webp 384w,/zhuyan/rail-images/6db85df17b42676832af.webp 960w,/zhuyan/runtime/media/plane-draft/guideline-11.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-11.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-12.webp" aria-label="组件规范 12 · 系统标签与状态" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/runtime/media/project-hd/d1cdd6c37eb8917072.webp 384w,/zhuyan/runtime/media/plane-draft/guideline-12.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-12.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-13.webp" aria-label="组件规范 13 · 指示器、滚动条与输入框" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/runtime/media/project-hd/d84bd797b744b07d3e.webp 384w,/zhuyan/runtime/media/project-hd/8d3d624031682b72f8.webp 576w,/zhuyan/runtime/media/plane-draft/guideline-13.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-13.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-14.webp" aria-label="组件规范 14 · 表单" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/runtime/media/project-hd/689e9d521ec85770e6.webp 384w,/zhuyan/rail-images/9e809d4aeabaf9cef2d2.webp 736w,/zhuyan/runtime/media/plane-draft/guideline-14.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-14.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="right" role="group" aria-label="第 24 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-15.webp" aria-label="组件规范 15 · 表单与提示" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/fe99203d812810e321af.webp 448w,/zhuyan/rail-images/c24ac03a31c714bd01b3.webp 736w,/zhuyan/runtime/media/plane-draft/guideline-15.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-15.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-16.webp" aria-label="组件规范 16 · 对话框" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/7727ce85bb94c47bcd12.webp 448w,/zhuyan/rail-images/4277c1a9cd4f59322558.webp 736w,/zhuyan/rail-images/9f9b49302b77862bbb57.webp 960w,/zhuyan/rail-images/68f5d50bf9f26e53c3ad.webp 1440w,/zhuyan/runtime/media/project-hd/edca9acb919512c21d.webp 1536w,/zhuyan/runtime/media/plane-draft/guideline-16.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-16.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-17.webp" aria-label="组件规范 17 · 弹窗" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/5c8ac7828a9c6e4f6603.webp 448w,/zhuyan/rail-images/9b05e6ac52630f6c034a.webp 736w,/zhuyan/rail-images/52b304b0f14234a2467b.webp 960w,/zhuyan/rail-images/a385901bc0c58910136c.webp 1440w,/zhuyan/runtime/media/project-hd/efbeff740e081453ab.webp 1536w,/zhuyan/runtime/media/plane-draft/guideline-17.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-17.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-18.webp" aria-label="组件规范 18 · 列表" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/runtime/media/project-hd/1d297a0035381a1249.webp 384w,/zhuyan/runtime/media/project-hd/60c0ca749f5903de44.webp 576w,/zhuyan/runtime/media/plane-draft/guideline-18.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-18.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-19.webp" aria-label="组件规范 19 · 列表" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/3f32619ca75982cafff6.webp 448w,/zhuyan/runtime/media/project-hd/601c5c0d8e3975b481.webp 576w,/zhuyan/runtime/media/plane-draft/guideline-19.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-19.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div>
+<div class="lane wide" data-direction="left" role="group" aria-label="第 25 行">
+      <div class="belt"><div class="set"><a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-20.webp" aria-label="组件规范 20 · 列表" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c944a19f56a3b36a8a4b.webp 448w,/zhuyan/runtime/media/plane-draft/guideline-20.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-20.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-21.webp" aria-label="组件规范 21 · 输入法" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/b879178002aaa3f1cf0d.webp 736w,/zhuyan/runtime/media/plane-draft/guideline-21.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-21.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-22.webp" aria-label="组件规范 22 · 图标" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/64c8bbc084c9054e237f.webp 448w,/zhuyan/rail-images/d465e272d671267b2afc.webp 736w,/zhuyan/runtime/media/plane-draft/guideline-22.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-22.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-23.webp" aria-label="组件规范 23 · 图标" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/c668f35acaf99af1bbcb.webp 448w,/zhuyan/rail-images/5fa53c3f6bff7c824411.webp 736w,/zhuyan/rail-images/5d9436ed504d55f84bf4.webp 960w,/zhuyan/runtime/media/plane-draft/guideline-23.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-23.webp" width="1920" height="1200" loading="lazy"></noscript></a>
+<a class="frame" href="/zhuyan/runtime/media/plane-draft/guideline-24.webp" aria-label="组件规范 24 · 图标" target="_blank" rel="noopener" draggable="false" style="--ratio:1.6"><img class="project-atlas-art" alt="" width="1920" height="1200" decoding="async" draggable="false" data-srcset="/zhuyan/rail-images/aaa88b22362021063978.webp 736w,/zhuyan/rail-images/ca0d2c9709a19a950261.webp 960w,/zhuyan/runtime/media/plane-draft/guideline-24.webp 1920w"><noscript><img alt="" src="/zhuyan/runtime/media/plane-draft/guideline-24.webp" width="1920" height="1200" loading="lazy"></noscript></a></div></div>
+    </div></div>
+    
+  </section>
+  <div class="outro" aria-hidden="true"></div>
+</main>
+<footer>
+  <div class="detail-bar">
+  <nav aria-label="作品集导航">
+    <a href="/zhuyan/"><img src="/zhuyan/mark.svg?v=zy2" alt="朱炎 · 首页" width="36" height="18"></a>
+    <a href="/zhuyan/#work" aria-current="location">精选作品</a>
+    <a href="/zhuyan/#career">个人履历</a>
+    <a href="/zhuyan/#contact">联系我</a>
+  </nav><a class="detail-top" href="#page-top" aria-label="返回顶部"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回顶部</span></a></div>
+  <div id="signoff" lang="en">
+  <img src="/zhuyan/signoff.svg" width="1648" height="156" loading="lazy" decoding="async" fetchpriority="low" alt="Designed by Zhu Yan">
+</div>
+<script type="module">
+  const signoff = document.getElementById('signoff')
+  if ('IntersectionObserver' in window) {
+    // Prevent the solid fallback from flashing before the particles gather.
+    signoff.classList.add('dots-pending')
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      near.disconnect()
+      const fallback = () => signoff.classList.remove('dots-pending')
+      const timeout = setTimeout(fallback, 2200)
+      import('/zhuyan/signoff.js').then(m => m.mount(signoff)).catch(() => {
+        fallback()
+      }).finally(() => clearTimeout(timeout))
+    }, {rootMargin:'320px 0px'})
+    near.observe(signoff)
+  }
+</script>
+
+</footer>
+<dialog class="viewer" aria-label="原图浏览">
+  <div class="viewer-bar">
+    <span class="counter"></span>
+    <a class="original" target="_blank" rel="noopener">查看原图<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <button class="close" aria-label="关闭预览" autofocus><svg aria-hidden="true"><use href="#add"/></svg></button>
+  </div>
+  <div class="image-space"></div>
+  <div class="viewer-actions">
+    <button class="prev" aria-label="上一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <span class="image-name" aria-live="polite"></span>
+    <button class="next" aria-label="下一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>

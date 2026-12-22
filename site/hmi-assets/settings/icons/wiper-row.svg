@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>DDA525D3-0A51-538F-B278-0EEDCD97D7D1</title>
+    <defs>
+        <path d="M37.9984135,24.0701612 C37.8828492,30.9366034 31.4757295,34.5878875 27.8836769,34.4983933 C24.2916243,34.4088992 23.4106179,29.4549073 23.4372299,24.3073199 C23.4059712,18.2845876 23.8772859,13.7359348 27.8836769,13.5093115 C31.8900679,13.2826882 38.1139777,17.2037189 37.9984135,24.0701612 Z" id="path-1"></path>
+    </defs>
+    <g id="vector-icons/wiper-row" stroke="none" fill="none">
+        <g id="icon/图标库/负一屏/智能远光辅助" xlink:href="#path-1" stroke="color(display-p3 1.000 1.000 1.000)">
+            <g id="编组" stroke-width="1" fill-rule="evenodd" transform="translate(10, 13.5)">
+                <path d="M13.4372299,10.1926801 C13.4059712,16.2154124 13.8772859,20.7640652 17.8836769,20.9906885 C21.8900679,21.2173118 28.1139777,17.2962811 27.9984135,10.4298388 C27.8828492,3.56339658 21.4757295,-0.0878874562 17.8836769,0.00160669012 C14.2916243,0.0911008364 13.4106179,5.04509268 13.4372299,10.1926801 Z" id="路径" stroke-width="3" fill-rule="nonzero" transform="translate(20.7179, 10.5) scale(-1, 1) rotate(-180) translate(-20.7179, -10.5)"></path>
+            </g>
+            <line x1="11" y1="19" x2="19" y2="19" id="路径-2" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="11" y1="14" x2="20" y2="14" id="路径-4" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="11" y1="24" x2="18" y2="24" id="路径-2" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="11" y1="29" x2="19" y2="29" id="路径-3" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="11" y1="34" x2="20" y2="34" id="路径-5" stroke-width="3" stroke-linecap="round"></line>
+        </g>
+    </g>
+</svg>

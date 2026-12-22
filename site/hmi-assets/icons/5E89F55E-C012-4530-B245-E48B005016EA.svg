@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>E9A17D7A-097D-506B-8F9F-7B6A447E5E9F</title>
+    <defs>
+        <path d="M40,40 L0,40 L0,0 L40,0 Z" id="path-1"></path>
+        <rect id="path-2" x="0" y="0" width="40" height="40"></rect>
+        <rect id="path-4" x="0" y="0" width="40" height="40"></rect>
+    </defs>
+    <g id="首页/dock/icon/箭头备份" stroke="none" fill="none" transform="translate(20, 20) scale(-1, 1) translate(-20, -20)" xlink:href="#path-1">
+        <mask id="mask-3" fill="white">
+            <use xlink:href="#path-2"></use>
+        </mask>
+        <g id="矩形"></g>
+        <mask id="mask-5" fill="white">
+            <use xlink:href="#path-4"></use>
+        </mask>
+        <g id="矩形"></g>
+        <path d="M25.1633609,7.27061493 C25.9444095,8.05166351 25.9444095,9.31799347 25.1633609,10.0990421 L15.2632931,19.9976829 L25.1633609,29.8980319 C25.9444095,30.6790805 25.9444095,31.9454105 25.1633609,32.7264591 C24.3823123,33.5075076 23.1159824,33.5075076 22.3349338,32.7264591 L11.0212253,21.4127506 C10.2812845,20.6728098 10.2423403,19.4973256 10.9043925,18.7115382 L11.0212253,18.5843234 L22.3349338,7.27061493 C23.1159824,6.48956634 24.3823123,6.48956634 25.1633609,7.27061493 Z" id="形状结合" fill-opacity="0.6" fill="color(display-p3 1.000 1.000 1.000)" fill-rule="evenodd" mask="url(#mask-5)"></path>
+    </g>
+</svg>
