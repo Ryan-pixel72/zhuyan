@@ -54,7 +54,7 @@ svg{display:block;flex:none;width:1.24em;height:1.24em;fill:none;stroke:currentC
 /* The first viewport has its own exact MiSans glyph set in the HTML. Only
    request the longer project and résumé subsets when those sections approach. */
 #home,.floating{font-family:MiSansIntro,'PingFang SC',sans-serif}
-.intro-only :is(#work,#career,#contact){font-family:'PingFang SC',sans-serif}
+:root.intro-only{font-family:'PingFang SC',sans-serif}
 .contact-away #contact .contact-info:before{background-image:none}
 .live-light:not(.reference) #home .film{background-image:none}
 img{display:block;max-width:100%;height:auto}

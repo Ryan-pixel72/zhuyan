@@ -58,7 +58,7 @@ function connect() {
   iframe=document.createElement('iframe')
   iframe.title='智能座舱交互原型'
   iframe.allowFullscreen=true
-  iframe.src='/zhuyan/hmi/?mode=single&capture&preview&controlsFirst&v=cockpit-34'
+  iframe.src='/zhuyan/hmi/?mode=single&capture&preview&controlsFirst&v=cockpit-35'
   demo.append(iframe)
   if(navigator.onLine===false) return offline()
   timer=setTimeout(()=>{
