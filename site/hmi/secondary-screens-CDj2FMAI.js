@@ -1,4 +1,4 @@
-import{r as j,j as e,H as D,c as b3,w as m3,n as A3,R as i3,d as N3,a as F3,b as M3,e as t3,h as S3,S as n3,f as H3,g as P3,s as C3}from"./app.js?v=cockpit-35";const B3=`<?xml version="1.0" encoding="UTF-8"?>
+import{r as j,j as e,H as D,c as b3,w as m3,n as A3,R as i3,d as N3,a as F3,b as M3,e as t3,h as S3,S as n3,f as H3,g as P3,s as C3}from"./app.js?v=cockpit-36";const B3=`<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>3ED8FD62-135E-5CC4-A59F-EE1DFC3CEDAF</title>
     <defs>

@@ -1,4 +1,4 @@
-import{c as b,r as k,j as e,R as A,H as w,i as D,k as y}from"./app.js?v=cockpit-35";const E=`<?xml version="1.0" encoding="UTF-8"?>
+import{c as b,r as k,j as e,R as A,H as w,i as D,k as y}from"./app.js?v=cockpit-36";const E=`<?xml version="1.0" encoding="UTF-8"?>
 <svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>EC9FA0BD-D7FD-5906-A29D-C9FCD1C67855</title>
     <g id="icon/图标库/泊车/俯视备份" stroke="none" fill="none">
