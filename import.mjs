@@ -7,7 +7,7 @@ let index=0,ok=0,failures=0
 async function copy(){
   while(index<list.length && failures<10){
     const [p,expected]=list[index++]
-    if(!/^\/(rail-images|runtime|hmi-assets)\/[a-z0-9./_-]+$/i.test(p)||p.includes('..')) throw Error('path')
+    if(!/^\/(rail-images|runtime|hmi-assets)\/[a-z0-9@./_-]+$/i.test(p)||p.includes('..')) throw Error('path')
     for(let i=0;i<3;i++){
       try{
         const response=await fetch('https://zhuyan-hmi.astutecurio16.chatgpt.site'+p,{headers:{'Accept-Encoding':'identity'},redirect:'error',signal:AbortSignal.timeout(60000)})
